@@ -30,6 +30,11 @@ export default withMermaid(
       theme: 'neutral',
     },
     ignoreDeadLinks: [/\.csv$/, /\.json$/, /\.pdf$/, /^http:\/\/localhost/],
+    vite: {
+      optimizeDeps: {
+        include: ['fastdom', 'fastdom/extensions/fastdom-promised.js'],
+      },
+    },
     themeConfig: {
       search: {
         provider: 'local',
