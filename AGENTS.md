@@ -1,0 +1,60 @@
+# Omnify — Luật cho Agent
+
+Đọc file này trước. Làm trong thư mục nào thì đọc thêm `AGENTS.md` của thư mục đó.
+
+## Layout
+
+| Path | Chứa gì | Phụ trách |
+| :--- | :--- | :--- |
+| `contracts/` | Schema API/Webhook/Event dùng chung và mẫu trong `contracts/samples/` | Nguyễn Miên Phú, Trần Anh Hào, Trần Phạm Minh Hiếu |
+| `docs/` | Tri thức, yêu cầu, kiến trúc, ADR, research, context đồng bộ từ Sheets | Nguyễn Miên Phú |
+| `scripts/` | `scripts/setup.ps1`, `scripts/check.ps1`, sync Sheets, build index, xuất PDF | Nguyễn Miên Phú |
+
+## Lệnh
+
+- Lần đầu sau khi clone (nếu dùng Claude Code): `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1`
+- Kiểm trước khi báo xong (phải exit 0): `powershell -ExecutionPolicy Bypass -File scripts/check.ps1`
+- Đồng bộ Google Sheets: `python scripts/sync_sheets.py`
+- Cập nhật chỉ mục AI & sidebar web: `python scripts/build_index.py`
+- Chạy web docs local / build static: `npm run docs:dev` / `npm run docs:build`
+- Xuất báo cáo PDF: `python scripts/convert_to_pdf.py docs/KNOWLEDGE.md`
+- Lỗi do môi trường (thiếu tool, quyền, port): báo lỗi và dừng, không tự đổi cấu hình máy.
+
+## Luật cứng
+
+1. Doc đi cùng code, trong cùng một commit:
+   - Đổi format dữ liệu giữa các phần: sửa `contracts/` + `contracts/samples/` + test.
+   - Đổi hành vi (tính năng mới, sửa logic): sửa `docs/REQUIREMENTS.md`; commit message ghi ID, ví dụ `feat(sync): FR-XX-01 ...`.
+   Vì: doc sửa "sau" thì không bao giờ được sửa; các phần do người khác nhau viết chỉ khớp nhau qua doc.
+2. Không commit `.env` hay key thật. `.env.example` chỉ chứa tên biến.
+   Vì: lộ token partner Shopee/TikTok Shop và thông tin DB làm mất an toàn dữ liệu gian hàng.
+3. Không đổi CSDL, framework hay thêm thư viện lớn khi chưa có file trong `docs/decisions/`.
+   Vì: đổi giữa chừng phải viết lại nhiều phần của team 3 người.
+4. Mỗi việc một branch từ `origin/main` (`feat/`, `fix/`, `docs/`, `chore/`, nhánh test); rebase, không merge `main` vào branch; không push thẳng lên `main`. Chi tiết: `CONTRIBUTING.md`.
+   Vì: nhiều người và nhiều agent cùng sửa một repo; lịch sử thẳng thì dễ đọc và dễ hoàn tác.
+5. Thư mục mới ở gốc repo: thêm một dòng vào bảng Layout, tạo `<thư mục>/AGENTS.md` và `<thư mục>/CLAUDE.md` (chỉ chứa `@AGENTS.md`). Ngoại lệ: thư mục trong `$noAgentsDirs` của `scripts/check.ps1`.
+   Vì: agent chỉ biết luật của thư mục khi file đó tồn tại; check kiểm luật này.
+6. Không làm hỏng phần khác:
+   - Sửa bug: viết test tái hiện bug trước (thấy đỏ), rồi mới sửa code.
+   - Sửa code chưa có test: viết test giữ hành vi cũ trước khi sửa.
+   - Chỉ sửa assert khi FR đổi; commit ghi ID FR và lý do.
+   - Không xoá test. Không skip. Bug thật chưa sửa: `xfail(strict=True, reason="BUG FR-XX-NN: ...")` trên một dòng.
+   - Test đỏ ngoài phạm vi việc của bạn: dừng, báo người. Báo kết quả test bằng output thô.
+   Vì: phần khác do người khác viết; test của họ là cách duy nhất biết mình làm hỏng gì. Check đếm test và chặn skip.
+7. Nguyên tắc Omnichannel bất biến:
+   - Mọi tác vụ sync có Idempotency Key, `correlation_id` (`SYNC-YYYYMMDD-HEX`), Rate Limiter per shop và Exponential Backoff + Jitter.
+   - Mọi thay đổi schema DB phải có migration script, không sửa DB thủ công.
+   - Tách biệt Master Data (SPU/SKU, JSONB attributes) khỏi Channel Data (giá/mapping theo sàn).
+   Vì: thiếu bất kỳ cơ chế nào trong 3 điều trên sẽ gây nhân đôi giao dịch, bán vượt tồn (overselling) hoặc khóa API sàn.
+
+## Khi nào hỏi, khi nào tự làm
+
+- Phải hỏi trước: đổi `contracts/`, đổi schema CSDL, thêm tính năng ngoài `docs/REQUIREMENTS.md`, đụng secret, sửa file ngoài phần việc được giao.
+- Tự quyết: tên biến, tổ chức code nội bộ trong module, nội dung test case.
+- Phải kiểm tài liệu chính thức trước khi dùng: API Shopee/TikTok Shop, thư viện, phiên bản tool. Ghi link nguồn vào doc liên quan.
+
+## Tài liệu
+
+- Bản đồ tài liệu (Single Source of Truth): `docs/README.md`. Mỗi loại thông tin chỉ ở một file trong bảng đó; tra bảng trước khi ghi vào docs.
+- Chỉ mục rút gọn cho AI Agent: `docs/llms.txt`.
+- Ngữ cảnh Sprint/Backlog đồng bộ từ Google Sheets: `docs/context/CONTEXT_INDEX.md`.

@@ -1,0 +1,18 @@
+{
+  "name": "omnify-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs:index": "python scripts/build_index.py",
+    "docs:sync": "python scripts/sync_sheets.py && python scripts/build_index.py",
+    "docs:dev": "python scripts/build_index.py && vitepress dev .",
+    "docs:build": "python scripts/build_index.py && vitepress build . && python -c \"import shutil; shutil.copyfile('docs/llms.txt', 'dist/site/llms.txt')\"",
+    "docs:preview": "vitepress preview ."
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^5.2.0",
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}

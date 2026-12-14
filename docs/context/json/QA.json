@@ -1,0 +1,32 @@
+{
+  "sheet_name": "QA",
+  "gid": "2082617074",
+  "updated_at": "2026-10-09T23:33:57.069190",
+  "total_rows": 4,
+  "headers": [
+    "#",
+    "Question",
+    "Answer",
+    "Document That Tell"
+  ],
+  "rows": [
+    [
+      "1",
+      "Omni Channel là gì ?",
+      "",
+      ""
+    ],
+    [
+      "",
+      "Omni Channel giải quyết vấn đề gì ?",
+      "",
+      ""
+    ],
+    [
+      "",
+      "Làm sao để tích hợp nhiều nền tảng lại với nhau ?",
+      "",
+      ""
+    ]
+  ]
+}
