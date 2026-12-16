@@ -6,13 +6,13 @@ status: draft
 updated: 2026-10-10
 ---
 
-# BÁO CÁO NGHIÊN CỨU NGHIỆP VỤ & ĐỊNH HƯỚNG KIẾN TRÚC: HỆ THỐNG THANH TOÁN OMNICHANNEL
+# Định hướng kiến trúc Thanh toán Omnichannel (POS & Web)
 
 ---
 
-## 1. BỐI CẢNH & BÀI TOÁN THANH TOÁN TẠI QUẦY (POS & WEB)
+## 1. Bối cảnh & Bài toán thanh toán tại quầy (POS & Web)
 
-Trong mô hình bán lẻ đa kênh (Omnichannel), các kênh sàn TMĐT (Shopee, TikTok Shop) đã có hạ tầng thanh toán khép kín do sàn tự vận hành. Vấn đề nhức nhối nhất mà hệ thống Omnify cần trực tiếp giải quyết nằm ở **Kênh bán hàng trực tiếp (POS tại quầy thu ngân và Website bán lẻ riêng)**:
+Các sàn TMĐT (Shopee, TikTok Shop) đã có hạ tầng thanh toán khép kín do sàn tự vận hành. Phần thanh toán mà Omnify cần trực tiếp xử lý nằm ở **Kênh bán hàng trực tiếp (POS tại quầy thu ngân và Website bán lẻ riêng)**:
 
 ### 3 thách thức cốt lõi tại quầy thu ngân:
 1. **Độ trễ xác nhận thanh toán (Checkout Latency):** Khách quét mã QR chuyển khoản nhưng nhân viên thu ngân phải chờ 1–2 phút, liên tục hỏi chủ shop xem "tiền đã về tài khoản chưa" rồi mới dám in hóa đơn, gây tắc nghẽn hàng chờ tại quầy.
@@ -21,7 +21,7 @@ Trong mô hình bán lẻ đa kênh (Omnichannel), các kênh sàn TMĐT (Shopee
 
 ---
 
-## 2. PHÂN TÍCH VÀ SO SÁNH BA HƯỚNG TIẾP CẬN LỚN (MACRO LEVEL)
+## 2. Phân tích & So sánh 3 hướng tiếp cận lớn (Macro Level)
 
 Đối với bài toán: *"Hệ thống Omnify nên tích hợp thanh toán như thế nào?"*, nhóm nghiên cứu khảo sát 3 hướng giải pháp kiến trúc ở mức vĩ mô:
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ---
 
-## 3. KHẢO SÁT & SO SÁNH CÁC CỔNG THANH TOÁN TRUNG GIAN (MICRO LEVEL)
+## 3. Khảo sát & So sánh các cổng thanh toán trung gian (Micro Level)
 
 Trong Hướng 2, nhóm tiếp tục khảo sát 3 đơn vị đại diện cho 3 mô hình cổng thanh toán phổ biến nhất tại thị trường Việt Nam: **VNPay, MoMo, và Casso (Open Banking Hub)**.
 
@@ -105,7 +105,7 @@ Nhóm quyết định chọn **Casso (Open Banking Hub)** kết hợp **VietQR**
 
 ---
 
-## 4. THIẾT KẾ KỸ THUẬT CHI TIẾT CHO GIẢI PHÁP ĐƯỢC CHỌN (CASSO & VIETQR)
+## 4. Thiết kế kỹ thuật chi tiết cho giải pháp Casso & VietQR
 
 ### 4.1. Cơ chế sinh mã VietQR động (Dynamic VietQR)
 Để tự động hóa hoàn toàn việc nhận biết đơn hàng tại quầy:
@@ -130,7 +130,7 @@ $$\text{Calculated\_Signature} = \text{HMAC-SHA256}(\text{Raw\_Payload\_Body}, \
 
 ---
 
-## 5. XỬ LÝ CÁC CA DỊ BIỆT TRONG THANH TOÁN (EDGE CASES)
+## 5. Xử lý các ca dị biệt trong thanh toán (Edge Cases)
 
 ```mermaid
 stateDiagram-v2
@@ -161,7 +161,7 @@ stateDiagram-v2
 
 ---
 
-## 6. SƠ ĐỒ KHỐI KIẾN TRÚC MODULE THANH TOÁN (PAYMENT MODULE ARCHITECTURE)
+## 6. Sơ đồ khối kiến trúc Module Thanh toán
 
 Kiến trúc Module Thanh toán được thiết kế phân tầng rõ ràng, chuẩn hóa luồng tích hợp VietQR qua Casso:
 

@@ -1,35 +1,22 @@
 ---
-title: "Tổng quan & Bản đồ Omnify"
-summary: "Trang chủ điều hướng theo vai trò, bảng theo dõi thay đổi mới nhất, danh sách điểm chờ chốt và bản đồ tài liệu Single Source of Truth."
+title: "Bản đồ & Luật tài liệu (Agent Map)"
+summary: "Bản đồ Single Source of Truth, mã module, quy tắc ID bất biến và pipeline kiểm chứng tài liệu cho AI Agent."
 owner: Nguyễn Miên Phú
 status: final
 updated: 2026-12-16
 ---
 
-# Omnify Knowledge Hub
+# Bản đồ tài liệu Omnify (Single Source of Truth)
 
-Kho tri thức **một nguồn sự thật (Single Source of Truth)** của đồ án **Omnify** — Nền tảng quản lý Omnichannel & đồng bộ dữ liệu đa sàn TMĐT (Shopee, TikTok Shop), ĐHBK TP.HCM (HK 261).
-
-## Đọc theo vai trò (Bắt đầu từ đâu?)
-
-| Bạn là... | Lộ trình đọc nhanh | Công cụ làm việc chính |
-| :--- | :--- | :--- |
-| **Thành viên nhóm (Dev)** | [Kiến thức & RACI](./KNOWLEDGE.md) → [Kiến trúc](./ARCHITECTURE.md) → [Yêu cầu FR](./REQUIREMENTS.md) → [Hướng dẫn CRUD & Note](./WORKFLOW_GUIDE.md) | Sửa nhanh tại [Web CMS](/admin/index.html){target="_self"} hoặc IDE + `scripts/check.ps1` |
-| **GVHD / Reviewer** | [Kiến thức nền tảng](./KNOWLEDGE.md) → [Use Case](./USE_CASES.md) → [Nghiên cứu chuyên đề](./research/OVERVIEW.md) → [Tiến độ](./PROGRESS.md) | Bôi đen bất kỳ đoạn nào trên trang để bấm **📝 Note đoạn này** |
-| **AI Coding Agent** | Đọc ``AGENTS.md`` ở gốc repo → tra [llms.txt](./llms.txt) → chỉ đọc module được giao | Chạy `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` trước khi báo xong |
-
-<HubDashboard />
-
----
-
-## Bản đồ tài liệu (Single Source of Truth)
+> Trang dành cho **AI Agent và quản trị cấu trúc repo**. Nếu bạn là thành viên hoặc người review muốn xem giao diện tổng quan, mở [Trang chủ cho Người đọc](./index.md).
 
 Mỗi loại thông tin chỉ nằm ở **một** chỗ. Trước khi ghi gì vào thư mục tài liệu, tra bảng dưới đây.
 Không có dòng phù hợp → hỏi trưởng nhóm (Nguyễn Miên Phú) trước khi tạo file mới.
 
 | Loại thông tin | File / Thư mục duy nhất | Tiền tố ID |
 | :--- | :--- | :--- |
-| Trang chủ điều hướng & bản đồ tài liệu | `docs/README.md` | — |
+| Trang chủ Portal cho người đọc | `docs/index.md` | — |
+| Bản đồ tài liệu & quy ước ID (Agent Map) | `docs/README.md` | — |
 | Mục tiêu, phạm vi, RACI, DoD, 6 nguyên tắc, thuật ngữ | `docs/KNOWLEDGE.md` | — |
 | Kiến trúc tổng thể, Observability & `sync_logs` | `docs/ARCHITECTURE.md` | — |
 | Quy trình CRUD trên Web CMS / Agent & Note bất ổn | `docs/WORKFLOW_GUIDE.md` | — |
@@ -75,6 +62,6 @@ Không có dòng phù hợp → hỏi trưởng nhóm (Nguyễn Miên Phú) trư
 ## Pipeline 4 tầng (Context → Web & Report PDF)
 
 1. **Feed Context:** `python scripts/sync_sheets.py` kéo Google Sheets vào [CONTEXT_INDEX.md](./context/CONTEXT_INDEX.md); thành viên sửa nhanh trên [Web CMS](/admin/index.html){target="_self"} hoặc mở PR qua Agent.
-2. **Validate & Index:** `python scripts/build_index.py` kiểm tra link Markdown, chặn wikilink, sinh [llms.txt](./llms.txt), sidebar VitePress và dữ liệu Dashboard thay đổi/note.
+2. **Validate & Index:** `python scripts/build_index.py` kiểm tra link Markdown, chặn wikilink, kiểm tra readability, sinh [llms.txt](./llms.txt), sidebar VitePress và dữ liệu Dashboard thay đổi/note.
 3. **Gate:** `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` chặn toàn bộ sai lệch trước khi commit/merge.
 4. **Outputs:** `npm run docs:build` xuất Web Portal (VitePress + `/admin` CMS); `python scripts/convert_to_pdf.py docs/KNOWLEDGE.md` (hoặc `--bundle`) xuất báo cáo PDF.

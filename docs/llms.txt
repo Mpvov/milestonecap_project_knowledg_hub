@@ -6,17 +6,18 @@
 > 1. Read `AGENTS.md` (rules) and Tier 1 Core Docs below before starting.
 > 2. Load Research, Decisions (ADR), or Use Cases only for your active module (`SYNC`, `DATA`, `MKT`, `CORE`).
 > 3. For `docs/context/`, prefer structured JSON in `docs/context/json/` or grep by `FT-xxx`/`TK-xxx` instead of loading full backlog tables.
-> 4. Refresh Sheets context with `python scripts/sync_sheets.py` and run `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` before finishing.
+> 4. Follow `.agents/rules/human-docs.md` when writing or editing docs (write for humans; keep AI routing in frontmatter).
+> 5. Refresh Sheets context with `python scripts/sync_sheets.py` and run `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` before finishing.
 
 ## Tier 1 · Core Docs (Read First)
 
-- [Tổng quan & Bản đồ Omnify](docs/README.md) (~6 KB, owner: Nguyễn Miên Phú, status: final): Trang chủ điều hướng theo vai trò, bảng theo dõi thay đổi mới nhất, danh sách điểm chờ chốt và bản đồ tài liệu Single Source of Truth.
+- [Bản đồ & Luật tài liệu (Agent Map)](docs/README.md) (~5 KB, owner: Nguyễn Miên Phú, status: final): Bản đồ Single Source of Truth, mã module, quy tắc ID bất biến và pipeline kiểm chứng tài liệu cho AI Agent.
 - [Kiến thức nền tảng & Quy chuẩn Omnify](docs/KNOWLEDGE.md) (~6 KB, owner: Nguyễn Miên Phú, status: final): Bối cảnh đồ án Omnify, phân công RACI chi tiết 3 thành viên, Definition of Done (DoD), 6 nguyên tắc cốt lõi và thuật ngữ chuẩn.
 - [Kiến trúc hệ thống Omnify](docs/ARCHITECTURE.md) (~4 KB, owner: Nguyễn Miên Phú, status: draft): Kiến trúc tổng thể 4 module (CORE, DATA, SYNC, MKT), luồng đồng bộ đa sàn và quy chuẩn Observability (correlation_id, bảng sync_logs).
-- [Hướng dẫn CRUD, Note & Cộng tác](docs/WORKFLOW_GUIDE.md) (~10 KB, owner: Nguyễn Miên Phú, status: final): Quy trình đầy đủ Thêm / Sửa / Xóa (CRUD) tài liệu bằng tay qua Web CMS và bằng AI Agent, cách bôi đen Note đoạn bất ổn, phân quyền người sửa và nhận thông báo.
 - [Danh sách Use Case (UC)](docs/USE_CASES.md) (~1 KB, owner: Trần Anh Hào, status: draft): Danh mục gốc định nghĩa mã Use Case (UC-NN) của hệ thống Omnify; hỗ trợ đồng bộ chuẩn hóa từ Google Docs qua script import.
 - [Yêu cầu chức năng (FR)](docs/REQUIREMENTS.md) (~1 KB, owner: Nguyễn Miên Phú, status: draft): Đặc tả yêu cầu chức năng (FR) bất biến theo 4 module SYNC, DATA, MKT, CORE kèm tiêu chí kiểm thử và truy vết Use Case.
 - [Tiến độ & Nhật ký Catch-up nhóm](docs/PROGRESS.md) (~1 KB, owner: Nguyễn Miên Phú, status: draft): Nhật ký catch-up hằng tuần, tiến độ Sprint và bảng tổng hợp các điểm chờ chốt của nhóm.
+- [Hướng dẫn CRUD, Note & Cộng tác](docs/WORKFLOW_GUIDE.md) (~10 KB, owner: Nguyễn Miên Phú, status: final): Quy trình đầy đủ Thêm / Sửa / Xóa (CRUD) tài liệu bằng tay qua Web CMS và bằng AI Agent, cách bôi đen Note đoạn bất ổn, phân quyền người sửa và nhận thông báo.
 
 ## Tier 2 · Architecture Decisions (ADR)
 
@@ -25,7 +26,7 @@
 ## Tier 2 · Research (On-Demand)
 
 - [Tổng quan Nghiên cứu](docs/research/OVERVIEW.md) (~2 KB, owner: Nguyễn Miên Phú, status: final): Danh mục các báo cáo nghiên cứu nghiệp vụ và thiết kế chuyên sâu của nhóm Omnify.
-- [Thanh toán & Đối soát Sổ kép](docs/research/OMNICHANNEL_PAYMENT_AND_RECONCILIATION_RESEARCH.md) (~28 KB, owner: Nguyễn Miên Phú, status: draft): Thiết kế chi tiết cơ chế Escrow sàn TMĐT, sổ cái kép (Double-Entry Ledger), Dynamic VietQR, HMAC Webhook và xử lý Partial Refund/COD.
+- [Thanh toán & Đối soát Sổ kép](docs/research/OMNICHANNEL_PAYMENT_AND_RECONCILIATION_RESEARCH.md) (~24 KB, owner: Nguyễn Miên Phú, status: draft): Thiết kế chi tiết cơ chế Escrow sàn TMĐT, sổ cái kép (Double-Entry Ledger), Dynamic VietQR, HMAC Webhook và xử lý Partial Refund/COD.
 - [Định hướng Thanh toán POS & Web](docs/research/OMNICHANNEL_PAYMENT_REPORT.md) (~15 KB, owner: Nguyễn Miên Phú, status: draft): Khảo sát 3 hướng tích hợp thanh toán tại quầy (Core Banking, Payment Gateway, Open Banking VietQR) và cơ chế chống nhân đôi giao dịch.
 
 ## Tier 2 · Synced Project Context (Google Sheets)

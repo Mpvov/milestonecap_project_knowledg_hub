@@ -13,8 +13,18 @@ collections:
   - name: core
     label: "Tài liệu cốt lõi (Core)"
     files:
+      - name: home
+        label: "Trang chủ (Human Portal)"
+        file: docs/index.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "final" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
       - name: readme
-        label: "Trang chủ & Bản đồ tài liệu"
+        label: "Bản đồ & Luật tài liệu (Agent Map)"
         file: docs/README.md
         fields:
           - { label: "Tiêu đề", name: title, widget: string }

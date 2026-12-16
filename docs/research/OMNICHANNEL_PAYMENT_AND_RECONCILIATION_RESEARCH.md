@@ -6,52 +6,12 @@ status: draft
 updated: 2026-10-10
 ---
 
-# BÁO CÁO NGHIÊN CỨU & THIẾT KẾ KIẾN TRÚC: HỆ THỐNG THANH TOÁN VÀ ĐỐI SOÁT TÀI CHÍNH OMNICHANNEL (OMNIFY)
+# Thiết kế hệ thống Thanh toán & Đối soát tài chính Omnichannel
 
-> **Mã tài liệu:** `RES-OMNI-PAY-01`  
-> **Dự án:** Omnify — Nền tảng quản lý Omnichannel & Đồng bộ dữ liệu sàn TMĐT  
-> **Cấp độ tài liệu:** Báo cáo kỹ thuật chuyên đề / Chuyên chương Khóa luận tốt nghiệp ĐHBK TP.HCM  
-> **Phiên bản:** v1.0.0-DRAFT  
-> **Ngày khởi tạo:** 2026-10-10  
-> **Tác giả / Nhóm nghiên cứu:** Nhóm Đồ án Omnify (HCMUT - K261)  
-> **Người phụ trách kiến trúc (PIC):** Data Lead & Sync Engine Architect (Nguyễn Miên Phú) phối hợp Marketplace Lead & Core Lead  
-
----
-
-## MỤC LỤC TỔNG QUAN
-
-1. [TỔNG QUAN BÀI TOÁN & TÍNH CẤP THIẾT](#1-tổng-quan-bài-toán--tính-cấp-thiết)
-   * 1.1. Bối cảnh thanh toán trong mô hình bán lẻ đa kênh (Unified Commerce)
-   * 1.2. Thách thức phân mảnh dòng tiền giữa Sàn TMĐT và Kênh bán trực tiếp
-   * 1.3. Mục tiêu và phạm vi nghiên cứu
-2. [TRỌNG TÂM 1: ĐỐI SOÁT TÀI CHÍNH SÀN TMĐT & KẾ TOÁN SỔ KÉP (DOUBLE-ENTRY LEDGER)](#2-trọng-tâm-1-đối-soát-tài-chính-sàn-tmđt--kế-toán-sổ-kép-double-entry-ledger)
-   * 2.1. Cơ chế Escrow (Ký quỹ giữ tiền) của Shopee và TikTok Shop
-   * 2.2. Phân rã cấu trúc biểu phí sàn (Marketplace Fee Breakdown)
-   * 2.3. Quy trình gom đợt thanh toán (Payout/Settlement Reconciliation)
-   * 2.4. Thiết kế mô hình Kế toán Sổ kép (Double-Entry Bookkeeping Engine)
-3. [TRỌNG TÂM 2: KIẾN TRÚC CỔNG THANH TOÁN TRỰC TIẾP & GIAO DỊCH THỜI GIAN THỰC](#3-trọng-tâm-2-kiến-trúc-cổng-thanh-toán-trực-tiếp--giao-dịch-thời-gian-thực)
-   * 3.1. Cơ chế VietQR động (Dynamic VietQR) với nội dung giao dịch độc nhất
-   * 3.2. Luồng xử lý Webhook thời gian thực từ Cổng/Ngân hàng
-   * 3.3. Xác thực an toàn với Chữ ký số HMAC-SHA256
-   * 3.4. Đảm bảo tính bất biến (Idempotency) và Khóa phân tán (Distributed Lock)
-4. [TRỌNG TÂM 3: XỬ LÝ CÁC CA DỊ BIỆT PHỨC TẠP (EDGE CASES & DISPUTES)](#4-trọng-tâm-3-xử-lý-các-ca-dị-biệt-phức-tạp-edge-cases--disputes)
-   * 4.1. Hoàn tiền từng phần (Partial Refund) và phân bổ lại giá trị chiết khấu
-   * 4.2. Luồng giao hàng thu hộ COD: Đối soát cước 3PL, bom hàng và phí chuyển hoàn
-   * 4.3. Khiếu nại, Chargeback và hiện tượng Sàn trừ âm ví (Negative Balance)
-   * 4.4. Máy trạng thái thanh toán (Payment Finite State Machine - FSM)
-5. [ĐỀ XUẤT KIẾN TRÚC HỆ THỐNG ỨNG DỤNG CHO OMNIFY](#5-đề-xuất-kiến-trúc-hệ-thống-ứng-dụng-cho-omnify)
-   * 5.1. Sơ đồ kiến trúc Module Payment & Reconciliation (Container Level)
-   * 5.2. Thiết kế Cơ sở dữ liệu chuẩn (PostgreSQL Schema)
-   * 5.3. Sequence Diagram các luồng then chốt
-6. [ĐỊNH NGHĨA HOÀN THÀNH CỦA TÀI LIỆU (DEFINITION OF DONE - DoD)](#6-định-nghĩa-hoàn-thành-của-tài-liệu-definition-of-done---dod)
-7. [TÀI LIỆU THAM KHẢO & QUY CHUẨN KỸ THUẬT](#7-tài-liệu-tham-khảo--quy-chuẩn-kỹ-thuật)
-
----
-
-## 1. TỔNG QUAN BÀI TOÁN & TÍNH CẤP THIẾT
+## 1. Tổng quan bài toán & Tính cấp thiết
 
 ### 1.1. Bối cảnh thanh toán trong mô hình bán lẻ đa kênh (Unified Commerce)
-Trong kỷ nguyên bán lẻ đa kênh, người bán vận hành đồng thời trên nhiều điểm tiếp xúc khách hàng:
+Người bán đa kênh vận hành đồng thời trên hai nhóm kênh có dòng tiền khác hẳn nhau:
 * **Kênh trực tiếp (Direct Channels):** Cửa hàng vật lý (POS tại quầy), Website riêng, ứng dụng di động.
 * **Kênh gián tiếp qua sàn TMĐT (Marketplace Channels):** Gian hàng Shopee Mall/Official, TikTok Shop Mall/Shop.
 
@@ -70,7 +30,7 @@ flowchart TD
     Payout --> BankLater["Tiền về ví sàn -> Rút về tài khoản Bank"]
 ```
 
-Sự đối lập giữa hai luồng dòng tiền dẫn đến các bài toán hóc búa:
+Sự khác biệt giữa hai luồng dòng tiền này tạo ra 3 rủi ro kỹ thuật trực tiếp:
 1. **Lệch pha thời gian (Timing Gap):** Doanh thu ghi nhận tại thời điểm phát sinh đơn, nhưng dòng tiền thực nhận (Cash flow) lại về sau đó nhiều ngày hoặc bị giam giữ nếu có khiếu nại.
 2. **Khấu trừ ngầm (Hidden Fee Leakage):** Sàn áp dụng biểu phí biến động theo chương trình khuyến mãi, voucher trợ giá, phí freeship. Nếu không có công cụ bóc tách, nhà bán lẻ rất dễ rơi vào tình trạng "doanh thu cao nhưng lỗ thực tế do phí sàn ăn mòn".
 3. **Mất dấu vết kiểm toán (Audit Trail Gap):** Nếu hệ thống chỉ ghi nhận trạng thái chung "Đã thanh toán" mà không ghi nhận cấu trúc tài khoản sổ cái kép, doanh nghiệp sẽ không thể đối soát với cơ quan thuế hoặc kiểm toán độc lập.
@@ -83,7 +43,7 @@ Sự đối lập giữa hai luồng dòng tiền dẫn đến các bài toán h
 
 ---
 
-## 2. TRỌNG TÂM 1: ĐỐI SOÁT TÀI CHÍNH SÀN TMĐT & KẾ TOÁN SỔ KÉP (DOUBLE-ENTRY LEDGER)
+## 2. Đối soát tài chính sàn TMĐT & Kế toán sổ kép (Double-Entry Ledger)
 
 ### 2.1. Cơ chế Escrow (Ký quỹ giữ tiền) của Shopee và TikTok Shop
 Khi người mua thanh toán tiền cho đơn hàng TMĐT, số tiền đó được đưa vào tài khoản tạm giữ (**Escrow Account**) của sàn.
@@ -175,7 +135,7 @@ Hệ thống tài khoản chuẩn (Chart of Accounts) được thiết lập:
 
 ---
 
-## 3. TRỌNG TÂM 2: KIẾN TRÚC CỔNG THANH TOÁN TRỰC TIẾP & GIAO DỊCH THỜI GIAN THỰC
+## 3. Kiến trúc cổng thanh toán trực tiếp & Giao dịch thời gian thực
 
 ### 3.1. Cơ chế VietQR động (Dynamic VietQR) với nội dung giao dịch độc nhất
 Đối với kênh POS tại cửa hàng hoặc website riêng:
@@ -230,7 +190,7 @@ $$\text{Calculated\_Signature} = \text{HMAC-SHA256}(\text{Raw\_Payload\_Body}, \
 
 ---
 
-## 4. TRỌNG TÂM 3: XỬ LÝ CÁC CA DỊ BIỆT PHỨC TẠP (EDGE CASES & DISPUTES)
+## 4. Xử lý các ca dị biệt phức tạp (Edge Cases & Disputes)
 
 ### 4.1. Hoàn tiền từng phần (Partial Refund) và phân bổ lại giá trị chiết khấu
 * **Bài toán:** Đơn hàng gồm 2 áo (200k/cái) và 1 quần (400k), tổng tiền hàng 800k. Đơn được áp voucher của Shop giảm 80k (tương ứng giảm 10% đều cho tất cả các món). Khách yêu cầu trả lại 1 áo.
@@ -284,7 +244,7 @@ stateDiagram-v2
 
 ---
 
-## 5. ĐỀ XUẤT KIẾN TRÚC HỆ THỐNG ỨNG DỤNG CHO OMNIFY
+## 5. Đề xuất kiến trúc hệ thống ứng dụng cho Omnify
 
 ### 5.1. Sơ đồ kiến trúc Module Payment & Reconciliation (Container Level)
 ```mermaid
@@ -409,7 +369,7 @@ CREATE TABLE ledger_entries (
 
 ---
 
-## 6. ĐỊNH NGHĨA HOÀN THÀNH CỦA TÀI LIỆU (DEFINITION OF DONE - DoD)
+## 6. Định nghĩa hoàn thành của tài liệu (Definition of Done)
 
 Một tài liệu nghiên cứu và thiết kế hệ thống thanh toán Omnichannel được coi là **Hoàn tất (DONE)** khi và chỉ khi đạt đầy đủ tất cả các tiêu chí sau:
 
@@ -434,7 +394,7 @@ Một tài liệu nghiên cứu và thiết kế hệ thống thanh toán Omnich
 
 ---
 
-## 7. TÀI LIỆU THAM KHẢO & QUY CHUẨN KỸ THUẬT
+## 7. Tài liệu tham khảo & Quy chuẩn kỹ thuật
 
 1. **Shopee Open Platform Documentation:**
    * Payment & Escrow API: `https://open.shopee.com/documents/v2/v2.payment.get_escrow_detail`

@@ -1,7 +1,7 @@
 """
 Script: scripts/build_index.py
-Purpose: Validate markdown links/wikilinks in docs/, generate docs/llms.txt,
-.vitepress/sidebar.generated.json, and .vitepress/hub-meta.generated.json.
+Purpose: Validate markdown links/wikilinks and human-readability rules in docs/,
+generate docs/llms.txt, .vitepress/sidebar.generated.json, and .vitepress/hub-meta.generated.json.
 """
 
 import argparse
@@ -32,11 +32,21 @@ CORE_ORDER = [
     "README.md",
     "KNOWLEDGE.md",
     "ARCHITECTURE.md",
-    "WORKFLOW_GUIDE.md",
     "USE_CASES.md",
     "REQUIREMENTS.md",
     "PROGRESS.md",
+    "WORKFLOW_GUIDE.md",
 ]
+
+BANNED_SLOP_PHRASES = (
+    "trong kỷ nguyên",
+    "một cách liền mạch",
+    "tối ưu hóa vượt trội",
+    "vấn đề nhức nhối",
+    "bài toán hóc búa",
+    "seamlessly",
+    "delve into",
+)
 
 FRONTMATTER_RE = re.compile(r"^---\s*\r?\n(.*?)\r?\n---\s*\r?\n?", re.DOTALL)
 FENCE_RE = re.compile(r"(```[\s\S]*?```|~~~[\s\S]*?~~~)")
@@ -106,8 +116,9 @@ def extract_title_and_summary(body: str, fallback_stem: str) -> tuple[str, str]:
     return title or fallback_stem, summary or "Project documentation."
 
 
-def validate_authored_doc(md_path: Path, body: str) -> list[str]:
+def validate_authored_doc(md_path: Path, body: str) -> tuple[list[str], list[str]]:
     errors: list[str] = []
+    warnings: list[str] = []
     rel = md_path.relative_to(ROOT_DIR).as_posix()
     clean = strip_non_prose(body)
 
@@ -116,9 +127,61 @@ def validate_authored_doc(md_path: Path, body: str) -> list[str]:
             f"FAIL {rel}: phat hien [[wikilink]] -> doi sang relative markdown link ([ten](./file.md))"
         )
 
+    heading_slugs: set[str] = set()
+    h2_count = 0
+    max_para_words = 0
+    para_words = 0
+
+    for raw_line in clean.splitlines():
+        line = raw_line.strip()
+        m_head = HEADING_RE.match(line)
+        if m_head:
+            if para_words > max_para_words:
+                max_para_words = para_words
+            para_words = 0
+            if m_head.group(1) == "##":
+                h2_count += 1
+            heading_text = m_head.group(2).strip()
+            heading_slugs.add(m_head.group(3) or slugify_heading(heading_text))
+            alpha = "".join(ch for ch in heading_text if ch.isalpha())
+            if len(alpha) >= 10 and alpha == alpha.upper():
+                errors.append(
+                    f"FAIL {rel}: heading IN HOA toan dong '{heading_text}' -> doi sang chu thuong/viet hoa chu cai dau"
+                )
+            continue
+
+        if not line or line.startswith(("#", "|", "-", "*", ">", ":::", "<")) or re.match(r"^\d+\.\s", line):
+            if para_words > max_para_words:
+                max_para_words = para_words
+            para_words = 0
+        else:
+            para_words += len(line.split())
+
+    if para_words > max_para_words:
+        max_para_words = para_words
+
+    if max_para_words > 120:
+        warnings.append(f"WARN {rel}: co doan van dai {max_para_words} tu (> 120 tu) -> nen ngat cho de doc")
+    if len(clean.splitlines()) > 150 and h2_count == 0:
+        warnings.append(f"WARN {rel}: tai lieu dai > 150 dong nhung khong co heading ## -> them muc de tao Muc luc")
+
+    lower_clean = clean.lower()
+    for phrase in BANNED_SLOP_PHRASES:
+        if phrase in lower_clean:
+            errors.append(
+                f"FAIL {rel}: cum tu van mau AI '{phrase}' -> viet thang co che ky thuat cu the"
+            )
+
     for match in MD_LINK_RE.finditer(clean):
         raw_target = match.group(1).strip()
-        if raw_target.startswith(("http://", "https://", "mailto:", "file://", "#", "/admin/")):
+        if raw_target.startswith("#"):
+            anchor = unquote(raw_target[1:]).split("?", 1)[0]
+            if anchor and anchor not in heading_slugs:
+                errors.append(
+                    f"FAIL {rel}: anchor noi bo '#{anchor}' khong khop heading nao (khong viet muc luc tay) -> xoa hoac sua anchor"
+                )
+            continue
+        if raw_target.startswith(("http://", "https://", "mailto:", "file://", "/admin/", "/llms.txt")):
             continue
         target_no_anchor = raw_target.split("#", 1)[0].split("?", 1)[0]
         if not target_no_anchor or not target_no_anchor.endswith(".md"):
@@ -129,7 +192,7 @@ def validate_authored_doc(md_path: Path, body: str) -> list[str]:
             errors.append(
                 f"FAIL {rel}: link '{raw_target}' tro toi file khong ton tai -> sua hoac xoa link"
             )
-    return errors
+    return errors, warnings
 
 
 def is_context_sheet_empty(rel_docs: str, body: str) -> bool:
@@ -169,7 +232,7 @@ def collect_docs() -> list[dict]:
 
 
 def vitepress_link(rel_docs: str) -> str:
-    if rel_docs == "README.md":
+    if rel_docs == "index.md":
         return "/"
     return "/" + rel_docs[:-3]
 
@@ -203,11 +266,13 @@ def render_llms_txt(groups: dict[str, list[dict]]) -> str:
         "> 1. Read `AGENTS.md` (rules) and Tier 1 Core Docs below before starting.",
         "> 2. Load Research, Decisions (ADR), or Use Cases only for your active module (`SYNC`, `DATA`, `MKT`, `CORE`).",
         "> 3. For `docs/context/`, prefer structured JSON in `docs/context/json/` or grep by `FT-xxx`/`TK-xxx` instead of loading full backlog tables.",
-        "> 4. Refresh Sheets context with `python scripts/sync_sheets.py` and run `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` before finishing.",
+        "> 4. Follow `.agents/rules/human-docs.md` when writing or editing docs (write for humans; keep AI routing in frontmatter).",
+        "> 5. Refresh Sheets context with `python scripts/sync_sheets.py` and run `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` before finishing.",
         "",
     ]
+    agent_core = [r for r in groups["core"] if r["rel_docs"] != "index.md"]
     sections = [
-        ("Tier 1 · Core Docs (Read First)", groups["core"]),
+        ("Tier 1 · Core Docs (Read First)", agent_core),
         ("Tier 2 · Architecture Decisions (ADR)", groups["decisions"]),
         ("Tier 2 · Use Cases by Module", groups["use_cases"]),
         ("Tier 2 · Research (On-Demand)", groups["research"]),
@@ -231,34 +296,34 @@ def render_llms_txt(groups: dict[str, list[dict]]) -> str:
 
 
 def render_sidebar(groups: dict[str, list[dict]]) -> list[dict]:
+    by_rel = {r["rel_docs"]: r for r in groups["core"]}
     sidebar = []
-    map_items = [r for r in groups["core"] if r["rel_docs"] == "README.md"]
-    core_items = [r for r in groups["core"] if r["rel_docs"] != "README.md"]
 
-    if map_items:
-        sidebar.append(
-            {
-                "text": "Tổng quan & Bản đồ",
-                "items": [{"text": "Trang chủ & Bản đồ", "link": "/"}],
-            }
-        )
-    if core_items:
-        sidebar.append(
-            {
-                "text": "Tài liệu cốt lõi",
-                "items": [
-                    {"text": r["title"], "link": vitepress_link(r["rel_docs"])}
-                    for r in core_items
-                ],
-            }
-        )
+    overview_items = [{"text": "Trang chủ dự án", "link": "/"}]
+    for rel in ("KNOWLEDGE.md", "ARCHITECTURE.md", "PROGRESS.md"):
+        if rel in by_rel:
+            overview_items.append({"text": by_rel[rel]["title"], "link": vitepress_link(rel)})
+    sidebar.append({"text": "Tổng quan dự án", "items": overview_items})
+
+    spec_items = []
+    for rel in ("USE_CASES.md", "REQUIREMENTS.md"):
+        if rel in by_rel:
+            spec_items.append({"text": by_rel[rel]["title"], "link": vitepress_link(rel)})
     if groups["use_cases"]:
+        spec_items.extend(
+            {"text": r["title"], "link": vitepress_link(r["rel_docs"])}
+            for r in groups["use_cases"]
+        )
+    if spec_items:
+        sidebar.append({"text": "Đặc tả hệ thống", "items": spec_items})
+
+    if groups["research"]:
         sidebar.append(
             {
-                "text": "Chi tiết Use Case",
+                "text": "Nghiên cứu (Research)",
                 "items": [
                     {"text": r["title"], "link": vitepress_link(r["rel_docs"])}
-                    for r in groups["use_cases"]
+                    for r in groups["research"]
                 ],
             }
         )
@@ -272,21 +337,12 @@ def render_sidebar(groups: dict[str, list[dict]]) -> list[dict]:
                 ],
             }
         )
-    if groups["research"]:
-        sidebar.append(
-            {
-                "text": "Nghiên cứu (Research)",
-                "items": [
-                    {"text": r["title"], "link": vitepress_link(r["rel_docs"])}
-                    for r in groups["research"]
-                ],
-            }
-        )
+
     populated_context = [r for r in groups["context"] if not r["is_empty_context"]]
     if populated_context:
         sidebar.append(
             {
-                "text": "Ngữ cảnh Sprint & Backlog",
+                "text": "Ngữ cảnh Google Sheets",
                 "collapsed": True,
                 "items": [
                     {"text": r["title"], "link": vitepress_link(r["rel_docs"])}
@@ -294,6 +350,20 @@ def render_sidebar(groups: dict[str, list[dict]]) -> list[dict]:
                 ],
             }
         )
+
+    agent_items = []
+    for rel in ("WORKFLOW_GUIDE.md", "README.md"):
+        if rel in by_rel:
+            agent_items.append({"text": by_rel[rel]["title"], "link": vitepress_link(rel)})
+    if agent_items:
+        sidebar.append(
+            {
+                "text": "⚙️ Quy trình & Cấu trúc Agent",
+                "collapsed": True,
+                "items": agent_items,
+            }
+        )
+
     return sidebar
 
 
@@ -448,15 +518,21 @@ def collect_open_notes(records: list[dict]) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate docs/ and build llms.txt + VitePress metadata.")
-    parser.add_argument("--check", action="store_true", help="Validate links and verify llms.txt is up to date.")
+    parser.add_argument("--check", action="store_true", help="Validate links, readability, and llms.txt.")
     args = parser.parse_args()
 
     records = collect_docs()
     errors: list[str] = []
+    warnings: list[str] = []
     for rec in records:
         if rec["rel_docs"].startswith("context/"):
             continue
-        errors.extend(validate_authored_doc(Path(rec["path"]), rec["body"]))
+        errs, warns = validate_authored_doc(Path(rec["path"]), rec["body"])
+        errors.extend(errs)
+        warnings.extend(warns)
+
+    for warn in warnings:
+        print(warn)
 
     if errors:
         for err in errors:

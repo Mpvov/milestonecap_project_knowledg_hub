@@ -16,9 +16,6 @@ const config = withMermaid(
     outDir: './dist/site',
     cacheDir: './.cache/vitepress',
     srcExclude: ['**/sources/**', '**/raw_csv/**', '**/json/**', '**/templates/**'],
-    rewrites: {
-      'README.md': 'index.md',
-    },
     base: process.env.VITEPRESS_BASE || '/',
     title: 'Omnify Knowledge Hub',
     description: 'Single Source of Truth — Đồ án Omnichannel (HCMUT K261)',
@@ -30,7 +27,7 @@ const config = withMermaid(
     mermaid: {
       theme: 'neutral',
     },
-    ignoreDeadLinks: [/\.csv$/, /\.json$/, /\.pdf$/, /^http:\/\/localhost/, /\/admin\//],
+    ignoreDeadLinks: [/\.csv$/, /\.json$/, /\.pdf$/, /^http:\/\/localhost/, /\/admin\//, /llms\.txt$/],
     vite: {
       optimizeDeps: {
         include: ['fastdom', 'fastdom/extensions/fastdom-promised.js'],
@@ -52,12 +49,42 @@ const config = withMermaid(
         text: 'Xem / Sửa file gốc trên GitHub',
       },
       nav: [
-        { text: 'Tổng quan', link: '/' },
-        { text: 'Kiến trúc', link: '/ARCHITECTURE' },
-        { text: 'Nghiên cứu', link: '/research/OVERVIEW' },
-        { text: 'ADR', link: '/decisions/0001-docs-as-code-and-vitepress-pipeline' },
-        { text: 'Sprint & Backlog', link: '/context/CONTEXT_INDEX' },
-        { text: 'Hướng dẫn CRUD', link: '/WORKFLOW_GUIDE' },
+        { text: 'Trang chủ', link: '/' },
+        {
+          text: 'Dự án & Đặc tả',
+          items: [
+            { text: 'Kiến thức & RACI', link: '/KNOWLEDGE' },
+            { text: 'Kiến trúc hệ thống', link: '/ARCHITECTURE' },
+            { text: 'Danh sách Use Case', link: '/USE_CASES' },
+            { text: 'Yêu cầu chức năng (FR)', link: '/REQUIREMENTS' },
+          ],
+        },
+        {
+          text: 'Nghiên cứu & ADR',
+          items: [
+            { text: 'Tổng quan Nghiên cứu', link: '/research/OVERVIEW' },
+            { text: 'Thanh toán POS & Web', link: '/research/OMNICHANNEL_PAYMENT_REPORT' },
+            { text: 'Thanh toán & Đối soát Sổ kép', link: '/research/OMNICHANNEL_PAYMENT_AND_RECONCILIATION_RESEARCH' },
+            { text: 'ADR 0001 · Docs-as-Code & VitePress', link: '/decisions/0001-docs-as-code-and-vitepress-pipeline' },
+          ],
+        },
+        {
+          text: 'Tiến độ & Sprint',
+          items: [
+            { text: 'Nhật ký Catch-up', link: '/PROGRESS' },
+            { text: 'Dashboard Google Sheets', link: '/context/CONTEXT_INDEX' },
+            { text: 'Kế hoạch Sprint', link: '/context/Sprint_Planning' },
+            { text: 'Product Backlog', link: '/context/Product_Backlog' },
+          ],
+        },
+        {
+          text: '⚙️ Quản trị & Agent',
+          items: [
+            { text: 'Hướng dẫn CRUD & Note', link: '/WORKFLOW_GUIDE' },
+            { text: 'Bản đồ & Luật tài liệu (Agent Map)', link: '/README' },
+            { text: 'Chỉ mục AI (llms.txt)', link: '/llms.txt', target: '_self' },
+          ],
+        },
         { text: '✏️ Sửa trên Web', link: '/admin/index.html', target: '_self' },
       ],
       sidebar: generatedSidebar,
