@@ -1,7 +1,7 @@
 # CONFLICT_AGREEMENT
 
-> Tự động đồng bộ từ Google Sheets lúc: `2026-12-18 03:01:54`
+> Nguồn đồng bộ từ Google Sheets dự án Omnify ([mở bảng gốc](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit)).
 
-| Point | Mô tả  | Status | Chốt | Lí do |
+| Point | Mô tả | Status | Chốt | Lí do |
 | --- | --- | --- | --- | --- |
 | Tên conflict |  |  |  |  |

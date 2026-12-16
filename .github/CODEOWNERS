@@ -1,6 +1,6 @@
-# Thay @phu-github-username bang GitHub username that cua Nguyen Mien Phu truoc khi bat Require review from Code Owners tren GitHub.
-/docs/                @phu-github-username
-/contracts/           @phu-github-username
-/AGENTS.md            @phu-github-username
-/.agents/             @phu-github-username
-/scripts/check.ps1    @phu-github-username
+# Code Owners cho nhanh chinh Omnify
+/docs/                @Mpvov
+/contracts/           @Mpvov
+/AGENTS.md            @Mpvov
+/.agents/             @Mpvov
+/scripts/check.ps1    @Mpvov

@@ -1,3 +1,11 @@
+---
+title: "Định hướng Thanh toán POS & Web"
+summary: "Khảo sát 3 hướng tích hợp thanh toán tại quầy (Core Banking, Payment Gateway, Open Banking VietQR) và cơ chế chống nhân đôi giao dịch."
+owner: Nguyễn Miên Phú
+status: draft
+updated: 2026-10-10
+---
+
 # BÁO CÁO NGHIÊN CỨU NGHIỆP VỤ & ĐỊNH HƯỚNG KIẾN TRÚC: HỆ THỐNG THANH TOÁN OMNICHANNEL
 
 ---

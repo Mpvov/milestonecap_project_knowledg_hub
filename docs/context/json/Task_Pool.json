@@ -1,8 +1,7 @@
 {
   "sheet_name": "Task_Pool",
   "gid": "412861730",
-  "updated_at": "2026-12-18T03:01:53.690004",
-  "total_rows": 9,
+  "total_rows": 8,
   "headers": [
     "Task ID",
     "Type",
@@ -21,7 +20,7 @@
       "TK-001",
       "Document",
       "Tài liệu kiến trúc hệ thống",
-      "Mục tiêu giúp người xem hiểu được toàn bộ hệ thống của phần mềmBlock diagram, ....",
+      "Mục tiêu giúp người xem hiểu được toàn bộ hệ thống của phần mềm\nBlock diagram, ....",
       "2",
       "Hiếu",
       "Hào",
@@ -60,7 +59,7 @@
       "TK-004",
       "Document",
       "Product Backlog & Usecase, Usecase Diagram",
-      "Mục tiêu:1. Hoàn thiện sheet Product_Backlog2. Tài liệu về usecase và usecase diagram",
+      "Mục tiêu:\n1. Hoàn thiện sheet Product_Backlog\n2. Tài liệu về usecase và usecase diagram",
       "2",
       "Hào",
       "Phú, Hiếu",
@@ -85,8 +84,8 @@
     [
       "TK-006",
       "Document",
-      "Bussiness Research& Api ResearchTiktok, Shopee",
-      "Mục tiêu:1. Các quy tắc nghiệp vụ của các sàn2. Output:1. File Docs",
+      "Bussiness Research\n& Api Research\nTiktok, Shopee",
+      "Mục tiêu:\n1. Các quy tắc nghiệp vụ của các sàn\n2. \nOutput:\n1. File Docs",
       "3",
       "Hiếu",
       "",
@@ -98,7 +97,7 @@
     [
       "TK-007",
       "Document",
-      "Danh sách các Research Document ",
+      "Danh sách các Research Document",
       "",
       "3",
       "Hiếu",

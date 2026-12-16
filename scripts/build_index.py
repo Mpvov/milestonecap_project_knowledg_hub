@@ -1,13 +1,15 @@
 """
 Script: scripts/build_index.py
-Purpose: Validate markdown links/wikilinks in docs/, generate docs/llms.txt and .vitepress/sidebar.generated.json.
+Purpose: Validate markdown links/wikilinks in docs/, generate docs/llms.txt,
+.vitepress/sidebar.generated.json, and .vitepress/hub-meta.generated.json.
 """
 
 import argparse
 import json
-import os
 import re
+import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -22,15 +24,17 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT_DIR / "docs"
 LLMS_TXT_PATH = DOCS_DIR / "llms.txt"
 SIDEBAR_PATH = ROOT_DIR / ".vitepress" / "sidebar.generated.json"
+HUB_META_PATH = ROOT_DIR / ".vitepress" / "hub-meta.generated.json"
+REPO_URL = "https://github.com/Mpvov/milestonecap_project_knowledg_hub"
 
-EXCLUDED_DIRS = {"sources", "templates", "raw_csv", "json"}
+EXCLUDED_DIRS = {"sources", "templates", "raw_csv", "json", "public"}
 CORE_ORDER = [
     "README.md",
     "KNOWLEDGE.md",
-    "PROJECT_DOCUMENT_BASE.md",
+    "ARCHITECTURE.md",
+    "WORKFLOW_GUIDE.md",
     "USE_CASES.md",
     "REQUIREMENTS.md",
-    "ARCHITECTURE.md",
     "PROGRESS.md",
 ]
 
@@ -40,6 +44,9 @@ INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 HTML_COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
 WIKILINK_RE = re.compile(r"\[\[[^\]\n]+\]\]")
 MD_LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+HEADING_RE = re.compile(r"^(#{1,4})\s+(.+?)(?:\s+\{#([a-zA-Z0-9_-]+)\})?\s*$")
+CALLOUT_START_RE = re.compile(r"^:::\s*(?:warning|danger)\s+(CẦN CHỐT|BẤT ỔN|TODO)(.*)$")
+INLINE_NOTE_RE = re.compile(r"^\*\*Điểm cần chốt:\*\*\s*(.+)$")
 
 
 def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
@@ -62,6 +69,18 @@ def strip_non_prose(text: str) -> str:
     return clean
 
 
+def slugify_heading(text: str) -> str:
+    clean = re.sub(r"`([^`]+)`", r"\1", text).strip().lower()
+    clean = "".join(
+        ch for ch in unicodedata.normalize("NFD", clean) if unicodedata.category(ch) != "Mn"
+    )
+    clean = re.sub(r"[^\w\s-]", "", clean, flags=re.UNICODE)
+    clean = re.sub(r"[\s_-]+", "-", clean).strip("-")
+    if clean and clean[0].isdigit():
+        clean = "_" + clean
+    return clean
+
+
 def extract_title_and_summary(body: str, fallback_stem: str) -> tuple[str, str]:
     clean_body = HTML_COMMENT_RE.sub("", body)
     title = ""
@@ -72,7 +91,7 @@ def extract_title_and_summary(body: str, fallback_stem: str) -> tuple[str, str]:
         if line.startswith("```") or line.startswith("~~~"):
             in_fence = not in_fence
             continue
-        if in_fence or not line:
+        if in_fence or not line or line.startswith(":::") or line.startswith("<"):
             continue
         if not title and line.startswith("# "):
             title = line[2:].strip()
@@ -99,7 +118,7 @@ def validate_authored_doc(md_path: Path, body: str) -> list[str]:
 
     for match in MD_LINK_RE.finditer(clean):
         raw_target = match.group(1).strip()
-        if raw_target.startswith(("http://", "https://", "mailto:", "file://", "#")):
+        if raw_target.startswith(("http://", "https://", "mailto:", "file://", "#", "/admin/")):
             continue
         target_no_anchor = raw_target.split("#", 1)[0].split("?", 1)[0]
         if not target_no_anchor or not target_no_anchor.endswith(".md"):
@@ -113,24 +132,36 @@ def validate_authored_doc(md_path: Path, body: str) -> list[str]:
     return errors
 
 
-def collect_docs() -> list[dict[str, str]]:
-    records: list[dict[str, str]] = []
+def is_context_sheet_empty(rel_docs: str, body: str) -> bool:
+    if not rel_docs.startswith("context/") or rel_docs == "context/CONTEXT_INDEX.md":
+        return False
+    return "*Chưa có dữ liệu trong sheet này.*" in body
+
+
+def collect_docs() -> list[dict]:
+    records: list[dict] = []
     for path in sorted(DOCS_DIR.rglob("*.md")):
         rel_parts = path.relative_to(DOCS_DIR).parts
         if any(part in EXCLUDED_DIRS for part in rel_parts):
             continue
-        text = path.read_text(encoding="utf-8")
+        raw_bytes = path.read_bytes()
+        text = raw_bytes.decode("utf-8")
         meta, body = parse_frontmatter(text)
-        title, summary = extract_title_and_summary(body, path.stem)
+        title, fallback_summary = extract_title_and_summary(body, path.stem)
+        summary = meta.get("summary") or meta.get("description") or fallback_summary
+        size_kb = max(1, round(len(raw_bytes) / 1024))
+        rel_docs = path.relative_to(DOCS_DIR).as_posix()
         records.append(
             {
                 "path": path,
-                "rel_docs": path.relative_to(DOCS_DIR).as_posix(),
+                "rel_docs": rel_docs,
                 "rel_root": path.relative_to(ROOT_DIR).as_posix(),
                 "title": meta.get("title") or title,
                 "owner": meta.get("owner", ""),
                 "status": meta.get("status", ""),
                 "summary": summary,
+                "size_kb": size_kb,
+                "is_empty_context": is_context_sheet_empty(rel_docs, body),
                 "body": body,
             }
         )
@@ -143,32 +174,44 @@ def vitepress_link(rel_docs: str) -> str:
     return "/" + rel_docs[:-3]
 
 
-def sort_core(records: list[dict[str, str]]) -> list[dict[str, str]]:
+def sort_core(records: list[dict]) -> list[dict]:
     order_map = {name: i for i, name in enumerate(CORE_ORDER)}
     return sorted(records, key=lambda r: (order_map.get(r["rel_docs"], 999), r["rel_docs"]))
 
 
-def sort_context(records: list[dict[str, str]]) -> list[dict[str, str]]:
+def sort_research(records: list[dict]) -> list[dict]:
+    return sorted(
+        records,
+        key=lambda r: (0 if r["rel_docs"] == "research/OVERVIEW.md" else 1, r["rel_docs"]),
+    )
+
+
+def sort_context(records: list[dict]) -> list[dict]:
     return sorted(
         records,
         key=lambda r: (0 if r["rel_docs"] == "context/CONTEXT_INDEX.md" else 1, r["rel_docs"]),
     )
 
 
-def render_llms_txt(groups: dict[str, list[dict[str, str]]]) -> str:
+def render_llms_txt(groups: dict[str, list[dict]]) -> str:
     lines = [
         "# Omnify — Knowledge Base Index (Agent Ready)",
         "",
         "> Single source of truth for the Omnify Omnichannel project (HCMUT K261).",
-        "> Start with [AGENTS.md](AGENTS.md) for repository rules and [docs/README.md](docs/README.md) for the document map.",
-        "> Sync Google Sheets context with `python scripts/sync_sheets.py`.",
+        ">",
+        "> **Agent Reading Protocol:**",
+        "> 1. Read `AGENTS.md` (rules) and Tier 1 Core Docs below before starting.",
+        "> 2. Load Research, Decisions (ADR), or Use Cases only for your active module (`SYNC`, `DATA`, `MKT`, `CORE`).",
+        "> 3. For `docs/context/`, prefer structured JSON in `docs/context/json/` or grep by `FT-xxx`/`TK-xxx` instead of loading full backlog tables.",
+        "> 4. Refresh Sheets context with `python scripts/sync_sheets.py` and run `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` before finishing.",
         "",
     ]
     sections = [
-        ("Core Docs", groups["core"]),
-        ("Architecture Decisions (ADR)", groups["decisions"]),
-        ("Research", groups["research"]),
-        ("Synced Project Context (Google Sheets)", groups["context"]),
+        ("Tier 1 · Core Docs (Read First)", groups["core"]),
+        ("Tier 2 · Architecture Decisions (ADR)", groups["decisions"]),
+        ("Tier 2 · Use Cases by Module", groups["use_cases"]),
+        ("Tier 2 · Research (On-Demand)", groups["research"]),
+        ("Tier 2 · Synced Project Context (Google Sheets)", groups["context"]),
     ]
     for heading, items in sections:
         if not items:
@@ -176,18 +219,18 @@ def render_llms_txt(groups: dict[str, list[dict[str, str]]]) -> str:
         lines.append(f"## {heading}")
         lines.append("")
         for item in items:
-            tags = []
+            tags = [f"~{item['size_kb']} KB"]
             if item["owner"]:
                 tags.append(f"owner: {item['owner']}")
             if item["status"]:
                 tags.append(f"status: {item['status']}")
-            suffix = f" ({', '.join(tags)})" if tags else ""
+            suffix = f" ({', '.join(tags)})"
             lines.append(f"- [{item['title']}]({item['rel_root']}){suffix}: {item['summary']}")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render_sidebar(groups: dict[str, list[dict[str, str]]]) -> list[dict]:
+def render_sidebar(groups: dict[str, list[dict]]) -> list[dict]:
     sidebar = []
     map_items = [r for r in groups["core"] if r["rel_docs"] == "README.md"]
     core_items = [r for r in groups["core"] if r["rel_docs"] != "README.md"]
@@ -196,7 +239,7 @@ def render_sidebar(groups: dict[str, list[dict[str, str]]]) -> list[dict]:
         sidebar.append(
             {
                 "text": "Tổng quan & Bản đồ",
-                "items": [{"text": "Bản đồ tài liệu", "link": "/"}],
+                "items": [{"text": "Trang chủ & Bản đồ", "link": "/"}],
             }
         )
     if core_items:
@@ -206,6 +249,16 @@ def render_sidebar(groups: dict[str, list[dict[str, str]]]) -> list[dict]:
                 "items": [
                     {"text": r["title"], "link": vitepress_link(r["rel_docs"])}
                     for r in core_items
+                ],
+            }
+        )
+    if groups["use_cases"]:
+        sidebar.append(
+            {
+                "text": "Chi tiết Use Case",
+                "items": [
+                    {"text": r["title"], "link": vitepress_link(r["rel_docs"])}
+                    for r in groups["use_cases"]
                 ],
             }
         )
@@ -229,22 +282,172 @@ def render_sidebar(groups: dict[str, list[dict[str, str]]]) -> list[dict]:
                 ],
             }
         )
-    if groups["context"]:
+    populated_context = [r for r in groups["context"] if not r["is_empty_context"]]
+    if populated_context:
         sidebar.append(
             {
                 "text": "Ngữ cảnh Sprint & Backlog",
                 "collapsed": True,
                 "items": [
                     {"text": r["title"], "link": vitepress_link(r["rel_docs"])}
-                    for r in groups["context"]
+                    for r in populated_context
                 ],
             }
         )
     return sidebar
 
 
+def collect_recent_changes(records_by_root: dict[str, dict]) -> list[dict]:
+    try:
+        proc = subprocess.run(
+            [
+                "git",
+                "log",
+                "-n",
+                "15",
+                "--name-status",
+                "--date=short",
+                "--pretty=format:__COMMIT__|%h|%ad|%an|%s",
+                "--",
+                "docs",
+                "contracts",
+            ],
+            cwd=str(ROOT_DIR),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+        if proc.returncode != 0:
+            return []
+    except Exception:
+        return []
+
+    status_map = {"A": "THÊM", "M": "SỬA", "D": "XÓA", "R": "ĐỔI TÊN"}
+    changes: list[dict] = []
+    cur: dict[str, str] | None = None
+
+    for raw_line in proc.stdout.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("__COMMIT__|"):
+            parts = line.split("|", 4)
+            if len(parts) == 5:
+                cur = {
+                    "sha": parts[1],
+                    "date": parts[2],
+                    "author": parts[3],
+                    "message": parts[4],
+                }
+            continue
+        if cur is None:
+            continue
+        cols = line.split("\t")
+        if len(cols) < 2:
+            continue
+        raw_status = cols[0][0]
+        file_path = cols[-1].replace("\\", "/")
+        if (
+            file_path == "docs/llms.txt"
+            or file_path.startswith("docs/context/raw_csv/")
+            or file_path.startswith("docs/context/json/")
+        ):
+            continue
+        rec = records_by_root.get(file_path)
+        changes.append(
+            {
+                "sha": cur["sha"],
+                "date": cur["date"],
+                "author": cur["author"],
+                "message": cur["message"],
+                "action": status_map.get(raw_status, "SỬA"),
+                "path": file_path,
+                "title": rec["title"] if rec else Path(file_path).name,
+                "link": vitepress_link(rec["rel_docs"]) if rec else "",
+                "commitUrl": f"{REPO_URL}/commit/{cur['sha']}",
+            }
+        )
+        if len(changes) >= 20:
+            break
+    return changes
+
+
+def collect_open_notes(records: list[dict]) -> list[dict]:
+    notes: list[dict] = []
+    for rec in records:
+        if rec["rel_docs"].startswith("context/"):
+            continue
+        lines = rec["body"].splitlines()
+        in_fence = False
+        current_slug = ""
+        i = 0
+        while i < len(lines):
+            stripped = lines[i].strip()
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                in_fence = not in_fence
+                i += 1
+                continue
+            if in_fence:
+                i += 1
+                continue
+
+            m_head = HEADING_RE.match(stripped)
+            if m_head:
+                current_slug = m_head.group(3) or slugify_heading(m_head.group(2))
+                i += 1
+                continue
+
+            m_callout = CALLOUT_START_RE.match(stripped)
+            if m_callout:
+                label = m_callout.group(1)
+                meta_tail = m_callout.group(2).strip()
+                m_assignee = re.search(r"@([^)\n—-]+)", meta_tail)
+                assignee = m_assignee.group(1).strip() if m_assignee else (rec["owner"] or "Nhóm")
+                block_lines: list[str] = []
+                i += 1
+                while i < len(lines) and lines[i].strip() != ":::":
+                    if lines[i].strip():
+                        block_lines.append(lines[i].strip())
+                    i += 1
+                excerpt = re.sub(r"\s+", " ", " ".join(block_lines))
+                if len(excerpt) > 180:
+                    excerpt = excerpt[:177].rstrip() + "..."
+                base_link = vitepress_link(rec["rel_docs"])
+                notes.append(
+                    {
+                        "label": label,
+                        "assignee": assignee,
+                        "pageTitle": rec["title"],
+                        "file": rec["rel_root"],
+                        "link": f"{base_link}#{current_slug}" if current_slug else base_link,
+                        "excerpt": excerpt or meta_tail,
+                    }
+                )
+                i += 1
+                continue
+
+            m_inline = INLINE_NOTE_RE.match(stripped)
+            if m_inline:
+                excerpt = m_inline.group(1).strip()
+                base_link = vitepress_link(rec["rel_docs"])
+                notes.append(
+                    {
+                        "label": "CẦN CHỐT",
+                        "assignee": rec["owner"] or "Nhóm",
+                        "pageTitle": rec["title"],
+                        "file": rec["rel_root"],
+                        "link": f"{base_link}#{current_slug}" if current_slug else base_link,
+                        "excerpt": excerpt,
+                    }
+                )
+            i += 1
+    return notes
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate docs/ and build llms.txt + VitePress sidebar.")
+    parser = argparse.ArgumentParser(description="Validate docs/ and build llms.txt + VitePress metadata.")
     parser.add_argument("--check", action="store_true", help="Validate links and verify llms.txt is up to date.")
     args = parser.parse_args()
 
@@ -262,8 +465,9 @@ def main() -> int:
 
     groups = {
         "core": sort_core([r for r in records if "/" not in r["rel_docs"]]),
+        "use_cases": [r for r in records if r["rel_docs"].startswith("use-cases/")],
         "decisions": [r for r in records if r["rel_docs"].startswith("decisions/")],
-        "research": [r for r in records if r["rel_docs"].startswith("research/")],
+        "research": sort_research([r for r in records if r["rel_docs"].startswith("research/")]),
         "context": sort_context([r for r in records if r["rel_docs"].startswith("context/")]),
     }
 
@@ -287,7 +491,22 @@ def main() -> int:
         encoding="utf-8",
         newline="\n",
     )
-    print(f"OK generated {LLMS_TXT_PATH.relative_to(ROOT_DIR)} and {SIDEBAR_PATH.relative_to(ROOT_DIR)} ({len(records)} docs)")
+
+    records_by_root = {r["rel_root"]: r for r in records}
+    hub_meta = {
+        "repoUrl": REPO_URL,
+        "recentChanges": collect_recent_changes(records_by_root),
+        "openNotes": collect_open_notes(records),
+    }
+    HUB_META_PATH.write_text(
+        json.dumps(hub_meta, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(
+        f"OK generated {LLMS_TXT_PATH.relative_to(ROOT_DIR)}, "
+        f"{SIDEBAR_PATH.relative_to(ROOT_DIR)}, and {HUB_META_PATH.relative_to(ROOT_DIR)} ({len(records)} docs)"
+    )
     return 0
 
 

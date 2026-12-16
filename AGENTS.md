@@ -15,6 +15,7 @@
 - Lần đầu sau khi clone (nếu dùng Claude Code): `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1`
 - Kiểm trước khi báo xong (phải exit 0): `powershell -ExecutionPolicy Bypass -File scripts/check.ps1`
 - Đồng bộ Google Sheets: `python scripts/sync_sheets.py`
+- Nhập Use Case từ Google Docs (xem thử / áp dụng): `python scripts/import_gdoc_usecases.py --dry-run`
 - Cập nhật chỉ mục AI & sidebar web: `python scripts/build_index.py`
 - Chạy web docs local / build static: `npm run docs:dev` / `npm run docs:build`
 - Xuất báo cáo PDF: `python scripts/convert_to_pdf.py docs/KNOWLEDGE.md`
@@ -56,5 +57,6 @@
 ## Tài liệu
 
 - Bản đồ tài liệu (Single Source of Truth): `docs/README.md`. Mỗi loại thông tin chỉ ở một file trong bảng đó; tra bảng trước khi ghi vào docs.
+- Quy trình CRUD trên Web CMS, Note bất ổn & thông báo nhóm: `docs/WORKFLOW_GUIDE.md`.
 - Chỉ mục rút gọn cho AI Agent: `docs/llms.txt`.
 - Ngữ cảnh Sprint/Backlog đồng bộ từ Google Sheets: `docs/context/CONTEXT_INDEX.md`.

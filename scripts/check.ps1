@@ -93,7 +93,7 @@ if (Test-Path $docsDir) {
   } else {
     $mapText = Get-Content $docsMap -Raw -Encoding UTF8
     if ($mapText -match '\{\{[^}]*\}\}') { $fail += "docs/README.md: con {{placeholder}} -> dien gia tri that" }
-    $listed = @([regex]::Matches($mapText, '`(docs/[^`\s]*)`') | ForEach-Object { $_.Groups[1].Value })
+    $listed = @([regex]::Matches($mapText, '`(docs/[^`\s]+)`') | ForEach-Object { $_.Groups[1].Value })
     Get-ChildItem $docsDir -Recurse -File | Where-Object { $_.Name -ne '.gitkeep' } | ForEach-Object {
       $rel = $_.FullName.Substring($root.Length + 1).Replace('\','/')
       if ($rel -eq 'docs/README.md') { return }
@@ -117,7 +117,7 @@ if (Test-Path $docsMapFile) {
   }
 }
 # FT/TK duoc sync tu Google Sheets (hien dang trung FT-016 tren Sheet), tam bo qua cho toi khi xoa trung tren Sheet
-$notIds = @('UTF','ISO','RFC','HTTP','TLS','SHA','AES','RGB','USB','UART','MQTT','DHT','ESP','RS','FT','TK','TASK','BUG')
+$notIds = @('UTF','ISO','RFC','HTTP','TLS','SHA','AES','RGB','USB','UART','MQTT','DHT','ESP','RS','FT','TK','TASK','BUG','US')
 $unknownRe = '(?<![A-Za-z0-9-])([A-Z]{2,5})-[0-9]{2,4}\b'
 $warnIds = @()
 $idRe = '\b((?:' + ((@($idHome.Keys) + 'ZZZZZZ') -join '|') + ')-[A-Z0-9]+(?:-[0-9]+)?)\b'

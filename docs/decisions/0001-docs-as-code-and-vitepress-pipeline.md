@@ -1,8 +1,9 @@
 ---
-title: "0001 · Chuẩn hóa tri thức dự án theo Docs-in-Repo + VitePress + Agent Index"
+title: "0001 · Docs-in-Repo + VitePress + Agent Index"
+summary: "Chốt kiến trúc quản trị tài liệu Docs-as-Code một nguồn sự thật với VitePress, Sveltia Web CMS, llms.txt cho AI Agent và cổng kiểm check.ps1."
 owner: Nguyễn Miên Phú
 status: final
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 0001 · Chuẩn hóa tri thức dự án theo Docs-in-Repo + VitePress + Agent Index

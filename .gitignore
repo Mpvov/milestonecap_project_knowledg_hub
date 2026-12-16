@@ -90,3 +90,4 @@ Thumbs.db
 *.xlsx
 docs/research/*.pdf
 .vitepress/sidebar.generated.json
+.vitepress/hub-meta.generated.json

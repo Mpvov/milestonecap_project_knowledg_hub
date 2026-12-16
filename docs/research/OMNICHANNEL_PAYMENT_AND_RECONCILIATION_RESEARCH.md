@@ -1,3 +1,11 @@
+---
+title: "Thanh toán & Đối soát Sổ kép"
+summary: "Thiết kế chi tiết cơ chế Escrow sàn TMĐT, sổ cái kép (Double-Entry Ledger), Dynamic VietQR, HMAC Webhook và xử lý Partial Refund/COD."
+owner: Nguyễn Miên Phú
+status: draft
+updated: 2026-10-10
+---
+
 # BÁO CÁO NGHIÊN CỨU & THIẾT KẾ KIẾN TRÚC: HỆ THỐNG THANH TOÁN VÀ ĐỐI SOÁT TÀI CHÍNH OMNICHANNEL (OMNIFY)
 
 > **Mã tài liệu:** `RES-OMNI-PAY-01`  
