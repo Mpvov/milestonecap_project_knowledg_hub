@@ -12,11 +12,11 @@
 ## Tier 1 · Core Docs (Read First)
 
 - [Bản đồ & Luật tài liệu (Agent Map)](docs/README.md) (~5 KB, owner: Nguyễn Miên Phú, status: final): Bản đồ Single Source of Truth, mã module, quy tắc ID bất biến và pipeline kiểm chứng tài liệu cho AI Agent.
-- [Kiến thức nền tảng & Quy chuẩn Omnify](docs/KNOWLEDGE.md) (~6 KB, owner: Nguyễn Miên Phú, status: final): Bối cảnh đồ án Omnify, phân công RACI chi tiết 3 thành viên, Definition of Done (DoD), 6 nguyên tắc cốt lõi và thuật ngữ chuẩn.
-- [Kiến trúc hệ thống Omnify](docs/ARCHITECTURE.md) (~4 KB, owner: Nguyễn Miên Phú, status: draft): Kiến trúc tổng thể 4 module (CORE, DATA, SYNC, MKT), luồng đồng bộ đa sàn và quy chuẩn Observability (correlation_id, bảng sync_logs).
-- [Danh sách Use Case (UC)](docs/USE_CASES.md) (~1 KB, owner: Trần Anh Hào, status: draft): Danh mục gốc định nghĩa mã Use Case (UC-NN) của hệ thống Omnify; hỗ trợ đồng bộ chuẩn hóa từ Google Docs qua script import.
+- [Kiến thức nền tảng & Quy chuẩn Omnify](docs/KNOWLEDGE.md) (~9 KB, owner: Nguyễn Miên Phú, status: final): Bối cảnh ĐACN HK261, GVHD, phạm vi đa sàn, 5 nguồn tham chiếu chuẩn, RACI 3 thành viên, DoD, 6 nguyên tắc và thuật ngữ.
+- [Kiến trúc hệ thống Omnify](docs/ARCHITECTURE.md) (~7 KB, owner: Nguyễn Miên Phú, status: draft): Kiến trúc thực tế 9 Domain Services (C4 Context & Container), cơ chế Sync Engine production-ready đã chốt ngày 05/12/2026, lưu ý tech stack dự kiến và quy chuẩn Observability.
+- [Danh sách Use Case (UC)](docs/USE_CASES.md) (~2 KB, owner: Trần Anh Hào, status: draft): Danh mục gốc định nghĩa mã Use Case (UC-NN) của hệ thống Omnify; lưu tham chiếu Google Sheet 188 User Stories và Google Doc 66 Use Cases.
 - [Yêu cầu chức năng (FR)](docs/REQUIREMENTS.md) (~1 KB, owner: Nguyễn Miên Phú, status: draft): Đặc tả yêu cầu chức năng (FR) bất biến theo 4 module SYNC, DATA, MKT, CORE kèm tiêu chí kiểm thử và truy vết Use Case.
-- [Tiến độ & Nhật ký Catch-up nhóm](docs/PROGRESS.md) (~1 KB, owner: Nguyễn Miên Phú, status: draft): Nhật ký catch-up hằng tuần, tiến độ Sprint và bảng tổng hợp các điểm chờ chốt của nhóm.
+- [Tiến độ & Kiểm kê ĐACN](docs/PROGRESS.md) (~8 KB, owner: Nguyễn Miên Phú, status: draft): Tiến độ ĐACN HK261 theo 10 email trao đổi với GVHD, bảng kiểm kê 13 hạng mục tài liệu (có / ngoài Hub / thiếu) và mốc nộp báo cáo 19–21/12/2026.
 - [Hướng dẫn CRUD, Note & Cộng tác](docs/WORKFLOW_GUIDE.md) (~10 KB, owner: Nguyễn Miên Phú, status: final): Quy trình đầy đủ Thêm / Sửa / Xóa (CRUD) tài liệu bằng tay qua Web CMS và bằng AI Agent, cách bôi đen Note đoạn bất ổn, phân quyền người sửa và nhận thông báo.
 
 ## Tier 2 · Architecture Decisions (ADR)
