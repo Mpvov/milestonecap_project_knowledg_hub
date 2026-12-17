@@ -1,6 +1,6 @@
 # SPRINT_PLANNING
 
-> Tự động đồng bộ từ Google Sheets lúc: `2026-10-09 23:33:48`
+> Tự động đồng bộ từ Google Sheets lúc: `2026-12-17 03:48:01`
 
 | Task/Feature ID | Task/Feature Name | PIC | Follower | Status | Review | Block | Next Step |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Task/Feature ID List |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

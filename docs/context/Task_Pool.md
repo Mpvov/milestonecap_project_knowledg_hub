@@ -1,6 +1,6 @@
 # TASK_POOL
 
-> Tự động đồng bộ từ Google Sheets lúc: `2026-10-09 23:33:51`
+> Tự động đồng bộ từ Google Sheets lúc: `2026-12-17 03:48:02`
 
 | Task ID | Type | Task Name | Nội dung | Priority | PIC | Follower | Status | Note | PRD Link | Parent Task ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

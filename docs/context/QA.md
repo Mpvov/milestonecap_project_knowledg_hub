@@ -1,6 +1,6 @@
 # QA
 
-> Tự động đồng bộ từ Google Sheets lúc: `2026-10-09 23:33:57`
+> Tự động đồng bộ từ Google Sheets lúc: `2026-12-17 03:48:03`
 
 | # | Question | Answer | Document That Tell |
 | --- | --- | --- | --- |

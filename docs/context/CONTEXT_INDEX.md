@@ -1,12 +1,12 @@
 # OMNIFY PROJECT CONTEXT DASHBOARD (AGENT READY)
-> Cập nhật lúc: `2026-10-09 23:33:46`
+> Cập nhật lúc: `2026-12-17 03:48:00`
 > Nguồn Google Sheets: https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit
 
 ## Danh sách các phần dữ liệu đã đồng bộ:
 
 | Tên Sheet | Mô tả | Dòng dữ liệu | File Markdown | File CSV | File JSON |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| **Project_Overview** | Tổng quan dự án, thành viên & quy ước DoD | 13 | [Project_Overview.md](./Project_Overview.md) | [CSV](./raw_csv/Project_Overview.csv) | [JSON](./json/Project_Overview.json) |
+| **Project_Overview** | Tổng quan dự án, thành viên & quy ước DoD | 18 | [Project_Overview.md](./Project_Overview.md) | [CSV](./raw_csv/Project_Overview.csv) | [JSON](./json/Project_Overview.json) |
 | **Sprint_Planning** | Kế hoạch Sprint hiện tại (Sprint 0) | 96 | [Sprint_Planning.md](./Sprint_Planning.md) | [CSV](./raw_csv/Sprint_Planning.csv) | [JSON](./json/Sprint_Planning.json) |
 | **Product_Backlog** | Toàn bộ danh mục tính năng (Features, MoSCoW, DoD) | 190 | [Product_Backlog.md](./Product_Backlog.md) | [CSV](./raw_csv/Product_Backlog.csv) | [JSON](./json/Product_Backlog.json) |
 | **Task_Pool** | Kho tác vụ tài liệu, nghiên cứu và chuẩn bị kỹ thuật | 9 | [Task_Pool.md](./Task_Pool.md) | [CSV](./raw_csv/Task_Pool.csv) | [JSON](./json/Task_Pool.json) |

@@ -1,8 +1,8 @@
 {
   "sheet_name": "Project_Overview",
   "gid": "931271660",
-  "updated_at": "2026-10-09T23:33:47.394697",
-  "total_rows": 13,
+  "updated_at": "2026-12-17T03:48:01.293485",
+  "total_rows": 18,
   "headers": [
     "DỰ ÁN: OMNIFY - NỀN TẢNG QUẢN LÝ OMNICHANNEL & ĐỒNG BỘ DỮ LIỆU SÀN TMĐT",
     "",
@@ -57,6 +57,46 @@
       "Trần Phạm Minh Hiếu",
       "2310979",
       "Fullstack",
+      "",
+      ""
+    ],
+    [
+      "USEFUL LINK",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Name",
+      "LINK",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "User Story",
+      "LINK",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Use Cases",
+      "LINK",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Architecture",
+      "LINK",
+      "",
+      "",
       "",
       ""
     ],

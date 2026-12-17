@@ -1,6 +1,6 @@
 # PRODUCT_BACKLOG
 
-> Tự động đồng bộ từ Google Sheets lúc: `2026-10-09 23:33:49`
+> Tự động đồng bộ từ Google Sheets lúc: `2026-12-17 03:48:01`
 
 | Feature |  |  |  |  | Decision |  |  |  | Owner |  |  | Infomation |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
