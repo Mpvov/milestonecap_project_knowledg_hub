@@ -1,33 +1,47 @@
+---
+title: "Bản đồ & Luật tài liệu (Agent Map)"
+summary: "Bản đồ Single Source of Truth, mã module, quy tắc ID bất biến và pipeline kiểm chứng tài liệu cho AI Agent."
+owner: Nguyễn Miên Phú
+status: final
+updated: 2026-12-16
+---
+
 # Bản đồ tài liệu Omnify (Single Source of Truth)
 
-Mỗi loại thông tin chỉ nằm ở **một** chỗ. Trước khi ghi gì vào thư mục docs, tra bảng dưới đây.
+> Trang dành cho **AI Agent và quản trị cấu trúc repo**. Nếu bạn là thành viên hoặc người review muốn xem giao diện tổng quan, mở [Trang chủ cho Người đọc](./index.md).
+
+Mỗi loại thông tin chỉ nằm ở **một** chỗ. Trước khi ghi gì vào thư mục tài liệu, tra bảng dưới đây.
 Không có dòng phù hợp → hỏi trưởng nhóm (Nguyễn Miên Phú) trước khi tạo file mới.
 
 | Loại thông tin | File / Thư mục duy nhất | Tiền tố ID |
 | :--- | :--- | :--- |
-| Mục tiêu, phạm vi, thành viên, 6 nguyên tắc, thuật ngữ | `docs/KNOWLEDGE.md` | — |
-| Quy chuẩn Agile, RACI, Git & Observability gốc | `docs/PROJECT_DOCUMENT_BASE.md` | — |
-| Use case hệ thống | `docs/USE_CASES.md` | `UC` (UC + số) |
+| Trang chủ Portal cho người đọc | `docs/index.md` | — |
+| Bản đồ tài liệu & quy ước ID (Agent Map) | `docs/README.md` | — |
+| Mục tiêu, phạm vi, thành viên, DoD, 6 nguyên tắc, thuật ngữ | `docs/KNOWLEDGE.md` | — |
+| Kiến trúc tổng thể, Observability & `sync_logs` | `docs/ARCHITECTURE.md` | — |
+| Quy trình CRUD trên Web CMS / Agent & Note bất ổn | `docs/WORKFLOW_GUIDE.md` | — |
+| Use case hệ thống (bảng danh mục tổng) | `docs/USE_CASES.md` | `UC` (UC + số) |
+| Chi tiết Use Case tách theo module (khi import từ GDocs) | `docs/use-cases/` | — |
 | Yêu cầu chức năng | `docs/REQUIREMENTS.md` | `FR` (FR + mã module + số) |
-| Kiến trúc tổng thể, ERD, luồng Sync Engine | `docs/ARCHITECTURE.md` | — |
 | Quyết định kiến trúc khó đổi (CSDL, framework, pipeline) | `docs/decisions/` (mỗi quyết định một file `NNNN-ten-ngan.md`) | số đầu tên file |
 | Tài liệu nghiên cứu chuyên sâu theo chủ đề | `docs/research/` | — |
 | Tiến độ tuần, nhật ký catch-up & blocker | `docs/PROGRESS.md` | — |
 | Dữ liệu Sprint, Backlog, Task, QA đồng bộ từ Google Sheets | `docs/context/` | — |
 | Chỉ mục rút gọn cho AI Agent (tự động sinh) | `docs/llms.txt` | — |
+| Trang quản trị Web CMS (`/admin`) & tài sản tĩnh VitePress | `docs/public/` | — |
 | Mẫu viết research & ADR | `docs/templates/` | — |
-| Tài liệu gốc chỉ đọc (đề tài, SOW, Excel template) | `docs/sources/` | — |
-| Format dữ liệu giữa các phần (ngoài thư mục docs) | `contracts/` | — |
-| Luật cho AI Agent (ngoài thư mục docs) | `AGENTS.md` | — |
+| Tài liệu gốc chỉ đọc (đề tài, SOW) | `docs/sources/` | — |
+| Format dữ liệu giữa các phần (ngoài thư mục tài liệu) | ``contracts/`` | — |
+| Luật cho AI Agent (ngoài thư mục tài liệu) | ``AGENTS.md`` | — |
 
 ## Mã module
 
-| Mã | Module | Phụ trách |
-| :--- | :--- | :--- |
-| `SYNC` | Sync Engine, Queue, Idempotency & Reconciliation | Nguyễn Miên Phú |
-| `DATA` | Master Data (SPU/SKU, JSONB), PostgreSQL & Analytics | Nguyễn Miên Phú |
-| `MKT` | Marketplace Open API (Shopee, TikTok Shop), OAuth & Webhook | Trần Anh Hào |
-| `CORE` | Auth, Multi-workspace, RBAC, Catalog UI & Notification | Trần Phạm Minh Hiếu |
+| Mã | Module |
+| :--- | :--- |
+| `SYNC` | Sync Engine, Queue, Idempotency & Reconciliation |
+| `DATA` | Master Data (SPU/SKU, JSONB), PostgreSQL & Analytics |
+| `MKT` | Marketplace Open API (Shopee, TikTok Shop), OAuth & Webhook |
+| `CORE` | Auth, Multi-workspace, RBAC, Catalog UI & Notification |
 
 ## Luật tài liệu
 
@@ -47,7 +61,7 @@ Không có dòng phù hợp → hỏi trưởng nhóm (Nguyễn Miên Phú) trư
 
 ## Pipeline 4 tầng (Context → Web & Report PDF)
 
-1. **Feed Context:** `python scripts/sync_sheets.py` kéo Google Sheets vào `docs/context/`; thành viên mở PR thêm bài vào `docs/research/` hoặc `docs/decisions/`.
-2. **Validate & Index:** `python scripts/build_index.py` kiểm tra link Markdown, chặn wikilink, sinh `docs/llms.txt` và sidebar VitePress.
+1. **Feed Context:** `python scripts/sync_sheets.py` kéo Google Sheets vào [CONTEXT_INDEX.md](./context/CONTEXT_INDEX.md); thành viên sửa nhanh trên [Web CMS](/admin/index.html){target="_self"} hoặc mở PR qua Agent.
+2. **Validate & Index:** `python scripts/build_index.py` kiểm tra link Markdown, chặn wikilink, kiểm tra readability, sinh [llms.txt](./llms.txt), sidebar VitePress và dữ liệu Dashboard thay đổi/note.
 3. **Gate:** `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` chặn toàn bộ sai lệch trước khi commit/merge.
-4. **Outputs:** `npm run docs:build` xuất Web Portal (VitePress); `python scripts/convert_to_pdf.py docs/KNOWLEDGE.md` (hoặc `--bundle`) xuất báo cáo PDF.
+4. **Outputs:** `npm run docs:build` xuất Web Portal (VitePress + `/admin` CMS); `python scripts/convert_to_pdf.py docs/KNOWLEDGE.md` (hoặc `--bundle`) xuất báo cáo PDF.

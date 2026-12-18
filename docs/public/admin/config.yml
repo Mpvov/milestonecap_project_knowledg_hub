@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: Mpvov/milestonecap_project_knowledg_hub
+  branch: main
+
+publish_mode: editorial_workflow
+
+media_folder: docs/public/images
+public_folder: /images
+
+collections:
+  - name: core
+    label: "Tài liệu cốt lõi (Core)"
+    files:
+      - name: home
+        label: "Trang chủ (Human Portal)"
+        file: docs/index.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "final" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
+      - name: readme
+        label: "Bản đồ & Luật tài liệu (Agent Map)"
+        file: docs/README.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "final" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
+      - name: knowledge
+        label: "Kiến thức nền tảng"
+        file: docs/KNOWLEDGE.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "final" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
+      - name: architecture
+        label: "Kiến trúc hệ thống"
+        file: docs/ARCHITECTURE.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "draft" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
+      - name: workflow_guide
+        label: "Hướng dẫn CRUD & Note"
+        file: docs/WORKFLOW_GUIDE.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "final" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
+      - name: use_cases
+        label: "Use Case (UC)"
+        file: docs/USE_CASES.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Trần Anh Hào" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "draft" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
+      - name: requirements
+        label: "Yêu cầu chức năng (FR)"
+        file: docs/REQUIREMENTS.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "draft" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
+      - name: progress
+        label: "Tiến độ & Catch-up"
+        file: docs/PROGRESS.md
+        fields:
+          - { label: "Tiêu đề", name: title, widget: string }
+          - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+          - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+          - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "draft" }
+          - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { label: "Nội dung", name: body, widget: markdown }
+
+  - name: research
+    label: "Nghiên cứu (Research)"
+    folder: docs/research
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Tiêu đề", name: title, widget: string }
+      - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+      - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Trần Anh Hào" }
+      - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "draft" }
+      - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Nội dung", name: body, widget: markdown }
+
+  - name: decisions
+    label: "Quyết định kiến trúc (ADR)"
+    folder: docs/decisions
+    create: true
+    delete: false
+    slug: "{{slug}}"
+    fields:
+      - { label: "Tiêu đề (NNNN · Tên)", name: title, widget: string }
+      - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+      - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Nguyễn Miên Phú" }
+      - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "draft" }
+      - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Nội dung", name: body, widget: markdown }
+
+  # Bật collection bên dưới sau khi chạy `python scripts/import_gdoc_usecases.py --apply`:
+  # - name: use_cases_modules
+  #   label: "Chi tiết Use Case theo Module"
+  #   folder: docs/use-cases
+  #   create: false
+  #   fields:
+  #     - { label: "Tiêu đề", name: title, widget: string }
+  #     - { label: "Tóm tắt cho AI Agent", name: summary, widget: text }
+  #     - { label: "Phụ trách", name: owner, widget: select, options: ["Nguyễn Miên Phú", "Trần Anh Hào", "Trần Phạm Minh Hiếu"], default: "Trần Anh Hào" }
+  #     - { label: "Trạng thái", name: status, widget: select, options: ["draft", "review", "final"], default: "draft" }
+  #     - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+  #     - { label: "Nội dung", name: body, widget: markdown }

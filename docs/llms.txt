@@ -1,37 +1,46 @@
 # Omnify — Knowledge Base Index (Agent Ready)
 
 > Single source of truth for the Omnify Omnichannel project (HCMUT K261).
-> Start with [AGENTS.md](AGENTS.md) for repository rules and [docs/README.md](docs/README.md) for the document map.
-> Sync Google Sheets context with `python scripts/sync_sheets.py`.
+>
+> **Agent Reading Protocol:**
+> 1. Read `AGENTS.md` (rules) and Tier 1 Core Docs below before starting.
+> 2. Load Research, Decisions (ADR), or Use Cases only for your active module (`SYNC`, `DATA`, `MKT`, `CORE`).
+> 3. For `docs/context/`, prefer structured JSON in `docs/context/json/` or grep by `FT-xxx`/`TK-xxx` instead of loading full backlog tables.
+> 4. Follow `.agents/rules/human-docs.md` when writing or editing docs (write for humans; keep AI routing in frontmatter).
+> 5. Refresh Sheets context with `python scripts/sync_sheets.py` and run `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` before finishing.
 
-## Core Docs
+## Tier 1 · Core Docs (Read First)
 
-- [Bản đồ tài liệu Omnify (Single Source of Truth)](docs/README.md): Mỗi loại thông tin chỉ nằm ở **một** chỗ. Trước khi ghi gì vào thư mục docs, tra bảng dưới đây.
-- [Kiến thức nền tảng & Quy chuẩn Omnify](docs/KNOWLEDGE.md) (owner: Nguyễn Miên Phú, status: final): - **Tên dự án:** Omnify — Nền tảng quản lý Omnichannel & Đồng bộ dữ liệu sàn TMĐT (Shopee, TikTok Shop).
-- [OMNIFY - DOCUMENT BASE & QUY CHUẨN VẬN HÀNH DỰ ÁN (AGILE TEAM OF 3)](docs/PROJECT_DOCUMENT_BASE.md): Tài liệu này đóng vai trò là **Nền tảng tri thức & Quy chuẩn làm việc chung (Document Base)** cho dự án **Omnify - Nền tảng quản lý Omnichannel và đồng bộ dữ...
-- [Danh sách Use Case (UC)](docs/USE_CASES.md) (owner: Trần Anh Hào, status: draft): Tài liệu gốc định nghĩa các mã `UC-NN`. Chỉ định nghĩa mỗi Use Case đúng 1 lần tại bảng dưới đây; chi tiết luồng nghiệp vụ tham chiếu từ Google Sheets tại [P...
-- [Yêu cầu chức năng (FR)](docs/REQUIREMENTS.md) (owner: Nguyễn Miên Phú, status: draft): ID không bao giờ đổi hay tái dùng. Yêu cầu bỏ đi thì ghi "(bỏ, YYYY-MM-DD: lý do)", không xoá.
-- [Kiến trúc hệ thống Omnify](docs/ARCHITECTURE.md) (owner: Nguyễn Miên Phú, status: draft): Tài liệu tổng hợp kiến trúc kỹ thuật của hệ thống Omnify. Các quyết định lựa chọn công nghệ khó đảo ngược được ghi tại [docs/decisions/](./decisions/0001-doc...
-- [Tiến độ & Nhật ký Catch-up nhóm](docs/PROGRESS.md) (owner: Nguyễn Miên Phú, status: draft): Tiến độ chi tiết từng task được đồng bộ tự động từ Google Sheets về:
+- [Bản đồ & Luật tài liệu (Agent Map)](docs/README.md) (~5 KB, owner: Nguyễn Miên Phú, status: final): Bản đồ Single Source of Truth, mã module, quy tắc ID bất biến và pipeline kiểm chứng tài liệu cho AI Agent.
+- [Kiến thức nền tảng & Quy chuẩn Omnify](docs/KNOWLEDGE.md) (~6 KB, owner: Nguyễn Miên Phú, status: final): Bối cảnh ĐACN HK261, GVHD, phạm vi đa sàn, 5 nguồn tham chiếu chuẩn, thành viên nhóm, DoD, 6 nguyên tắc và thuật ngữ.
+- [Kiến trúc hệ thống Omnify](docs/ARCHITECTURE.md) (~7 KB, owner: Nguyễn Miên Phú, status: draft): Kiến trúc thực tế 9 Domain Services (C4 Context & Container), cơ chế Sync Engine production-ready đã chốt ngày 05/12/2026, lưu ý tech stack dự kiến và quy chuẩn Observability.
+- [Danh sách Use Case (UC)](docs/USE_CASES.md) (~2 KB, owner: Trần Anh Hào, status: draft): Danh mục gốc định nghĩa mã Use Case (UC-NN) của hệ thống Omnify; lưu tham chiếu Google Sheet 188 User Stories và Google Doc 66 Use Cases.
+- [Yêu cầu chức năng (FR)](docs/REQUIREMENTS.md) (~1 KB, owner: Nguyễn Miên Phú, status: draft): Đặc tả yêu cầu chức năng (FR) bất biến theo 4 module SYNC, DATA, MKT, CORE kèm tiêu chí kiểm thử và truy vết Use Case.
+- [Tiến độ & Kiểm kê ĐACN](docs/PROGRESS.md) (~8 KB, owner: Nguyễn Miên Phú, status: draft): Tiến độ ĐACN HK261 theo 10 email trao đổi với GVHD, bảng kiểm kê 13 hạng mục tài liệu (có / ngoài Hub / thiếu) và mốc nộp báo cáo 19–21/12/2026.
+- [Hướng dẫn CRUD, Note & Cộng tác](docs/WORKFLOW_GUIDE.md) (~10 KB, owner: Nguyễn Miên Phú, status: final): Quy trình đầy đủ Thêm / Sửa / Xóa (CRUD) tài liệu bằng tay qua Web CMS và bằng AI Agent, cách bôi đen Note đoạn bất ổn, phân quyền người sửa và nhận thông báo.
 
-## Architecture Decisions (ADR)
+## Tier 2 · Architecture Decisions (ADR)
 
-- [0001 · Chuẩn hóa tri thức dự án theo Docs-in-Repo + VitePress + Agent Index](docs/decisions/0001-docs-as-code-and-vitepress-pipeline.md) (owner: Nguyễn Miên Phú, status: final): - Ngày: 2026-12-14
+- [0001 · Docs-in-Repo + VitePress + Agent Index](docs/decisions/0001-docs-as-code-and-vitepress-pipeline.md) (~4 KB, owner: Nguyễn Miên Phú, status: final): Chốt kiến trúc quản trị tài liệu Docs-as-Code một nguồn sự thật với VitePress, Sveltia Web CMS, llms.txt cho AI Agent và cổng kiểm check.ps1.
 
-## Research
+## Tier 2 · Research (On-Demand)
 
-- [BÁO CÁO NGHIÊN CỨU & THIẾT KẾ KIẾN TRÚC: HỆ THỐNG THANH TOÁN VÀ ĐỐI SOÁT TÀI CHÍNH OMNICHANNEL (OMNIFY)](docs/research/OMNICHANNEL_PAYMENT_AND_RECONCILIATION_RESEARCH.md): 1. [TỔNG QUAN BÀI TOÁN & TÍNH CẤP THIẾT](#1-tổng-quan-bài-toán--tính-cấp-thiết)
-- [BÁO CÁO NGHIÊN CỨU NGHIỆP VỤ & ĐỊNH HƯỚNG KIẾN TRÚC: HỆ THỐNG THANH TOÁN OMNICHANNEL](docs/research/OMNICHANNEL_PAYMENT_REPORT.md): Trong mô hình bán lẻ đa kênh (Omnichannel), các kênh sàn TMĐT (Shopee, TikTok Shop) đã có hạ tầng thanh toán khép kín do sàn tự vận hành. Vấn đề nhức nhối nh...
-- [BÁO CÁO NGHIÊN CỨU NGHIỆP VỤ & ĐỊNH HƯỚNG KIẾN TRÚC: HỆ THỐNG THANH TOÁN OMNICHANNEL](docs/research/OMNICHANNEL_PAYMENT_RESEARCH_V2.md): Trong mô hình bán lẻ đa kênh (Omnichannel), các kênh sàn TMĐT (Shopee, TikTok Shop) đã có hạ tầng thanh toán khép kín do sàn tự vận hành. Vấn đề nhức nhối nh...
+- [Tổng quan Nghiên cứu](docs/research/OVERVIEW.md) (~3 KB, owner: Nguyễn Miên Phú, status: final): Danh mục các báo cáo nghiên cứu nghiệp vụ và thiết kế chuyên sâu của nhóm Omnify.
+- [Quản lý Master Data, Mô hình hóa SPU/SKU & Đồng bộ Tồn kho](docs/research/MASTER_DATA_SKU_AND_INVENTORY_SYNC_RESEARCH.md) (~37 KB, owner: Nguyễn Miên Phú, status: draft): Đúc kết chuẩn quản trị SKU (OmniOrders), đánh giá các framework MDM/PIM–OMS–ATP, thiết kế schema PostgreSQL Hybrid Relational–JSONB, ánh xạ đa sàn (Shopee/TikTok Shop/Lazada) và cơ chế đồng bộ tồn kho chống overselling cho Omnify.
+- [Cẩm nang Tư duy What–Why–How & Đối chiếu Tài liệu Chính thống (Master Data, SKU, Tồn kho)](docs/research/MASTER_DATA_SKU_STUDY_GUIDE_AND_SOURCES.md) (~17 KB, owner: Nguyễn Miên Phú, status: draft): Khung tư duy 4 bước (What – Why – How – Govern) giúp nắm trọn bản chất Master Data, SPU/SKU và Đồng bộ Tồn kho Omnichannel, kèm bảng so sánh 9 nhóm tài liệu chính thống quốc tế đối chiếu với bài OmniOrders.
+- [Thanh toán & Đối soát Sổ kép](docs/research/OMNICHANNEL_PAYMENT_AND_RECONCILIATION_RESEARCH.md) (~24 KB, owner: Nguyễn Miên Phú, status: draft): Thiết kế chi tiết cơ chế Escrow sàn TMĐT, sổ cái kép (Double-Entry Ledger), Dynamic VietQR, HMAC Webhook và xử lý Partial Refund/COD.
+- [Định hướng Thanh toán POS & Web](docs/research/OMNICHANNEL_PAYMENT_REPORT.md) (~15 KB, owner: Nguyễn Miên Phú, status: draft): Khảo sát 3 hướng tích hợp thanh toán tại quầy (Core Banking, Payment Gateway, Open Banking VietQR) và cơ chế chống nhân đôi giao dịch.
+- [Bản dịch tiếng Việt: Hướng dẫn toàn diện về Quản lý SKU (OmniOrders)](docs/research/OMNIORDERS_SKU_GUIDE_VI.md) (~31 KB, owner: Nguyễn Miên Phú, status: draft): Bản dịch tiếng Việt đầy đủ bài 'Complete Guide to SKU Management for E-commerce [2026]' của OmniOrders kèm chú thích thuật ngữ phục vụ nghiên cứu dự án Omnify.
+- [Dàn ý Nghiên cứu Giai đoạn 1 (MECE): Master Data, SPU/SKU & Đồng bộ Tồn kho](docs/research/PHASE1_MASTER_DATA_SKU_INVENTORY_RESEARCH_PLAN.md) (~9 KB, owner: Nguyễn Miên Phú, status: draft): Kế hoạch chia nhỏ 5 chặng – 9 task nghiên cứu Giai đoạn 1 theo chuẩn MECE cho mảng Quản lý Master Data, Mô hình hóa Sản phẩm/SKU và Đồng bộ Tồn kho (Shopee & TikTok Shop).
 
-## Synced Project Context (Google Sheets)
+## Tier 2 · Synced Project Context (Google Sheets)
 
-- [OMNIFY PROJECT CONTEXT DASHBOARD (AGENT READY)](docs/context/CONTEXT_INDEX.md): 1. **Đọc tổng quan dự án & DoD:** Mở file `Project_Overview.md`.
-- [CHANGELOG](docs/context/Changelog.md): *Chưa có dữ liệu trong sheet này.*
-- [CONFLICT_AGREEMENT](docs/context/Conflict_Agreement.md): Project documentation.
-- [DOCUMENT_BASE](docs/context/Document_Base.md): Project documentation.
-- [PRODUCT_BACKLOG](docs/context/Product_Backlog.md): Project documentation.
-- [PROJECT_OVERVIEW](docs/context/Project_Overview.md): Project documentation.
-- [QA](docs/context/QA.md): Project documentation.
-- [SPRINT_PLANNING](docs/context/Sprint_Planning.md): Project documentation.
-- [TASK_POOL](docs/context/Task_Pool.md): Project documentation.
+- [OMNIFY PROJECT CONTEXT DASHBOARD (AGENT READY)](docs/context/CONTEXT_INDEX.md) (~3 KB): 1. **Đọc tổng quan dự án & DoD:** Mở file [Project_Overview.md](./Project_Overview.md).
+- [CHANGELOG](docs/context/Changelog.md) (~1 KB): *Chưa có dữ liệu trong sheet này.*
+- [CONFLICT_AGREEMENT](docs/context/Conflict_Agreement.md) (~1 KB): Project documentation.
+- [DOCUMENT_BASE](docs/context/Document_Base.md) (~1 KB): *Chưa có dữ liệu trong sheet này.*
+- [PRODUCT_BACKLOG](docs/context/Product_Backlog.md) (~43 KB): Project documentation.
+- [PROJECT_OVERVIEW](docs/context/Project_Overview.md) (~2 KB): **DỰ ÁN: OMNIFY - NỀN TẢNG QUẢN LÝ OMNICHANNEL & ĐỒNG BỘ DỮ LIỆU SÀN TMĐT**
+- [QA](docs/context/QA.md) (~1 KB): Project documentation.
+- [SPRINT_PLANNING](docs/context/Sprint_Planning.md) (~1 KB): Project documentation.
+- [TASK_POOL](docs/context/Task_Pool.md) (~1 KB): Project documentation.

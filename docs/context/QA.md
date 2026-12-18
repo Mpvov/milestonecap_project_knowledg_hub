@@ -1,6 +1,6 @@
 # QA
 
-> Tự động đồng bộ từ Google Sheets lúc: `2026-12-18 03:01:54`
+> Nguồn đồng bộ từ Google Sheets dự án Omnify ([mở bảng gốc](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit)).
 
 | # | Question | Answer | Document That Tell |
 | --- | --- | --- | --- |

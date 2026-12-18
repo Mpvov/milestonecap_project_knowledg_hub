@@ -1,11 +1,10 @@
 {
   "sheet_name": "Conflict_Agreement",
   "gid": "912664490",
-  "updated_at": "2026-12-18T03:01:54.258431",
-  "total_rows": 2,
+  "total_rows": 1,
   "headers": [
     "Point",
-    "Mô tả ",
+    "Mô tả",
     "Status",
     "Chốt",
     "Lí do"

@@ -19,6 +19,7 @@ trigger: always_on
 | Bài học về | Lưu vào |
 | :--- | :--- |
 | Văn phong, sở thích riêng của người dùng | `~/.gemini/GEMINI.md` hoặc `~/.claude/CLAUDE.md` (toàn cục, không commit) |
+| Văn phong viết tài liệu dự án cho người đọc | `.agents/rules/human-docs.md` |
 | Luật chung cả repo | `AGENTS.md` gốc |
 | Riêng một module | `<module>/AGENTS.md`, mục Bài học |
 | Cách viết file agent | file này |

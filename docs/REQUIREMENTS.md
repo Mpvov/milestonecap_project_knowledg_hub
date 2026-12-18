@@ -1,8 +1,9 @@
 ---
 title: Yêu cầu chức năng (FR)
+summary: "Đặc tả yêu cầu chức năng (FR) bất biến theo 4 module SYNC, DATA, MKT, CORE kèm tiêu chí kiểm thử và truy vết Use Case."
 owner: Nguyễn Miên Phú
 status: draft
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # Yêu cầu chức năng

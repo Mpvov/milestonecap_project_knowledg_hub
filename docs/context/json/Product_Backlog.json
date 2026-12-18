@@ -1,47 +1,27 @@
 {
   "sheet_name": "Product_Backlog",
   "gid": "237611422",
-  "updated_at": "2026-12-18T03:01:53.413824",
-  "total_rows": 190,
+  "total_rows": 188,
   "headers": [
-    "Feature",
-    "",
-    "",
-    "",
-    "",
-    "Decision",
-    "",
-    "",
-    "",
-    "Owner",
-    "",
-    "",
-    "Infomation",
-    "",
-    "",
-    "",
-    ""
+    "Feature ID",
+    "Module",
+    "Feature Name",
+    "Title",
+    "Nội dung",
+    "MoSCoW",
+    "Priority",
+    "Cost",
+    "P/C",
+    "PIC",
+    "Follower",
+    "Status",
+    "PR Link",
+    "DoD Check / QC",
+    "Note",
+    "PRD Link",
+    "Parent ID"
   ],
   "rows": [
-    [
-      "Feature ID",
-      "Module",
-      "Feature Name",
-      "Title",
-      "Nội dung",
-      "MoSCoW",
-      "Priority",
-      "Cost",
-      "P/C",
-      "PIC",
-      "Follower",
-      "Status",
-      "PR Link",
-      "DoD Check / QC",
-      "Note",
-      "PRD Link",
-      "Parent ID "
-    ],
     [
       "FT-001",
       "Home Page",
@@ -81,9 +61,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-002",
+      "Tài khoản & Xác thực",
+      "Sign up",
       "Xác thực tài khoản",
       "Gửi email hoặc OTP để xác thực tài khoản trước khi cho phép sử dụng đầy đủ chức năng.",
       "Must Have",
@@ -119,9 +99,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-003",
+      "Tài khoản & Xác thực",
+      "Sign in",
       "Giới hạn đăng nhập thất bại",
       "Khóa tạm thời hoặc yêu cầu CAPTCHA khi có quá nhiều lần đăng nhập sai.",
       "Must Have",
@@ -138,9 +118,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-003",
+      "Tài khoản & Xác thực",
+      "Sign in",
       "Quản lý phiên đăng nhập",
       "Hiển thị các thiết bị đang đăng nhập và cho phép đăng xuất khỏi thiết bị khác.",
       "Must Have",
@@ -195,9 +175,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-005",
+      "Tài khoản & Xác thực",
+      "Mật khẩu",
       "Đổi mật khẩu",
       "Cho phép người dùng đổi mật khẩu sau khi xác nhận mật khẩu hiện tại.",
       "Must Have",
@@ -254,8 +234,8 @@
     [
       "FT-008",
       "Master data",
-      "Integrate & mappingcategory của sàn thương mại điệntử với hệ thống",
-      "Sync data category từ sàn về hệthống",
+      "Integrate & mapping\ncategory của sàn thương mại điện\ntử với hệ thống",
+      "Sync data category từ sàn về hệ\nthống",
       "Tải và cập nhật cây category mới nhất từ từng sàn thương mại điện tử.",
       "Must Have",
       "3",
@@ -271,9 +251,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-008",
+      "Master data",
+      "Integrate & mapping\ncategory của sàn thương mại điện\ntử với hệ thống",
       "Mapping category",
       "Mapping category của sàn tương ứng với hệ thống.",
       "Must Have",
@@ -290,11 +270,11 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-008",
+      "Master data",
+      "Integrate & mapping\ncategory của sàn thương mại điện\ntử với hệ thống",
       "Xem danh sách category",
-      "Hiển thị danh sách category với mã, tên, category cha, cấp độ, trạng thái và ngày cập nhật.Hỗ trợ search theo tên, filter theo status.",
+      "Hiển thị danh sách category với mã, tên, category cha, cấp độ, trạng thái và ngày cập nhật.\nHỗ trợ search theo tên, filter theo status.",
       "Must Have",
       "3",
       "2",
@@ -311,9 +291,9 @@
     [
       "FT-009",
       "Master data",
-      "Integrate & mappingatrribute của sàn thương mại điệntử với hệ thống",
-      "Sync data attribute từ sàn về hệthống",
-      "Tải và cập nhật leaf category mới nhất từ từng sàn thương mại điện tử. (Chỉ sync attribute của category đãđược map)",
+      "Integrate & mapping\natrribute của sàn thương mại điện\ntử với hệ thống",
+      "Sync data attribute từ sàn về hệ\nthống",
+      "Tải và cập nhật leaf category mới nhất từ từng sàn thương mại điện tử. (Chỉ sync attribute của category đã\nđược map)",
       "Must Have",
       "3",
       "2",
@@ -328,9 +308,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-009",
+      "Master data",
+      "Integrate & mapping\natrribute của sàn thương mại điện\ntử với hệ thống",
       "Mapping attribute",
       "Mapping attribute của sàn tương ứng với hệ thống.",
       "Must Have",
@@ -347,9 +327,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-009",
+      "Master data",
+      "Integrate & mapping\natrribute của sàn thương mại điện\ntử với hệ thống",
       "Xem danh sách attribue",
       "Hiển thị danh sách attribute trạng thái và ngày cập nhật. Hỗ trợ search theo tên, filter theo status.",
       "Must Have",
@@ -368,7 +348,7 @@
     [
       "FT-010",
       "Master data",
-      "Integrate & mappingbrand của sàn thương mại điệntử với hệ thống",
+      "Integrate & mapping\nbrand của sàn thương mại điện\ntử với hệ thống",
       "Sync data brand từ sàn về hệ thống",
       "Cho phép sync data từ sàn về hệ thống, update định kì hoặc realtime.",
       "Must Have",
@@ -385,9 +365,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-010",
+      "Master data",
+      "Integrate & mapping\nbrand của sàn thương mại điện\ntử với hệ thống",
       "Mapping brand",
       "Mapping brand của sàn tương ứng với hệ thống.",
       "Must Have",
@@ -404,11 +384,11 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-010",
+      "Master data",
+      "Integrate & mapping\nbrand của sàn thương mại điện\ntử với hệ thống",
       "Xem danh sách brand",
-      "Hiển thị danh sách brand, trạng thái và ngày cập nhật.Hỗ trợ search theo tên, filter theo status.",
+      "Hiển thị danh sách brand, trạng thái và ngày cập nhật.\nHỗ trợ search theo tên, filter theo status.",
       "Must Have",
       "3",
       "2",
@@ -423,9 +403,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-010",
+      "Master data",
+      "Integrate & mapping\nbrand của sàn thương mại điện\ntử với hệ thống",
       "Theo dõi thay đổi từ sàn",
       "Phát hiện danh mục hoặc thuộc tính của sàn bị thay đổi, ngừng hỗ trợ hoặc bổ sung mới.",
       "Must Have",
@@ -446,7 +426,7 @@
       "Master data",
       "Attribute",
       "Xem danh sách attribute nội bộ",
-      "Hiển thị danh sách attribute với mã, tên, kiểu dữ liệu, đơn/đa giá trị, loại (mô tả hoặc sinh biến thể), sốcategory đang dùng, trạng thái và ngày cập nhật. Hỗ trợ search theo tên, filter theo kiểu và trạng thái.",
+      "Hiển thị danh sách attribute với mã, tên, kiểu dữ liệu, đơn/đa giá trị, loại (mô tả hoặc sinh biến thể), số\ncategory đang dùng, trạng thái và ngày cập nhật. Hỗ trợ search theo tên, filter theo kiểu và trạng thái.",
       "Must Have",
       "3",
       "2",
@@ -461,11 +441,11 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-011",
+      "Master data",
+      "Attribute",
       "Tạo attribute nội bộ",
-      "Tạo attribute với tên, mã, kiểu dữ liệu (text, số, ngày, enum đơn, enum đa), đơn vị đo, loại attribute (mô tảhoặc sinh biến thể), mô tả và trạng thái.",
+      "Tạo attribute với tên, mã, kiểu dữ liệu (text, số, ngày, enum đơn, enum đa), đơn vị đo, loại attribute (mô tả\nhoặc sinh biến thể), mô tả và trạng thái.",
       "Must Have",
       "3",
       "2",
@@ -480,11 +460,11 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-011",
+      "Master data",
+      "Attribute",
       "Cập nhật attribute nội bộ",
-      "Chỉnh sửa thông tin attribute. Chặn đổi kiểu dữ liệu khi attribute đã được gán cho sản phẩm và cảnh báotác động.",
+      "Chỉnh sửa thông tin attribute. Chặn đổi kiểu dữ liệu khi attribute đã được gán cho sản phẩm và cảnh báo\ntác động.",
       "Must Have",
       "3",
       "2",
@@ -499,9 +479,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-011",
+      "Master data",
+      "Attribute",
       "Xem chi tiết attribute",
       "Hiển thị đầy đủ thông tin attribute, danh sách giá trị, danh sách category đang sử dụng và trạng thái mapping sang từng sàn",
       "Must Have",
@@ -518,9 +498,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-011",
+      "Master data",
+      "Attribute",
       "Xóa attribute nội bộ",
       "Xóa mềm attribute chưa được gán cho category hoặc sản phẩm nào.",
       "Should Have",
@@ -541,7 +521,7 @@
       "Master data",
       "Category",
       "Xem danh sách category",
-      "Hiển thị danh sách category với mã, tên, category cha, cấp độ, trạng thái và ngày cập nhật.Hỗ trợ search theo tên, filter theo status.",
+      "Hiển thị danh sách category với mã, tên, category cha, cấp độ, trạng thái và ngày cập nhật.\nHỗ trợ search theo tên, filter theo status.",
       "Must Have",
       "3",
       "2",
@@ -556,9 +536,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-012",
+      "Master data",
+      "Category",
       "Tạo category",
       "Cho phép tạo category hoặc chỉnh sửa với tên, mã, mô tả, category cha và trạng thái hoạt động.",
       "Must Have",
@@ -575,9 +555,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-012",
+      "Master data",
+      "Category",
       "Xem chi tiết category",
       "Hiển thị đầy đủ thông tin category và danh sách category con.",
       "Must Have",
@@ -594,11 +574,11 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-012",
+      "Master data",
+      "Category",
       "Xóa category",
-      "Xóa mềm category chưa được sử dụng hoặc không có category con. khi xóa thì những product có link vớicategory thì phải handle.",
+      "Xóa mềm category chưa được sử dụng hoặc không có category con. khi xóa thì những product có link với\ncategory thì phải handle.",
       "Must Have",
       "3",
       "2",
@@ -613,9 +593,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-012",
+      "Master data",
+      "Category",
       "Kích hoạt/ngừng sử dụng",
       "Cho phép bật hoặc tắt category mà không xóa dữ liệu.",
       "Must Have",
@@ -632,9 +612,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-012",
+      "Master data",
+      "Category",
       "Tìm kiếm category",
       "Tìm kiếm theo mã, tên hoặc từ khóa.",
       "Must Have",
@@ -651,9 +631,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-012",
+      "Master data",
+      "Category",
       "Kiểm tra category trùng",
       "Cảnh báo khi mã hoặc tên category đã tồn tại.",
       "Must Have",
@@ -670,9 +650,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-012",
+      "Master data",
+      "Category",
       "Xem sản phẩm thuộc category",
       "Hiển thị danh sách sản phẩm đang được gán vào category.",
       "Must Have",
@@ -708,9 +688,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Tạo brand",
       "Tạo brand mới với tên, mã, mô tả, logo và trạng thái hoạt động.",
       "Must Have",
@@ -727,9 +707,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Cập nhật brand",
       "Chỉnh sửa tên, mô tả, logo, website và thông tin liên quan.",
       "Must Have",
@@ -746,9 +726,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Xem chi tiết brand",
       "Hiển thị đầy đủ thông tin brand và số lượng sản phẩm đang sử dụng.",
       "Must Have",
@@ -765,9 +745,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Xóa brand",
       "Xóa mềm brand chưa được gán cho sản phẩm.",
       "Must Have",
@@ -784,9 +764,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Kích hoạt/ngừng sử dụng",
       "Cho phép bật hoặc tắt brand mà không xóa dữ liệu.",
       "Must Have",
@@ -803,9 +783,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Quản lý logo brand",
       "Tải lên, thay đổi hoặc xóa logo của brand.",
       "Must Have",
@@ -822,9 +802,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Tìm kiếm brand",
       "Tìm kiếm theo mã, tên hoặc từ khóa.",
       "Must Have",
@@ -841,9 +821,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Lọc brand",
       "Lọc theo trạng thái hoạt động hoặc thời gian cập nhật.",
       "Must Have",
@@ -860,9 +840,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Kiểm tra brand trùng",
       "Cảnh báo khi mã hoặc tên brand đã tồn tại.",
       "Must Have",
@@ -879,9 +859,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Xem sản phẩm theo brand",
       "Hiển thị danh sách sản phẩm đang được gán cho brand.",
       "Must Have",
@@ -898,9 +878,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Chuyển sản phẩm sang brand khác",
       "Chuyển toàn bộ sản phẩm từ brand cũ sang brand mới trước khi ngừng sử dụng.",
       "Must Have",
@@ -917,9 +897,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-013",
+      "Master data",
+      "Brand",
       "Đăng kí brand mới qua sàn",
       "Cho phép đăng kí 1 brand mới qua sàn và theo dõi trạng thái.",
       "Should Have",
@@ -955,9 +935,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-015",
+      "Quản lý shop",
+      "Shop management",
       "Xem chi tiết shop",
       "Hiển thị mã shop, tên shop, khu vực, loại shop, trạng thái, scope được cấp và token expiration.",
       "Must Have",
@@ -974,9 +954,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-015",
+      "Quản lý shop",
+      "Shop management",
       "Add/update shop",
       "Cho phép tạo và cập nhật thông tin của shop.",
       "Must Have",
@@ -993,9 +973,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-015",
+      "Quản lý shop",
+      "Shop management",
       "Kích hoạt shop",
       "Cho phép đưa shop vào trạng thái hoạt động và thực hiện đồng bộ.",
       "Must Have",
@@ -1012,9 +992,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-015",
+      "Quản lý shop",
+      "Shop management",
       "Change status shop",
       "Cho phép tạm dừng và ngắt kết nối với shop.",
       "Must Have",
@@ -1050,9 +1030,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-016",
+      "Quản lý shop",
+      "Shop dashboard",
       "Dashboard doanh thu",
       "Cho phép thống kê doanh thu filter theo theo range date theo từng kênh.",
       "Must Have",
@@ -1069,9 +1049,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-016",
+      "Quản lý shop",
+      "Shop dashboard",
       "Dashboard số lượng đơn",
       "Cho phép thống kê đơn hàng filter theo theo range date theo từng kênh.",
       "Must Have",
@@ -1107,9 +1087,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-016",
+      "Dashboard quản lí sản phẩm theo shop",
+      "Tổng quan hệ thống",
       "Thống kê trạng thái sản phẩm",
       "Thống kê sản phẩm theo trạng thái nháp, đang hoạt động, ngừng bán, lỗi và chờ đồng bộ.",
       "Must Have",
@@ -1126,9 +1106,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-016",
+      "Dashboard quản lí sản phẩm theo shop",
+      "Tổng quan hệ thống",
       "Thống kê theo kênh bán",
       "Hiển thị số lượng sản phẩm đã kết nối và đang hoạt động trên từng sàn thương mại điện tử.",
       "Must Have",
@@ -1145,9 +1125,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-016",
+      "Dashboard quản lí sản phẩm theo shop",
+      "Tổng quan hệ thống",
       "Tình trạng đồng bộ",
       "Hiển thị tổng số bản ghi đồng bộ thành công, thất bại, đang xử lý và chờ thử lại.",
       "Must Have",
@@ -1183,9 +1163,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-017",
+      "Dashboard quản lí sản phẩm theo shop",
+      "Báo cáo nhanh",
       "Top sản phẩm có lỗi",
       "Liệt kê các sản phẩm phát sinh lỗi đồng bộ nhiều nhất để ưu tiên xử lý.",
       "Must Have",
@@ -1206,7 +1186,7 @@
       "Quản lý sản phẩm",
       "Danh sách sản phẩm",
       "Xem danh sách sản phẩm",
-      "Hiển thị danh sách sản phẩm với mã, tên, trạng thái, số biến thể, tồn kho và các kênh đã liên kết. warningnếu tồn kho dưới 5 sản phẩm.",
+      "Hiển thị danh sách sản phẩm với mã, tên, trạng thái, số biến thể, tồn kho và các kênh đã liên kết. warning\nnếu tồn kho dưới 5 sản phẩm.",
       "Must Have",
       "3",
       "2",
@@ -1221,9 +1201,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-018",
+      "Quản lý sản phẩm",
+      "Danh sách sản phẩm",
       "Tìm kiếm sản phẩm",
       "Tìm kiếm theo tên, SKU, barcode, mã sản phẩm nội bộ hoặc mã sản phẩm trên sàn.",
       "Must Have",
@@ -1240,9 +1220,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-018",
+      "Quản lý sản phẩm",
+      "Danh sách sản phẩm",
       "Lọc và sắp xếp",
       "Lọc theo trạng thái, danh mục, thương hiệu, kênh bán, lỗi đồng bộ, tồn kho và thời gian cập nhật.",
       "Must Have",
@@ -1278,9 +1258,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-019",
+      "Quản lý sản phẩm",
+      "Sản phẩm",
       "Cập nhật sản phẩm",
       "Cho phép sửa thông tin sản phẩm và lựa chọn các kênh cần đồng bộ thay đổi.",
       "Must Have",
@@ -1297,9 +1277,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-019",
+      "Quản lý sản phẩm",
+      "Sản phẩm",
       "Nhân bản sản phẩm",
       "Tạo sản phẩm mới bằng cách sao chép thông tin từ sản phẩm hiện có.",
       "Must Have",
@@ -1316,9 +1296,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-019",
+      "Quản lý sản phẩm",
+      "Sản phẩm",
       "Lưu nháp",
       "Cho phép lưu sản phẩm chưa hoàn thiện ở trạng thái nháp.",
       "Must Have",
@@ -1335,9 +1315,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-019",
+      "Quản lý sản phẩm",
+      "Sản phẩm",
       "Kích hoạt hoặc ngừng bán",
       "Thay đổi trạng thái kinh doanh của sản phẩm trong hệ thống và tùy chọn đồng bộ sang các sàn.",
       "Must Have",
@@ -1354,9 +1334,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-019",
+      "Quản lý sản phẩm",
+      "Sản phẩm",
       "Xóa hoặc lưu trữ sản phẩm",
       "Cho phép xóa mềm hoặc lưu trữ sản phẩm để giữ lại lịch sử.",
       "Must Have",
@@ -1392,9 +1372,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-020",
+      "Quản lý sản phẩm",
+      "Biến thể",
       "Quản lý SKU",
       "Quản lý SKU, barcode, giá, tồn kho, trọng lượng và kích thước cho từng biến thể.",
       "Must Have",
@@ -1411,9 +1391,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-020",
+      "Quản lý sản phẩm",
+      "Biến thể",
       "Tạo ma trận biến thể",
       "Tự động sinh tổ hợp SKU từ các giá trị thuộc tính được lựa chọn.",
       "Must Have",
@@ -1449,9 +1429,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-021",
+      "Quản lý sản phẩm",
+      "Dữ liệu mở rộng",
       "Quản lý thương hiệu",
       "Chọn thương hiệu có sẵn hoặc gửi yêu cầu tạo thương hiệu tùy theo quy định của từng sàn.",
       "Must Have",
@@ -1468,9 +1448,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-021",
+      "Quản lý sản phẩm",
+      "Dữ liệu mở rộng",
       "Quản lý thông tin vận chuyển",
       "Lưu cân nặng, chiều dài, chiều rộng, chiều cao, loại hàng và các cấu hình vận chuyển.",
       "Must Have",
@@ -1544,9 +1524,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT- 024",
+      "Hình ảnh & Nội dung",
+      "Hình ảnh",
       "Sắp xếp hình ảnh",
       "Kéo thả để thay đổi thứ tự hiển thị hình ảnh.",
       "Must Have",
@@ -1563,9 +1543,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT- 024",
+      "Hình ảnh & Nội dung",
+      "Hình ảnh",
       "Kiểm tra tiêu chuẩn hình ảnh",
       "Kiểm tra định dạng, dung lượng, tỷ lệ, độ phân giải và số lượng ảnh theo từng sàn.",
       "Must Have",
@@ -1582,9 +1562,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT- 024",
+      "Hình ảnh & Nội dung",
+      "Hình ảnh",
       "Tối ưu hình ảnh",
       "Nén hoặc chuyển đổi hình ảnh để phù hợp với giới hạn của kênh đích.",
       "Must Have",
@@ -1639,9 +1619,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-026",
+      "Hình ảnh & Nội dung",
+      "Mô tả",
       "Nội dung riêng theo kênh",
       "Cho phép tùy chỉnh tiêu đề, mô tả và từ khóa riêng cho từng sàn.",
       "Must Have",
@@ -1658,9 +1638,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-026",
+      "Hình ảnh & Nội dung",
+      "Mô tả",
       "Kiểm tra nội dung bị cấm",
       "Cảnh báo từ khóa, ký tự, đường dẫn hoặc nội dung không được sàn cho phép.",
       "Must Have",
@@ -1715,9 +1695,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-028",
+      "Giá bán",
+      "Giá theo kênh",
       "Thiết lập quy tắc tính giá",
       "Tính giá theo công thức dựa trên giá cơ bản, phí sàn, lợi nhuận mục tiêu hoặc phần trăm cộng thêm.",
       "Must Have",
@@ -1734,11 +1714,11 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-028",
+      "Giá bán",
+      "Giá theo kênh",
       "Làm tròn giá",
-      "Cấu hình quy tắc làm tròn giá theo đơn vị tiền tệ hoặc quy tắc kinh doanh. ",
+      "Cấu hình quy tắc làm tròn giá theo đơn vị tiền tệ hoặc quy tắc kinh doanh.",
       "Must Have",
       "3",
       "2",
@@ -1772,9 +1752,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-029",
+      "Giá bán",
+      "Lịch giá",
       "Kiểm tra chồng lấn lịch giá",
       "Ngăn nhiều mức giá có hiệu lực chồng lấn trên cùng SKU và cùng kênh.",
       "Must Have",
@@ -1791,9 +1771,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-029",
+      "Giá bán",
+      "Lịch giá",
       "Theo dõi giá có hiệu lực",
       "Xác định giá đã, đang và sẽ được áp dụng tại từng thời điểm.",
       "Must Have",
@@ -1886,9 +1866,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-033",
+      "Giá bán",
+      "Tồn kho",
       "Điều chỉnh tồn kho",
       "Cho phép tăng, giảm hoặc đặt lại tồn kho kèm lý do và lịch sử thao tác.",
       "Must Have",
@@ -1924,9 +1904,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-034",
+      "Giá bán",
+      "Thiết lập tồn kho đệm",
       "Thiết lập tồn kho đệm",
       "Giữ lại số lượng an toàn không công bố lên sàn để hạn chế bán vượt tồn.",
       "Must Have",
@@ -1962,9 +1942,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-035",
+      "Giá bán",
+      "Đồng bộ tồn kho",
       "Nhận tồn kho từ sàn",
       "Tùy cấu hình, lấy dữ liệu tồn kho trên sàn để đối soát hoặc cập nhật về hệ thống.",
       "Must Have",
@@ -2038,9 +2018,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-038",
+      "Listing theo kênh",
+      "Liên kết sản phẩm",
       "Liên kết SKU với seller SKU",
       "Mapping SKU nội bộ với mã SKU hoặc model ID của sàn.",
       "Must Have",
@@ -2114,9 +2094,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-041",
+      "Listing theo kênh",
+      "Trạng thái listing",
       "Bật hoặc tắt bán trên sàn",
       "Gửi yêu cầu kích hoạt hoặc ngừng bán listing khi API của sàn hỗ trợ.",
       "Must Have",
@@ -2171,9 +2151,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-043",
+      "Listing theo kênh",
+      "Đối soát",
       "Chọn nguồn dữ liệu ưu tiên",
       "Cho phép cấu hình hệ thống nội bộ hoặc sàn là nguồn dữ liệu ưu tiên cho từng nhóm thông tin.",
       "Must Have",
@@ -2209,9 +2189,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-044",
+      "Đồng bộ dữ liệu",
+      "Đồng bộ thủ công",
       "Đồng bộ hàng loạt",
       "Cho phép chọn nhiều sản phẩm và thực hiện đồng bộ hàng loạt theo kênh.",
       "Must Have",
@@ -2247,9 +2227,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-045",
+      "Đồng bộ dữ liệu",
+      "Đồng bộ tự động",
       "Đồng bộ theo lịch",
       "Cho phép cấu hình lịch đồng bộ định kỳ theo phút, giờ hoặc ngày.",
       "Must Have",
@@ -2285,9 +2265,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-046",
+      "Đồng bộ dữ liệu",
+      "Chiến lược đồng bộ",
       "Đồng bộ phần thay đổi",
       "Chỉ gửi các trường đã thay đổi để giảm số lượng request và hạn chế vượt rate limit.",
       "Must Have",
@@ -2323,9 +2303,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-047",
+      "Đồng bộ dữ liệu",
+      "Hàng đợi",
       "Ưu tiên tác vụ",
       "Cho phép ưu tiên tác vụ quan trọng như cập nhật tồn kho trước nội dung sản phẩm.",
       "Must Have",
@@ -2361,9 +2341,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-048",
+      "Đồng bộ dữ liệu",
+      "Retry",
       "Thử lại thủ công",
       "Cho phép người dùng chọn tác vụ thất bại để chạy lại sau khi sửa dữ liệu.",
       "Must Have",
@@ -2475,9 +2455,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-053",
+      "Đồng bộ dữ liệu",
+      "Xử lý xung độ",
       "Giải quyết xung đột",
       "Cho phép chọn giữ dữ liệu nội bộ, giữ dữ liệu sàn hoặc merge thủ công.",
       "Must Have",
@@ -2513,9 +2493,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-054",
+      "Nhật ký & Lỗi đồng bộ",
+      "Lịch sử tác vụ",
       "Chi tiết request và response",
       "Lưu thông tin request, response đã che dữ liệu nhạy cảm và mã tham chiếu từ sàn.",
       "Must Have",
@@ -2551,9 +2531,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-055",
+      "Nhật ký & Lỗi đồng bộ",
+      "Lỗi",
       "Hiển thị lỗi dễ hiểu",
       "Chuyển đổi mã lỗi kỹ thuật của sàn thành mô tả và hướng dẫn xử lý cho người dùng.",
       "Must Have",
@@ -2570,9 +2550,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-055",
+      "Nhật ký & Lỗi đồng bộ",
+      "Lỗi",
       "Nhóm lỗi theo nguyên nhân",
       "Nhóm nhiều tác vụ có cùng nguyên nhân để người dùng xử lý hàng loạt.",
       "Must Have",
@@ -2589,9 +2569,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-055",
+      "Nhật ký & Lỗi đồng bộ",
+      "Lỗi",
       "Đánh dấu đã xử lý",
       "Cho phép người dùng ghi chú và đánh dấu lỗi đã được xử lý.",
       "Must Have",
@@ -2665,9 +2645,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-058",
+      "Import & Export",
+      "Import sản phẩm",
       "Import sản phẩm hàng loạt",
       "Cho phép tạo hoặc cập nhật nhiều sản phẩm và SKU từ file.",
       "Must Have",
@@ -2684,9 +2664,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-058",
+      "Import & Export",
+      "Import sản phẩm",
       "Kiểm tra dữ liệu import",
       "Validate định dạng, trường bắt buộc, dữ liệu trùng và mapping trước khi ghi dữ liệu.",
       "Must Have",
@@ -2703,9 +2683,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-058",
+      "Import & Export",
+      "Import sản phẩm",
       "Xem trước kết quả import",
       "Hiển thị số dòng hợp lệ, cảnh báo và lỗi trước khi người dùng xác nhận import.",
       "Must Have",
@@ -2722,9 +2702,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-058",
+      "Import & Export",
+      "Import sản phẩm",
       "Tải file lỗi",
       "Xuất lại các dòng lỗi kèm cột mô tả nguyên nhân để người dùng sửa.",
       "Must Have",
@@ -2760,9 +2740,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-059",
+      "Import & Export",
+      "Export sản phẩm",
       "Export theo kênh",
       "Xuất dữ liệu đã được chuyển đổi theo cấu trúc hoặc yêu cầu của từng sàn.",
       "Must Have",
@@ -2800,7 +2780,7 @@
     [
       "FT-061",
       "Thông báo",
-      "Thông báo trong hệ thống ",
+      "Thông báo trong hệ thống",
       "Trung tâm thông báo",
       "Hiển thị thông báo về lỗi đồng bộ, token, tồn kho, trạng thái listing và kết quả import.",
       "Must Have",
@@ -2855,9 +2835,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-063",
+      "Thông báo",
+      "Cấu hình",
       "Cấu hình người nhận",
       "Chọn vai trò hoặc thành viên nhận cảnh báo theo loại sự kiện.",
       "Must Have",
@@ -2874,9 +2854,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-063",
+      "Thông báo",
+      "Cấu hình",
       "Cấu hình ngưỡng cảnh báo",
       "Thiết lập ngưỡng tồn kho, tỷ lệ lỗi hoặc thời gian token sắp hết hạn.",
       "Must Have",
@@ -2969,9 +2949,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-067",
+      "Quản trị hệ thống",
+      "Kênh tích hợp",
       "Quản lý giới hạn tích hợp",
       "Thiết lập giới hạn số gian hàng, số sản phẩm hoặc số lượt đồng bộ theo gói.",
       "Must Have",
@@ -3216,9 +3196,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-079",
+      "Policy",
+      "Quy tắc đồng bộ",
       "Cấu hình nguồn dữ liệu chính",
       "Chọn hệ thống nội bộ hoặc sàn làm nguồn dữ liệu chính theo từng loại dữ liệu.",
       "Must Have",
@@ -3235,9 +3215,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-079",
+      "Policy",
+      "Quy tắc đồng bộ",
       "Cấu hình khung giờ đồng bộ",
       "Thiết lập khung giờ hoặc khoảng thời gian không thực hiện tác vụ đồng bộ lớn.",
       "Must Have",
@@ -3273,9 +3253,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-080",
+      "Policy",
+      "Dữ liệu",
       "Cấu hình trường tùy chỉnh",
       "Cho phép tạo trường dữ liệu tùy chỉnh bổ sung cho sản phẩm nếu cần.",
       "Must Have",
@@ -3311,9 +3291,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-081",
+      "Workspace & Phân quyền",
+      "Workspace",
       "Cập nhật thông tin workspace",
       "Cho phép cập nhật tên, logo, múi giờ, ngôn ngữ và thông tin doanh nghiệp.",
       "Should Have",
@@ -3349,9 +3329,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-082",
+      "Workspace & Phân quyền",
+      "Thành viên",
       "Quản lý thành viên",
       "Xem danh sách, trạng thái, vai trò và thời điểm tham gia của thành viên.",
       "Should Have",
@@ -3368,9 +3348,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-082",
+      "Workspace & Phân quyền",
+      "Thành viên",
       "Khóa hoặc xóa thành viên",
       "Cho phép chủ workspace khóa quyền truy cập hoặc xóa thành viên khỏi workspace.",
       "Should Have",
@@ -3406,9 +3386,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-083",
+      "Workspace & Phân quyền",
+      "Vai trò",
       "Phân quyền theo chức năng",
       "Phân quyền xem, tạo, sửa, xóa, import, export, kết nối sàn và thực hiện đồng bộ.",
       "Should Have",
@@ -3482,9 +3462,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-086",
+      "Kết nối sàn TMĐT",
+      "Gian hàng",
       "Kết nối nhiều gian hàng",
       "Cho phép một workspace kết nối nhiều gian hàng trên cùng một sàn hoặc nhiều sàn khác nhau.",
       "Must Have",
@@ -3501,9 +3481,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-086",
+      "Kết nối sàn TMĐT",
+      "Gian hàng",
       "Xem thông tin gian hàng",
       "Hiển thị tên shop, mã shop, khu vực, trạng thái kết nối, quyền API và thời gian hết hạn token.",
       "Must Have",
@@ -3520,9 +3500,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-086",
+      "Kết nối sàn TMĐT",
+      "Gian hàng",
       "Ngắt kết nối gian hàng",
       "Cho phép ngắt kết nối và dừng các tác vụ đồng bộ liên quan đến gian hàng.",
       "Must Have",
@@ -3558,9 +3538,9 @@
       ""
     ],
     [
-      "",
-      "",
-      "",
+      "FT-087",
+      "Kết nối sàn TMĐT",
+      "Token",
       "Cảnh báo token hết hạn",
       "Gửi thông báo khi token sắp hết hạn hoặc cần người dùng xác thực lại.",
       "Must Have",
