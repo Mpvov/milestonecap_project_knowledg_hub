@@ -7,8 +7,8 @@
 | Path | Chứa gì | Phụ trách |
 | :--- | :--- | :--- |
 | `contracts/` | Schema API/Webhook/Event dùng chung và mẫu trong `contracts/samples/` | Nguyễn Miên Phú, Trần Anh Hào, Trần Phạm Minh Hiếu |
-| `docs/` | Tri thức, yêu cầu, kiến trúc, ADR, research, context đồng bộ từ Sheets | Nguyễn Miên Phú |
-| `scripts/` | `scripts/setup.ps1`, `scripts/check.ps1`, sync Sheets, build index, xuất PDF | Nguyễn Miên Phú |
+| `docs/` | Tri thức, yêu cầu, kiến trúc, ADR, research, context đồng bộ từ Sheets | Nguyễn Miên Phú, Trần Anh Hào, Trần Phạm Minh Hiếu |
+| `scripts/` | `scripts/setup.ps1`, `scripts/check.ps1`, sync Sheets, build index, xuất PDF | Nguyễn Miên Phú, Trần Anh Hào, Trần Phạm Minh Hiếu |
 
 ## Lệnh
 

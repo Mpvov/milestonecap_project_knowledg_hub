@@ -1,6 +1,6 @@
 ---
 title: Kiến thức nền tảng & Quy chuẩn Omnify
-summary: "Bối cảnh ĐACN HK261, GVHD, phạm vi đa sàn, 5 nguồn tham chiếu chuẩn, RACI 3 thành viên, DoD, 6 nguyên tắc và thuật ngữ."
+summary: "Bối cảnh ĐACN HK261, GVHD, phạm vi đa sàn, 5 nguồn tham chiếu chuẩn, thành viên nhóm, DoD, 6 nguyên tắc và thuật ngữ."
 owner: Nguyễn Miên Phú
 status: final
 updated: 2026-12-16
@@ -28,28 +28,15 @@ updated: 2026-12-16
 | Google Doc Use Cases | [66 Use Cases đặc tả](https://docs.google.com/document/d/1fL86aXZsThYeztzrneoj1Af0DyUnToRrPhPI6-OSDx4/edit?tab=t.0) | Đặc tả `UC-NN` (khuyết UC đầu tiên cho Home Page, có 8 điểm cần chốt) |
 | Google Sheet Backlog & Sprint | [Bảng quản lý nhóm](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit) | Dữ liệu `FT-xxx`, `TK-xxx` đồng bộ vào [CONTEXT_INDEX.md](./context/CONTEXT_INDEX.md) |
 
-## 2. Phân công thành viên & Ma trận RACI
+## 2. Thành viên thực hiện
 
-| Thành viên | MSSV | Vai trò | Phạm vi phụ trách chính |
-| :--- | :--- | :--- | :--- |
-| **Nguyễn Miên Phú** | `2312658` | Data Lead & Sync Engine Architect | PostgreSQL Master Data (SPU/SKU, JSONB, Category Tree), Sync Engine (Queue-First, Polling Outbox, Redis Lua, Backoff, Rate Limiter), Reconciliation, Batch Import/Export, BI Analytics |
-| **Trần Anh Hào** | `2310856` | Fullstack Dev A (Marketplace & Integration Lead) | Shopee, TikTok Shop & Lazada Open API (OAuth 2.0 & Token Rotation), Adapter Payload Transformer, HMAC Webhook Listener, UI Category/Attribute Mapping |
-| **Trần Phạm Minh Hiếu** | `2310979` | Fullstack Dev B (Core Product & Workspace Lead) | Auth, Multi-workspace, RBAC (Owner/Admin/Operator/Viewer), Audit Log, Product Catalog & Ma trận biến thể, Media Upload, Kho hàng, Notification Center, Frontend UI Base |
+Nhóm 3 thành viên cùng phối hợp nghiên cứu, phân tích và thiết kế xuyên suốt các mảng nghiệp vụ của hệ thống (làm việc linh hoạt, chưa tách cứng ranh giới vai trò cá nhân):
 
-### Chi tiết trách nhiệm kỹ thuật theo vai trò
-
-- **Data Lead (`SYNC` / `DATA` — Nguyễn Miên Phú):**
-  - Thiết kế Data Model trên PostgreSQL (Master Data, Category Tree, Dynamic Attributes bằng JSONB, Ma trận SPU–SKU, Append-Only Ledger, `inventory_balances`).
-  - Xây dựng Sync Engine theo hướng Queue-First: Message Broker (RabbitMQ Quorum Queues), Polling Outbox, cơ chế Retry (Exponential Backoff + Jitter, Circuit Breaker, DLQ), Idempotency (`UNIQUE(event_id)`), Redis Lua + fallback.
-  - Thuật toán đối soát lệch tồn kho/giá định kỳ giữa Local và Sàn (Reconciliation Worker), phát hiện bán vượt tồn (overselling), Batch API & BI queries.
-- **Fullstack Dev A (`MKT` — Trần Anh Hào):**
-  - Đăng ký Partner App, luồng OAuth 2.0 (Shopee, TikTok Shop, Lazada), tự động làm mới `access_token` / `refresh_token`.
-  - Viết Adapter chuyển đổi dữ liệu sản phẩm/biến thể nội bộ sang payload chuẩn sàn để đăng bài (Listing).
-  - Nhận webhook từ sàn (đơn hàng, trạng thái duyệt bài), xác thực chữ ký HMAC và đẩy vào queue; xây dựng UI Mapping danh mục & thuộc tính.
-- **Fullstack Dev B (`CORE` — Trần Phạm Minh Hiếu):**
-  - Quản lý tài khoản, đa không gian làm việc (Multi-workspace), RBAC và Audit Log thao tác người dùng.
-  - CRUD Sản phẩm, sinh ma trận biến thể trực quan, upload ảnh/video, quản lý kho hàng, cấu hình giá và Notification Center (trạng thái sync, cảnh báo token/tồn kho).
-  - Dựng layout chung, design system và thư viện UI component dùng chung.
+| Họ & Tên | MSSV |
+| :--- | :--- |
+| **Trần Anh Hào** | `2310856` |
+| **Trần Phạm Minh Hiếu** | `2310979` |
+| **Nguyễn Miên Phú** | `2312658` |
 
 ## 3. Quy chuẩn Agile & Định nghĩa Hoàn thành (DoD)
 
@@ -57,7 +44,7 @@ Quy trình Git chuẩn của dự án tuân theo ``CONTRIBUTING.md`` ở gốc r
 
 Một Task / Feature chỉ được chuyển sang trạng thái **Done** khi thỏa mãn:
 
-1. Code được phát triển trên branch riêng từ `origin/main`, mở Pull Request và có ít nhất **1 thành viên khác** review/approve (`docs/` và `contracts/` cần Data Lead review).
+1. Code được phát triển trên branch riêng từ `origin/main`, mở Pull Request và có ít nhất **1 thành viên khác** review/approve.
 2. Vượt qua `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` (exit 0), không có lỗi lint hay type.
 3. Với tính năng đồng bộ / API sàn: đã có test chạy pass trên môi trường **Sandbox** hoặc mock test case (đặc biệt các ca `HTTP 429`, timeout, token hết hạn).
 4. Mọi thay đổi cấu trúc bảng CSDL phải đi kèm file **DB Migration** trong cùng PR, không sửa DB thủ công.

@@ -17,7 +17,7 @@ Không có dòng phù hợp → hỏi trưởng nhóm (Nguyễn Miên Phú) trư
 | :--- | :--- | :--- |
 | Trang chủ Portal cho người đọc | `docs/index.md` | — |
 | Bản đồ tài liệu & quy ước ID (Agent Map) | `docs/README.md` | — |
-| Mục tiêu, phạm vi, RACI, DoD, 6 nguyên tắc, thuật ngữ | `docs/KNOWLEDGE.md` | — |
+| Mục tiêu, phạm vi, thành viên, DoD, 6 nguyên tắc, thuật ngữ | `docs/KNOWLEDGE.md` | — |
 | Kiến trúc tổng thể, Observability & `sync_logs` | `docs/ARCHITECTURE.md` | — |
 | Quy trình CRUD trên Web CMS / Agent & Note bất ổn | `docs/WORKFLOW_GUIDE.md` | — |
 | Use case hệ thống (bảng danh mục tổng) | `docs/USE_CASES.md` | `UC` (UC + số) |
@@ -36,12 +36,12 @@ Không có dòng phù hợp → hỏi trưởng nhóm (Nguyễn Miên Phú) trư
 
 ## Mã module
 
-| Mã | Module | Phụ trách |
-| :--- | :--- | :--- |
-| `SYNC` | Sync Engine, Queue, Idempotency & Reconciliation | Nguyễn Miên Phú |
-| `DATA` | Master Data (SPU/SKU, JSONB), PostgreSQL & Analytics | Nguyễn Miên Phú |
-| `MKT` | Marketplace Open API (Shopee, TikTok Shop), OAuth & Webhook | Trần Anh Hào |
-| `CORE` | Auth, Multi-workspace, RBAC, Catalog UI & Notification | Trần Phạm Minh Hiếu |
+| Mã | Module |
+| :--- | :--- |
+| `SYNC` | Sync Engine, Queue, Idempotency & Reconciliation |
+| `DATA` | Master Data (SPU/SKU, JSONB), PostgreSQL & Analytics |
+| `MKT` | Marketplace Open API (Shopee, TikTok Shop), OAuth & Webhook |
+| `CORE` | Auth, Multi-workspace, RBAC, Catalog UI & Notification |
 
 ## Luật tài liệu
 

@@ -28,17 +28,17 @@ Tài liệu tổng hợp kiến trúc kỹ thuật của hệ thống Omnify d�
 Các nhãn công nghệ ghi trên sơ đồ Container (`React + Vite`, `Kong Gateway`, `Spring Boot`, `PostgreSQL`, `MinIO`, `RabbitMQ`) **chỉ là ví dụ minh họa dự kiến, có thể thay đổi** theo kết quả so sánh công nghệ và lộ trình Giai đoạn 2 (khi chưa có ADR chốt cứng trong `docs/decisions/`). Phần cốt lõi cố định là **ranh giới 9 Domain Services**, nguyên tắc **Database-per-Service**, **API Gateway**, **Object Storage** và **Message Broker bất đồng bộ**.
 :::
 
-| STT | Domain Service | Kho dữ liệu đi kèm | Phạm vi nghiệp vụ | Nhóm & Phụ trách |
+| STT | Domain Service | Kho dữ liệu đi kèm | Phạm vi nghiệp vụ | Mã module |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | **Identity & Access Service** | Identity DB | Đăng nhập, xác thực, phiên, RBAC, phân quyền | `CORE` — Trần Phạm Minh Hiếu |
-| 2 | **Shop Service** | Shop DB | Cấu hình gian hàng, chi nhánh, nhân viên shop | `CORE` — Trần Phạm Minh Hiếu |
-| 3 | **Product Service** | Product DB + Object Storage | Master Data SPU/SKU, thuộc tính động, danh mục, thương hiệu, media | `DATA` / `CORE` — Phú & Hiếu |
-| 4 | **Pricing Service** | Pricing DB | Chính sách giá theo kênh, khuyến mãi | `DATA` / `CORE` — Phú & Hiếu |
-| 5 | **Order Service** | Order DB | Vòng đời đơn hàng xuyên kênh (OMS), đổi/trả, tách/gộp | `CORE` / `MKT` — Hiếu & Hào |
-| 6 | **Inventory Service** | Inventory DB | Tồn kho khả dụng (ATP), kho hàng, `inventory_balances` | `DATA` / `SYNC` — Nguyễn Miên Phú |
-| 7 | **Payment Service** | Payment DB | Giao dịch thanh toán, sổ cái đối soát, VietQR/Casso | `DATA` / `SYNC` — Nguyễn Miên Phú |
-| 8 | **Notification Service** | (qua Message Broker) | Gửi thông báo qua Email, SMS, Push Notification | `CORE` — Trần Phạm Minh Hiếu |
-| 9 | **Channel Integration Service** | (qua Message Broker) | Adapter Shopee, TikTok Shop, Lazada; OAuth, Webhook, đồng bộ | `MKT` / `SYNC` — Hào & Phú |
+| 1 | **Identity & Access Service** | Identity DB | Đăng nhập, xác thực, phiên, RBAC, phân quyền | `CORE` |
+| 2 | **Shop Service** | Shop DB | Cấu hình gian hàng, chi nhánh, nhân viên shop | `CORE` |
+| 3 | **Product Service** | Product DB + Object Storage | Master Data SPU/SKU, thuộc tính động, danh mục, thương hiệu, media | `DATA` / `CORE` |
+| 4 | **Pricing Service** | Pricing DB | Chính sách giá theo kênh, khuyến mãi | `DATA` / `CORE` |
+| 5 | **Order Service** | Order DB | Vòng đời đơn hàng xuyên kênh (OMS), đổi/trả, tách/gộp | `CORE` / `MKT` |
+| 6 | **Inventory Service** | Inventory DB | Tồn kho khả dụng (ATP), kho hàng, `inventory_balances` | `DATA` / `SYNC` |
+| 7 | **Payment Service** | Payment DB | Giao dịch thanh toán, sổ cái đối soát, VietQR/Casso | `DATA` / `SYNC` |
+| 8 | **Notification Service** | (qua Message Broker) | Gửi thông báo qua Email, SMS, Push Notification | `CORE` |
+| 9 | **Channel Integration Service** | (qua Message Broker) | Adapter Shopee, TikTok Shop, Lazada; OAuth, Webhook, đồng bộ | `MKT` / `SYNC` |
 
 ## 3. Kiến trúc Sync Engine (đã duyệt & góp ý ngày 05/12/2026)
 
@@ -49,11 +49,11 @@ Theo phản hồi của Thầy Thanh Thái trong email ngày `05/12/2026`, thi�
 - **Idempotency & chống vòng lặp:** Chặn vòng lặp đồng bộ bằng **Correlation ID**, bổ sung **Reconciliation Worker**, ràng buộc `UNIQUE(event_id)` và bảng `inventory_balances` để đảm bảo idempotency và tăng tốc truy vấn tồn kho.
 - **Tối ưu throughput & vận hành:** Tận dụng **Batch API** (hỗ trợ giả lập trong giai đoạn đồ án), **Delayed Queue** tránh nghẽn chéo giữa các shop, **Partition Ledger** và cơ chế dọn dẹp dữ liệu định kỳ.
 
-::: warning CẦN CHỐT (@Nguyễn Miên Phú)
+::: warning CẦN CHỐT
 Cập nhật `Container Diagram` bổ sung thành phần **Redis (Lua + Fallback)** (và **Elasticsearch / Logstash** nếu nhóm chốt dùng theo góp ý mail `24/10`) để khớp hoàn toàn với thiết kế Sync Engine ngày `05/12/2026`, đồng thời lưu file nguồn `.drawio` vào repo.
 :::
 
-::: warning CẦN CHỐT (@Trần Anh Hào)
+::: warning CẦN CHỐT
 Ghi chú rõ các nhãn stack (`Spring Boot`, `Kong Gateway`...) trên hình/slide chỉ là stack dự kiến, và gom các tài liệu so sánh Backend Framework / Message Broker / Search từ Google Drive về `docs/research/` trước buổi báo cáo thử `19/12/2026`.
 :::
 
@@ -81,3 +81,4 @@ Với hệ thống Omnichannel, lỗi thường đến từ sàn TMĐT trả mã
 
 - [Định hướng Thanh toán POS & Web](./research/OMNICHANNEL_PAYMENT_REPORT.md)
 - [Thanh toán & Đối soát Sổ kép](./research/OMNICHANNEL_PAYMENT_AND_RECONCILIATION_RESEARCH.md)
+- [Quản lý Master Data, Mô hình hóa SPU/SKU & Đồng bộ Tồn kho](./research/MASTER_DATA_SKU_AND_INVENTORY_SYNC_RESEARCH.md)

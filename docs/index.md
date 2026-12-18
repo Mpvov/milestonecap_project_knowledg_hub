@@ -19,17 +19,17 @@ updated: 2026-12-16
 
 | Bạn là... | Đọc theo thứ tự này | Thao tác thường dùng |
 | :--- | :--- | :--- |
-| **Thành viên nhóm (Dev)** | [Kiến thức & RACI](./KNOWLEDGE.md) → [Kiến trúc](./ARCHITECTURE.md) → [Tiến độ & Kiểm kê](./PROGRESS.md) → [Yêu cầu FR](./REQUIREMENTS.md) | Sửa nhanh tại [Web CMS](/admin/index.html){target="_self"} · Xem [Hướng dẫn CRUD & Note](./WORKFLOW_GUIDE.md) |
+| **Thành viên nhóm (Dev)** | [Kiến thức nền tảng](./KNOWLEDGE.md) → [Kiến trúc](./ARCHITECTURE.md) → [Tiến độ & Kiểm kê](./PROGRESS.md) → [Yêu cầu FR](./REQUIREMENTS.md) | Sửa nhanh tại [Web CMS](/admin/index.html){target="_self"} · Xem [Hướng dẫn CRUD & Note](./WORKFLOW_GUIDE.md) |
 | **GVHD / Reviewer** | [Kiến thức nền tảng](./KNOWLEDGE.md) → [Kiến trúc](./ARCHITECTURE.md) → [Nghiên cứu chuyên đề](./research/OVERVIEW.md) → [Tiến độ](./PROGRESS.md) | Bôi đen đoạn văn bất kỳ trên trang để bấm **📝 Note đoạn này** |
 | **AI Coding Agent** | Đọc ``AGENTS.md`` + [Bản đồ & Luật tài liệu (`docs/README.md`)](./README.md) → tra `docs/llms.txt` | Chạy `powershell -ExecutionPolicy Bypass -File scripts/check.ps1` trước khi báo xong |
 
-## 4 Module điều phối & Phụ trách
+## 4 Module nghiệp vụ cốt lõi
 
-| Mã | Module | Phạm vi chính | Phụ trách | Tài liệu liên quan |
-| :--- | :--- | :--- | :--- | :--- |
-| `DATA` | Data Layer | PostgreSQL (SPU/SKU, JSONB, Ledger, `inventory_balances`) & BI | Nguyễn Miên Phú | [Kiến trúc](./ARCHITECTURE.md) · [Nghiên cứu](./research/OVERVIEW.md) |
-| `SYNC` | Sync Engine | Queue-First, Polling Outbox, Redis Lua, Backoff, Reconciliation Worker | Nguyễn Miên Phú | [Kiến trúc](./ARCHITECTURE.md) · [Yêu cầu FR](./REQUIREMENTS.md) |
-| `MKT` | Marketplace | Shopee, TikTok Shop & Lazada Open API, OAuth 2.0, Adapter, HMAC Webhook | Trần Anh Hào | [Use Case](./USE_CASES.md) · [Kiến trúc](./ARCHITECTURE.md) |
-| `CORE` | Core App | Auth, Multi-workspace, RBAC, Catalog Matrix UI, Order/Notification | Trần Phạm Minh Hiếu | [Kiến trúc](./ARCHITECTURE.md) · [Sprint & Backlog](./context/CONTEXT_INDEX.md) |
+| Mã | Module | Phạm vi chính | Tài liệu liên quan |
+| :--- | :--- | :--- | :--- |
+| `DATA` | Data Layer | PostgreSQL (SPU/SKU, JSONB, Ledger, `inventory_balances`) & BI | [Kiến trúc](./ARCHITECTURE.md) · [Nghiên cứu](./research/OVERVIEW.md) |
+| `SYNC` | Sync Engine | Queue-First, Polling Outbox, Redis Lua, Backoff, Reconciliation Worker | [Kiến trúc](./ARCHITECTURE.md) · [Yêu cầu FR](./REQUIREMENTS.md) |
+| `MKT` | Marketplace | Shopee, TikTok Shop & Lazada Open API, OAuth 2.0, Adapter, HMAC Webhook | [Use Case](./USE_CASES.md) · [Kiến trúc](./ARCHITECTURE.md) |
+| `CORE` | Core App | Auth, Multi-workspace, RBAC, Catalog Matrix UI, Order/Notification | [Kiến trúc](./ARCHITECTURE.md) · [Sprint & Backlog](./context/CONTEXT_INDEX.md) |
 
 <HubDashboard />

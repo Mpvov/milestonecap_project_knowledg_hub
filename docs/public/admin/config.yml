@@ -34,7 +34,7 @@ collections:
           - { label: "Ngày cập nhật", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
           - { label: "Nội dung", name: body, widget: markdown }
       - name: knowledge
-        label: "Kiến thức nền tảng & RACI"
+        label: "Kiến thức nền tảng"
         file: docs/KNOWLEDGE.md
         fields:
           - { label: "Tiêu đề", name: title, widget: string }
