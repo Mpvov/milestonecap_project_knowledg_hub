@@ -1,6 +1,6 @@
 # PROJECT_OVERVIEW
 
-> Tự động đồng bộ từ Google Sheets lúc: `2026-12-17 03:48:01`
+> Tự động đồng bộ từ Google Sheets lúc: `2026-12-18 03:01:52`
 
 | DỰ ÁN: OMNIFY - NỀN TẢNG QUẢN LÝ OMNICHANNEL & ĐỒNG BỘ DỮ LIỆU SÀN TMĐT |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- |
