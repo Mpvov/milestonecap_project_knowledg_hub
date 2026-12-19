@@ -313,6 +313,6 @@ for row in sample_rituals:
 auto_fit_columns(ws5, {"A": 14, "B": 12, "C": 20, "D": 18, "E": 40, "F": 35, "G": 35, "H": 14})
 
 # Save file
-output_path = r"d:\omnichannel\docs\Omnichannel_Agile_Management_Template.xlsx"
+output_path = r"d:\omnichannel\docs\sources\Omnichannel_Agile_Management_Template.xlsx"
 wb.save(output_path)
 print(f"Successfully generated: {output_path}")
