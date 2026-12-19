@@ -1,6 +1,6 @@
 ---
 title: Danh sách Use Case (UC)
-summary: "Danh mục gốc định nghĩa mã Use Case (UC-NN) của hệ thống Omnify; lưu tham chiếu Google Sheet 188 User Stories và Google Doc 66 Use Cases."
+summary: "Danh mục gốc định nghĩa mã Use Case (UC-NN) của hệ thống Omnichannel; lưu tham chiếu Google Sheet 188 User Stories và Google Doc 66 Use Cases."
 owner: Trần Anh Hào
 status: draft
 updated: 2026-12-16

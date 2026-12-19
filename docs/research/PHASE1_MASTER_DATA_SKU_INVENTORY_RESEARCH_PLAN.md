@@ -76,7 +76,7 @@ flowchart LR
 ### Chặng 5 — Đề xuất Mô hình Giải pháp mức Khái niệm
 
 - **Task 5.1 — Tổng hợp lựa chọn giải pháp & Lý giải đánh đổi:**
-  - *Câu hỏi nghiên cứu:* Từ 3 bảng so sánh ở Chặng 4, nhóm chọn tổ hợp phương án nào cho đề tài Omnify và lý do vì sao phương án đó hợp lý nhất với phạm vi Shopee + TikTok Shop?
+  - *Câu hỏi nghiên cứu:* Từ 3 bảng so sánh ở Chặng 4, nhóm chọn tổ hợp phương án nào cho đề tài Omnichannel và lý do vì sao phương án đó hợp lý nhất với phạm vi Shopee + TikTok Shop?
   - *Đầu ra Giai đoạn 1:* Phần kết luận lựa chọn giải pháp đưa vào Báo cáo & Slide Hội đồng.
 
 - **Task 5.2 — Vẽ sơ đồ mô hình khái niệm & ranh giới chuyển giao sang Giai đoạn 2:**

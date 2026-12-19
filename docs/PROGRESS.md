@@ -30,7 +30,7 @@ updated: 2026-12-16
 
 | STT | Hạng mục tài liệu | Trạng thái | Ghi chú & Việc cần làm để catch-up |
 | :-: | :--- | :---: | :--- |
-| 1 | Đề tài, SOW & Product Backlog | 🟢 Có trong Hub | Có `DeTai_Omnichannel.pdf`, `Omnify_SOW.pdf`, [Product_Backlog.md](./context/Product_Backlog.md) *(chạy `sync_sheets.py` để kéo bản mới nhất nếu Sheet đã sửa sau 09/10)*. |
+| 1 | Đề tài, SOW & Product Backlog | 🟢 Có trong Hub | Có `DeTai_Omnichannel.pdf`, `Omnichannel_SOW.pdf`, [Product_Backlog.md](./context/Product_Backlog.md) *(chạy `sync_sheets.py` để kéo bản mới nhất nếu Sheet đã sửa sau 09/10)*. |
 | 2 | User Stories & Acceptance Criteria | 🟡 Ngoài Hub | Đã có **188 User Stories** (`US-001`..`US-188`) trên [Google Sheet US](https://docs.google.com/spreadsheets/d/1nKoBemTmpl0z1pZKT1keKEcK1Z5lJy3I2nOmVfYebII/edit?gid=0#gid=0), chưa đồng bộ vào Hub (cột `Priority / Estimate / Status` đang trống). |
 | 3 | Đặc tả Use Case & Use Case Diagram | 🟡/🔴 Thiếu 1 nửa | Đã có **66 Use Cases** trên [Google Doc UC](https://docs.google.com/document/d/1fL86aXZsThYeztzrneoj1Af0DyUnToRrPhPI6-OSDx4/edit?tab=t.0) *(còn 8 điểm cần chốt, khuyết UC đầu tiên cho Home Page; chưa chạy `--apply` vào [USE_CASES.md](./USE_CASES.md))*. **Thiếu sơ đồ Use Case Diagram (`TK-003`).** |
 | 4 | Nghiệp vụ Thanh toán & Đối soát (3 phương án, Sổ kép, VietQR/Casso) | 🟢 Có trong Hub | Có đầy đủ tại [Định hướng Thanh toán](./research/OMNICHANNEL_PAYMENT_REPORT.md) và [Thanh toán & Đối soát Sổ kép](./research/OMNICHANNEL_PAYMENT_AND_RECONCILIATION_RESEARCH.md). |

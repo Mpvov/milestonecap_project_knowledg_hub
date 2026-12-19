@@ -1,6 +1,6 @@
 # TASK_POOL
 
-> Nguồn đồng bộ từ Google Sheets dự án Omnify ([mở bảng gốc](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit)).
+> Nguồn đồng bộ từ Google Sheets dự án Omnichannel ([mở bảng gốc](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit)).
 
 | Task ID | Type | Task Name | Nội dung | Priority | PIC | Follower | Status | Note | PRD Link | Parent Task ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

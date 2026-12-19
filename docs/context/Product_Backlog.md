@@ -1,6 +1,6 @@
 # PRODUCT_BACKLOG
 
-> Nguồn đồng bộ từ Google Sheets dự án Omnify ([mở bảng gốc](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit)).
+> Nguồn đồng bộ từ Google Sheets dự án Omnichannel ([mở bảng gốc](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit)).
 
 | Feature ID | Module | Feature Name | Title | Nội dung | MoSCoW | Priority | Cost | P/C | PIC | Follower | Status | PR Link | DoD Check / QC | Note | PRD Link | Parent ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

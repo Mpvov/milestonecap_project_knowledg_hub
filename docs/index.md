@@ -1,14 +1,14 @@
 ---
-title: "Omnify Knowledge Hub"
-summary: "Trang chủ dự án Omnify dành cho thành viên nhóm và giảng viên hướng dẫn."
+title: "Omnichannel Knowledge Hub"
+summary: "Trang chủ dự án Omnichannel dành cho thành viên nhóm và giảng viên hướng dẫn."
 owner: Nguyễn Miên Phú
 status: final
 updated: 2026-12-16
 ---
 
-# Omnify Knowledge Hub
+# Omnichannel Knowledge Hub
 
-**Omnify** là nền tảng quản lý bán hàng đa kênh (Omnichannel) giúp đồng bộ sản phẩm, tồn kho, giá và đơn hàng giữa kho nội bộ, **Website riêng**, **POS tại quầy** với **Shopee, TikTok Shop, Lazada** (ĐACN ĐHBK TP.HCM — HK261; GVHD1: PGS. TS. Trần Minh Quang, GVHD2: Thầy Thanh Thái).
+**Omnichannel** là nền tảng quản lý bán hàng đa kênh (Omnichannel) giúp đồng bộ sản phẩm, tồn kho, giá và đơn hàng giữa kho nội bộ, **Website riêng**, **POS tại quầy** với **Shopee, TikTok Shop, Lazada** (ĐACN ĐHBK TP.HCM — HK261; GVHD1: PGS. TS. Trần Minh Quang, GVHD2: Thầy Thanh Thái).
 
 ::: tip Mốc nghiệm thu sắp tới
 - **09h00 ngày 19/12/2026:** Báo cáo thử Slide Hội đồng với Thầy Thanh Thái.

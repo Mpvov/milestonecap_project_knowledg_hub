@@ -1,4 +1,4 @@
-# OMNIFY PROJECT CONTEXT DASHBOARD (AGENT READY)
+# OMNICHANNEL PROJECT CONTEXT DASHBOARD (AGENT READY)
 
 > Nguồn Google Sheets: https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit
 > Lưu ý: Với `Product_Backlog` và `Sprint_Planning`, AI Agent nên đọc file JSON hoặc grep theo mã `FT-xxx` / `TK-xxx` để tiết kiệm context.

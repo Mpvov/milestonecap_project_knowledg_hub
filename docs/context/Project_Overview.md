@@ -1,8 +1,8 @@
 # PROJECT_OVERVIEW
 
-> Nguồn đồng bộ từ Google Sheets dự án Omnify ([mở bảng gốc](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit)).
+> Nguồn đồng bộ từ Google Sheets dự án Omnichannel ([mở bảng gốc](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit)).
 
-**DỰ ÁN: OMNIFY - NỀN TẢNG QUẢN LÝ OMNICHANNEL & ĐỒNG BỘ DỮ LIỆU SÀN TMĐT**
+**DỰ ÁN: OMNIChannel - NỀN TẢNG QUẢN LÝ OMNICHANNEL & ĐỒNG BỘ DỮ LIỆU SÀN TMĐT**
 
 *Đồ án Cử nhân / Kỹ sư - Mô hình Agile Scrum (Nhóm 3 thành viên)*
 

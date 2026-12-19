@@ -1,6 +1,6 @@
 """
 Script: scripts/sync_sheets.py
-Mục đích: Đồng bộ dữ liệu từ Google Spreadsheet của dự án Omnify về docs/context/
+Mục đích: Đồng bộ dữ liệu từ Google Spreadsheet của dự án Omnichannel về docs/context/
 (Markdown sạch cho VitePress & Agent, Raw CSV gốc, và JSON chuẩn hóa).
 """
 
@@ -186,7 +186,7 @@ def generate_markdown(sheet_name: str, rows: list[list[str]]) -> str:
     md = [
         f"# {sheet_name.upper()}",
         "",
-        f"> Nguồn đồng bộ từ Google Sheets dự án Omnify ([mở bảng gốc]({SHEET_URL})).",
+        f"> Nguồn đồng bộ từ Google Sheets dự án Omnichannel ([mở bảng gốc]({SHEET_URL})).",
         "",
     ]
 
@@ -206,7 +206,7 @@ def generate_markdown(sheet_name: str, rows: list[list[str]]) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sync Omnify Google Sheets into docs/context/.")
+    parser = argparse.ArgumentParser(description="Sync Omnichannel Google Sheets into docs/context/.")
     parser.add_argument(
         "--offline",
         action="store_true",
@@ -224,13 +224,13 @@ def main() -> int:
     ensure_dir(json_dir)
 
     print("==================================================")
-    print("  OMNIFY GOOGLE SHEETS CONTEXT SYNC FOR AGENTS   ")
+    print("  OMNICHANNEL GOOGLE SHEETS CONTEXT SYNC FOR AGENTS   ")
     print(f"  Spreadsheet ID: {SPREADSHEET_ID}")
     print(f"  Mode: {'OFFLINE (raw_csv)' if args.offline else 'ONLINE (Google Sheets)'}")
     print("==================================================")
 
     index_summary = [
-        "# OMNIFY PROJECT CONTEXT DASHBOARD (AGENT READY)",
+        "# OMNICHANNEL PROJECT CONTEXT DASHBOARD (AGENT READY)",
         "",
         f"> Nguồn Google Sheets: {SHEET_URL}",
         "> Lưu ý: Với `Product_Backlog` và `Sprint_Planning`, AI Agent nên đọc file JSON hoặc grep theo mã `FT-xxx` / `TK-xxx` để tiết kiệm context.",

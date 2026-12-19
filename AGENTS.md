@@ -1,4 +1,4 @@
-# Omnify — Luật cho Agent
+# Omnichannel — Luật cho Agent
 
 Đọc file này trước. Làm trong thư mục nào thì đọc thêm `AGENTS.md` của thư mục đó.
 

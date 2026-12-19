@@ -17,7 +17,7 @@ const config = withMermaid(
     cacheDir: './.cache/vitepress',
     srcExclude: ['**/sources/**', '**/raw_csv/**', '**/json/**', '**/templates/**'],
     base: process.env.VITEPRESS_BASE || '/',
-    title: 'Omnify Knowledge Hub',
+    title: 'Omnichannel Knowledge Hub',
     description: 'Single Source of Truth — Đồ án Omnichannel (HCMUT K261)',
     lang: 'vi-VN',
     lastUpdated: true,

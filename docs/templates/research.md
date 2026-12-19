@@ -9,7 +9,7 @@ updated: YYYY-MM-DD
 
 ## 1. Tóm tắt (tối đa 5 dòng)
 
-[Nêu ngắn gọn bài toán, kết luận chính và khuyến nghị áp dụng cho Omnify.]
+[Nêu ngắn gọn bài toán, kết luận chính và khuyến nghị áp dụng cho Omnichannel.]
 
 ## 2. Chi tiết kỹ thuật
 
@@ -20,10 +20,10 @@ updated: YYYY-MM-DD
 ```mermaid
 sequenceDiagram
     participant Client
-    participant Omnify
+    participant Omnichannel
     participant Marketplace
-    Client->>Omnify: Request mẫu
-    Omnify->>Marketplace: API Call
+    Client->>Omnichannel: Request mẫu
+    Omnichannel->>Marketplace: API Call
 ```
 
 ## 4. Điểm ảnh hưởng tới module khác & Câu hỏi mở
