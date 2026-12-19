@@ -1,6 +1,6 @@
 ---
 title: "Bản dịch tiếng Việt: Hướng dẫn toàn diện về Quản lý SKU (OmniOrders)"
-summary: "Bản dịch tiếng Việt đầy đủ bài 'Complete Guide to SKU Management for E-commerce [2026]' của OmniOrders kèm chú thích thuật ngữ phục vụ nghiên cứu dự án Omnify."
+summary: "Bản dịch tiếng Việt đầy đủ bài 'Complete Guide to SKU Management for E-commerce [2026]' của OmniOrders kèm chú thích thuật ngữ phục vụ nghiên cứu dự án Omnichannel."
 owner: Nguyễn Miên Phú
 status: draft
 updated: 2026-12-16
@@ -11,7 +11,7 @@ updated: 2026-12-16
 ::: info Nguồn gốc tài liệu
 - **Tiêu đề gốc:** *Complete Guide to SKU Management for E-commerce* (OmniOrders Team, cập nhật ngày 31/03/2026).
 - **Liên kết gốc:** [omniorders.com/blog/sku-management-ecommerce-guide](https://omniorders.com/blog/sku-management-ecommerce-guide)
-- **Mục đích:** Bản dịch tham khảo tiếng Việt phục vụ nghiên cứu nghiệp vụ dự án Omnify (lược bỏ thanh điều hướng và nút kêu gọi dùng thử; giữ nguyên các phần phân tích về phần mềm của tác giả để đối chiếu khách quan với các tài liệu chuẩn khác tại [Cẩm nang What–Why–How & Nguồn chính thống](./MASTER_DATA_SKU_STUDY_GUIDE_AND_SOURCES.md)).
+- **Mục đích:** Bản dịch tham khảo tiếng Việt phục vụ nghiên cứu nghiệp vụ dự án Omnichannel (lược bỏ thanh điều hướng và nút kêu gọi dùng thử; giữ nguyên các phần phân tích về phần mềm của tác giả để đối chiếu khách quan với các tài liệu chuẩn khác tại [Cẩm nang What–Why–How & Nguồn chính thống](./MASTER_DATA_SKU_STUDY_GUIDE_AND_SOURCES.md)).
 :::
 
 Hệ thống SKU của bạn hoặc đang hỗ trợ bạn tăng trưởng, hoặc đang âm thầm phá hoại vận hành — không có trạng thái lưng chừng. Dù bạn bán 50 hay 50.000 sản phẩm, cách bạn tạo, tổ chức và duy trì mã SKU quyết định tốc độ nhặt hàng của kho, độ chính xác của tồn kho và khả năng mở rộng đa kênh.

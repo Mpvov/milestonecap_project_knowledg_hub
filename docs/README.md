@@ -6,7 +6,7 @@ status: final
 updated: 2026-12-16
 ---
 
-# Bản đồ tài liệu Omnify (Single Source of Truth)
+# Bản đồ tài liệu Omnichannel (Single Source of Truth)
 
 > Trang dành cho **AI Agent và quản trị cấu trúc repo**. Nếu bạn là thành viên hoặc người review muốn xem giao diện tổng quan, mở [Trang chủ cho Người đọc](./index.md).
 

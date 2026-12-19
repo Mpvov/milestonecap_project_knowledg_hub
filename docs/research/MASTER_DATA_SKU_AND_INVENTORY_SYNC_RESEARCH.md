@@ -1,6 +1,6 @@
 ---
 title: "Quản lý Master Data, Mô hình hóa SPU/SKU & Đồng bộ Tồn kho"
-summary: "Đúc kết chuẩn quản trị SKU (OmniOrders), đánh giá các framework MDM/PIM–OMS–ATP, thiết kế schema PostgreSQL Hybrid Relational–JSONB, ánh xạ đa sàn (Shopee/TikTok Shop/Lazada) và cơ chế đồng bộ tồn kho chống overselling cho Omnify."
+summary: "Đúc kết chuẩn quản trị SKU (OmniOrders), đánh giá các framework MDM/PIM–OMS–ATP, thiết kế schema PostgreSQL Hybrid Relational–JSONB, ánh xạ đa sàn (Shopee/TikTok Shop/Lazada) và cơ chế đồng bộ tồn kho chống overselling cho Omnichannel."
 owner: Nguyễn Miên Phú
 status: draft
 updated: 2026-12-16
@@ -10,13 +10,13 @@ updated: 2026-12-16
 
 ## 1. Đúc kết từ chuẩn vận hành OmniOrders & Khoảng trống kỹ thuật cần bù đắp
 
-Theo tổng hợp số liệu ngành trong tài liệu tham khảo của OmniOrders, sai sót nhặt hàng khiến mỗi kho hàng mất trung bình \$390,000/năm, với tỷ lệ lỗi 1%–3% (tốn \$22–\$75 cho mỗi đơn xử lý sai), trong khi hàng tồn chết kéo chi phí lưu kho lên 20%–30% giá trị hàng hóa mỗi năm theo chuẩn APICS. Quản trị SKU chặt chẽ giúp Omnify chặn đứng thất thoát từ gốc trước khi đẩy dữ liệu sang Shopee, TikTok Shop và Lazada.
+Theo tổng hợp số liệu ngành trong tài liệu tham khảo của OmniOrders, sai sót nhặt hàng khiến mỗi kho hàng mất trung bình \$390,000/năm, với tỷ lệ lỗi 1%–3% (tốn \$22–\$75 cho mỗi đơn xử lý sai), trong khi hàng tồn chết kéo chi phí lưu kho lên 20%–30% giá trị hàng hóa mỗi năm theo chuẩn APICS. Quản trị SKU chặt chẽ giúp Omnichannel chặn đứng thất thoát từ gốc trước khi đẩy dữ liệu sang Shopee, TikTok Shop và Lazada.
 
-### 1.1. 5 trụ cột thực hành từ OmniOrders và ánh xạ vào Backlog Omnify
+### 1.1. 5 trụ cột thực hành từ OmniOrders và ánh xạ vào Backlog Omnichannel
 
 Dưới đây là 5 chuẩn vận hành cốt lõi rút ra từ hướng dẫn của OmniOrders và cách chuyển hóa thành tính năng phần mềm trong [Product_Backlog.md](../context/Product_Backlog.md).
 
-| Trụ cột thực hành (OmniOrders) | Quy chuẩn vận hành chi tiết | Áp dụng vào Omnify (`FT-xxx`) |
+| Trụ cột thực hành (OmniOrders) | Quy chuẩn vận hành chi tiết | Áp dụng vào Omnichannel (`FT-xxx`) |
 | :--- | :--- | :--- |
 | **1. Phân tách 3 lớp định danh** | **SKU** là mã nội bộ tự quy ước; **UPC / EAN13** là mã toàn cầu do GS1 cấp để niêm yết sàn và quét bán lẻ; **Barcode** là hình ảnh 1D/2D mã hóa SKU hoặc GTIN. | Tách trường `sku_code` nội bộ và `gtin_barcode` trên từng biến thể (`FT-018`, `FT-020`). |
 | **2. Quy ước đặt tên phân cấp** | Cấu trúc `[Category]-[Attr1]-[Attr2]-[Variant]` (ví dụ `TSHIRT-BLU-M`), dài 8–16 ký tự, chỉ dùng chữ hoa `A-Z`, số `0-9` và dấu `-`, không bắt đầu bằng `0`, cấm nhúng giá/mã NCC, cấm tái dùng mã cũ. | Tự động hóa bằng bộ sinh mã theo tiền tố (`FT-078`) và bộ kiểm định regex trước khi lưu (`FT-022`). |
@@ -26,7 +26,7 @@ Dưới đây là 5 chuẩn vận hành cốt lõi rút ra từ hướng dẫn c
 
 ### 1.2. 5 khoảng trống kỹ thuật bài viết chưa giải quyết
 
-Bài viết của OmniOrders dừng ở mức quy trình vận hành cho đội ngũ bán hàng (SOP), chưa cung cấp thiết kế hệ thống cho một nền tảng đa sàn như Omnify ở 5 điểm sau:
+Bài viết của OmniOrders dừng ở mức quy trình vận hành cho đội ngũ bán hàng (SOP), chưa cung cấp thiết kế hệ thống cho một nền tảng đa sàn như Omnichannel ở 5 điểm sau:
 
 1. **Chưa có mô hình dữ liệu Master Data chuẩn hóa:** Thiếu thiết kế lưu trữ cây danh mục đa cấp (`Category Tree`), thương hiệu (`Brand`) và thuộc tính động theo ngành hàng (`FT-008`..`FT-013`, `FT-021`).
 2. **Chưa xử lý xung đột biến thể giữa các sàn Đông Nam Á:** Shopee chỉ hỗ trợ tối đa 2 tầng phân loại, TikTok Shop hỗ trợ 3 tầng và giới hạn 100 SKU/sản phẩm tại Việt Nam, trong khi Lazada tách riêng `Attributes` mô tả và `saleProp` biến thể.
@@ -36,9 +36,9 @@ Bài viết của OmniOrders dừng ở mức quy trình vận hành cho đội 
 
 ---
 
-## 2. Hệ khung lý thuyết & Framework kiến trúc khuyến nghị cho Omnify
+## 2. Hệ khung lý thuyết & Framework kiến trúc khuyến nghị cho Omnichannel
 
-Để đáp ứng đầy đủ nhiệm vụ `TK-005` và `TK-006`, Omnify không nên tự phát minh quy trình từ đầu mà kết hợp **Bộ 3 Framework chuẩn công nghiệp** gắn thẳng vào ranh giới 9 Domain Services trong [ARCHITECTURE.md](../ARCHITECTURE.md).
+Để đáp ứng đầy đủ nhiệm vụ `TK-005` và `TK-006`, Omnichannel không nên tự phát minh quy trình từ đầu mà kết hợp **Bộ 3 Framework chuẩn công nghiệp** gắn thẳng vào ranh giới 9 Domain Services trong [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ```mermaid
 flowchart TB
@@ -69,20 +69,20 @@ flowchart TB
 
 ### 2.1. Tầng 1 — DAMA-DMBOK v2 MDM & Chuẩn định danh GS1
 
-Trong 4 phong cách kiến trúc MDM của DAMA-DMBOK (*Registry*, *Consolidation*, *Coexistence*, *Centralized Transaction Hub*), Omnify chọn mô hình **Hub-and-Spoke Coexistence (Coexistence với Centralized Authoring)**. `Product Service` nắm giữ *Golden Record* trung tâm, nhưng bảng ánh xạ kênh cho phép lưu lớp **Channel Override** (`FT-042`) và cấu hình nguồn ưu tiên theo từng nhóm trường (`FT-043`, `FT-079`). Cách này giúp chủ shop tùy biến tiêu đề SEO hoặc giá riêng cho TikTok Shop mà không làm bẩn dữ liệu gốc dùng chung cho Website và POS.
+Trong 4 phong cách kiến trúc MDM của DAMA-DMBOK (*Registry*, *Consolidation*, *Coexistence*, *Centralized Transaction Hub*), Omnichannel chọn mô hình **Hub-and-Spoke Coexistence (Coexistence với Centralized Authoring)**. `Product Service` nắm giữ *Golden Record* trung tâm, nhưng bảng ánh xạ kênh cho phép lưu lớp **Channel Override** (`FT-042`) và cấu hình nguồn ưu tiên theo từng nhóm trường (`FT-043`, `FT-079`). Cách này giúp chủ shop tùy biến tiêu đề SEO hoặc giá riêng cho TikTok Shop mà không làm bẩn dữ liệu gốc dùng chung cho Website và POS.
 
 ### 2.2. Tầng 2 — Tham chiếu các Framework Thương mại (MACH / Composable Commerce)
 
-Bảng dưới đây đối chiếu 4 framework/hệ thống mã nguồn mở và chuẩn công nghiệp tiêu biểu để rút ra mô hình dữ liệu tối ưu cho Omnify.
+Bảng dưới đây đối chiếu 4 framework/hệ thống mã nguồn mở và chuẩn công nghiệp tiêu biểu để rút ra mô hình dữ liệu tối ưu cho Omnichannel.
 
-| Framework / Nền tảng | Mô hình hóa Sản phẩm & Tồn kho | Điểm mạnh kế thừa cho Omnify | Điểm không phù hợp trực tiếp |
+| Framework / Nền tảng | Mô hình hóa Sản phẩm & Tồn kho | Điểm mạnh kế thừa cho Omnichannel | Điểm không phù hợp trực tiếp |
 | :--- | :--- | :--- | :--- |
 | **Shopify Data Model** | Tách 4 lớp: `Product` → `ProductVariant` → `InventoryItem` → `InventoryLevel` (theo Location). | Cô lập hoàn toàn metadata sản phẩm khỏi bảng biến động tồn kho, tránh khóa hàng (row lock) khi bán hàng tốc độ cao. | Không có lớp cây danh mục & thuộc tính bắt buộc đa sàn phức tạp như Shopee/TikTok. |
-| **Medusa v2 (Modular Commerce)** | Kiến trúc *Module-isolated*: tách riêng `Product Module`, `Pricing Module`, `Inventory Module`, liên kết qua `Remote Link` thay vì khóa ngoại cứng. | Khớp 1-1 với kiến trúc **Database-per-Service** của Omnify (`Product DB`, `Pricing DB`, `Inventory DB`). | Thiết kế cho headless storefront đơn lẻ, thiếu cơ chế ánh xạ taxonomy và rate limit sàn TMĐT. |
+| **Medusa v2 (Modular Commerce)** | Kiến trúc *Module-isolated*: tách riêng `Product Module`, `Pricing Module`, `Inventory Module`, liên kết qua `Remote Link` thay vì khóa ngoại cứng. | Khớp 1-1 với kiến trúc **Database-per-Service** của Omnichannel (`Product DB`, `Pricing DB`, `Inventory DB`). | Thiết kế cho headless storefront đơn lẻ, thiếu cơ chế ánh xạ taxonomy và rate limit sàn TMĐT. |
 | **Saleor (GraphQL Headless)** | `ProductType` định nghĩa tập thuộc tính bắt buộc (Product Attributes vs Variant Attributes), phân biệt rõ thuộc tính mô tả và thuộc tính sinh biến thể. | Trực tiếp giải quyết bài toán `FT-011` (phân loại attribute mô tả vs sinh biến thể theo ngành hàng). | Mô hình EAV quan hệ nhiều bảng join nặng khi filter trên catalog lớn. |
 | **Akeneo PIM (Enterprise)** | Quản trị `Family` (bộ thuộc tính theo danh mục), `Completeness` (tỷ lệ điền đủ trường trước khi đăng) và `Channel Scoping`. | Rất mạnh cho `FT-022` (validate đủ trường bắt buộc của từng sàn trước khi đẩy lên). | Quá nặng về hạ tầng (Elasticsearch/MySQL riêng), không xử lý real-time ATP hay OMS. |
 
-**Kết luận thiết kế tầng 2:** Omnify áp dụng ranh giới module của **Medusa v2 / Shopify** (tách `Product DB` – `Pricing DB` – `Inventory DB`), kết hợp cơ chế phân loại thuộc tính theo danh mục của **Saleor** và cổng kiểm tra độ đầy đủ dữ liệu (*Channel Completeness Gate*) của **Akeneo PIM**.
+**Kết luận thiết kế tầng 2:** Omnichannel áp dụng ranh giới module của **Medusa v2 / Shopify** (tách `Product DB` – `Pricing DB` – `Inventory DB`), kết hợp cơ chế phân loại thuộc tính theo danh mục của **Saleor** và cổng kiểm tra độ đầy đủ dữ liệu (*Channel Completeness Gate*) của **Akeneo PIM**.
 
 ### 2.3. Tầng 3 — APICS ATP & Event-Driven Queue-First Sync
 
@@ -96,7 +96,7 @@ Thiết kế Master Data sử dụng mô hình **PostgreSQL Hybrid Relational + 
 
 ### 3.1. Mô hình hóa Cây danh mục nội bộ (`FT-008`, `FT-012`)
 
-Trong 3 cách lưu cây phân cấp trên PostgreSQL (*Adjacency List*, *Closure Table*, *Materialized Path*), Omnify dùng **Hybrid Adjacency List (`parent_id`) + PostgreSQL `ltree` (`path`)**:
+Trong 3 cách lưu cây phân cấp trên PostgreSQL (*Adjacency List*, *Closure Table*, *Materialized Path*), Omnichannel dùng **Hybrid Adjacency List (`parent_id`) + PostgreSQL `ltree` (`path`)**:
 
 - `parent_id`: Khóa ngoại tự tham chiếu giúp thao tác CRUD, kiểm tra danh mục con khi xóa mềm (`FT-012`) trực quan trên API và UI.
 - `path ltree`: Lưu đường dẫn phân cấp (ví dụ `fashion.menswear.tshirts`), đánh chỉ mục `GIST (path)` để truy vấn toàn bộ sản phẩm thuộc một nhánh danh mục cha chỉ bằng toán tử `<@` trong vài mili-giây mà không cần `WITH RECURSIVE`.
@@ -104,7 +104,7 @@ Trong 3 cách lưu cây phân cấp trên PostgreSQL (*Adjacency List*, *Closure
 
 ### 3.2. Mô hình hóa Thuộc tính động (`FT-009`, `FT-011`, `FT-021`)
 
-Thay vì dùng bảng EAV truyền thống (phải `JOIN` nhiều lần gây chậm) hay NoSQL thuần (khó ràng buộc toàn vẹn), Omnify tách **Định nghĩa Schema (`attributes`)** khỏi **Giá trị thực (`JSONB`)**:
+Thay vì dùng bảng EAV truyền thống (phải `JOIN` nhiều lần gây chậm) hay NoSQL thuần (khó ràng buộc toàn vẹn), Omnichannel tách **Định nghĩa Schema (`attributes`)** khỏi **Giá trị thực (`JSONB`)**:
 
 | Tiêu chí | Fixed Columns | EAV truyền thống | NoSQL thuần | **Hybrid Relational + `JSONB` (Chọn)** |
 | :--- | :---: | :---: | :---: | :---: |
@@ -139,7 +139,7 @@ flowchart LR
 
 ### 4.1. Phân tách ranh giới dữ liệu SPU – SKU – Channel Listing
 
-Omnify tách làm 3 thực thể rõ rệt để một sản phẩm nội bộ có thể đăng lên nhiều gian hàng với nội dung và mức giá khác nhau (`FT-019`, `FT-020`, `FT-038`..`FT-042`):
+Omnichannel tách làm 3 thực thể rõ rệt để một sản phẩm nội bộ có thể đăng lên nhiều gian hàng với nội dung và mức giá khác nhau (`FT-019`, `FT-020`, `FT-038`..`FT-042`):
 
 1. **SPU (`products`):** Lưu thông tin chung gồm `spu_code`, `name`, `category_id`, `brand_id`, `descriptive_attrs (JSONB)`, `media_urls`, và trạng thái vòng đời (`DRAFT`, `ACTIVE`, `INACTIVE`, `ARCHIVED`). Không chứa giá bán lẻ cuối hay tồn kho.
 2. **SKU (`skus`):** Đơn vị lưu kho và bán hàng thực tế, chứa `sku_code` bất biến (khớp regex `^[A-Z1-9][A-Z0-9]{1,5}(-[A-Z0-9]{1,6}){1,3}$`), `gtin_barcode` (EAN13/UPC), `variant_attrs (JSONB)` (ví dụ `{"color": "BLU", "size": "M"}`), thông số vận chuyển (`weight_grams`, `length_cm`, `width_cm`, `height_cm` — `FT-021`), `cost_price`, `base_price`.
@@ -157,11 +157,11 @@ Các sàn mục tiêu áp đặt giới hạn cấu trúc biến thể khác nha
 | **Giới hạn số SKU / SPU** | Giới hạn theo tổ hợp 2 tầng (thường <= 50–100 models tùy ngành hàng) | **100 SKUs/sản phẩm** tại SEA/VN (300 SKUs tại US/UK/EU) | Giới hạn theo tổ hợp `saleProp` ngành hàng |
 | **Cơ chế đổi tồn kho** | `POST /api/v2/product/update_stock` theo `item_id` + mảng `model_id` & `location_id` | `POST /product/202309/products/{product_id}/inventory/update` theo `sku_id` & `warehouse_id` | `POST /product/stock/sellable/update` (`UpdateSellableQuantity`) theo `SellerSku`/`SkuId` |
 
-**Chiến lược Tier Flattening khi đăng từ Omnify sang Shopee:** Nếu SPU nội bộ sinh ma trận 3 chiều (`Màu × Size × Chất liệu`, ví dụ 24 SKU), khi đăng lên TikTok Shop Adapter giữ nguyên 3 tầng `sales_attributes`. Khi đăng sang Shopee (chỉ cho phép 2 tầng), Adapter gộp chiều 2 và chiều 3 thành một nhãn tổ hợp ở Tier 2 (ví dụ Tier 1 = `Màu`, Tier 2 = `M - Cotton`), đồng thời vẫn map `1-1` từng `model_id` của Shopee về đúng `sku_id` UUID nội bộ trong bảng `channel_sku_mappings`.
+**Chiến lược Tier Flattening khi đăng từ Omnichannel sang Shopee:** Nếu SPU nội bộ sinh ma trận 3 chiều (`Màu × Size × Chất liệu`, ví dụ 24 SKU), khi đăng lên TikTok Shop Adapter giữ nguyên 3 tầng `sales_attributes`. Khi đăng sang Shopee (chỉ cho phép 2 tầng), Adapter gộp chiều 2 và chiều 3 thành một nhãn tổ hợp ở Tier 2 (ví dụ Tier 1 = `Màu`, Tier 2 = `M - Cotton`), đồng thời vẫn map `1-1` từng `model_id` của Shopee về đúng `sku_id` UUID nội bộ trong bảng `channel_sku_mappings`.
 
 ### 4.3. Mô hình hóa Combo / Virtual Bundle (Bill of Materials — BOM)
 
-Để xử lý đúng điểm mà OmniOrders cảnh báo (*không trộn tồn kho combo vào tồn kho lẻ*), Omnify phân biệt rõ 2 loại gói sản phẩm:
+Để xử lý đúng điểm mà OmniOrders cảnh báo (*không trộn tồn kho combo vào tồn kho lẻ*), Omnichannel phân biệt rõ 2 loại gói sản phẩm:
 
 - **Physical Pre-packed Kit:** Hàng đã đóng gói thành hộp sẵn trong kho vật lý. Quản lý tồn kho độc lập như một SKU bình thường (`sku_type = 'SIMPLE'`).
 - **Virtual Bundle:** Gói bán gộp trên sàn (ví dụ Combo 1 Áo thun `TSHIRT-BLU-M` + 2 Nến thơm `CNDL-VAN-8OZ`), không có tồn kho vật lý riêng (`sku_type = 'BUNDLE'`), định nghĩa qua bảng `bundle_components (bundle_sku_id, component_sku_id, quantity)`.
@@ -337,9 +337,9 @@ Một nguyên tắc sống còn trong đồng bộ phân tán là **ưu tiên c�
 
 ### 5.5. Chống vòng lặp đồng bộ (`Anti-Echo Loop`) & Đối soát 3 tầng (`Reconciliation Worker`)
 
-Khi bật chế độ đồng bộ hai chiều hoặc theo dõi biến động từ sàn (`FT-035`, `FT-051`), hệ thống dễ bị **Echo Loop**: Omnify đẩy `stock = 42` lên Sàn A → Sàn A bắn lại webhook thông báo tồn kho thay đổi thành `42` → Omnify tưởng có thay đổi mới và đẩy tiếp sang Sàn B/A.
+Khi bật chế độ đồng bộ hai chiều hoặc theo dõi biến động từ sàn (`FT-035`, `FT-051`), hệ thống dễ bị **Echo Loop**: Omnichannel đẩy `stock = 42` lên Sàn A → Sàn A bắn lại webhook thông báo tồn kho thay đổi thành `42` → Omnichannel tưởng có thay đổi mới và đẩy tiếp sang Sàn B/A.
 
-Để triệt tiêu vòng lặp và bảo toàn dữ liệu khi mất webhook, Omnify áp dụng 2 lớp bảo vệ:
+Để triệt tiêu vòng lặp và bảo toàn dữ liệu khi mất webhook, Omnichannel áp dụng 2 lớp bảo vệ:
 
 1. **Triệt tiêu Echo bằng `correlation_id` + Trạng thái đẩy cuối (`last_pushed_qty`):** Mọi job đẩy tồn kho lưu `correlation_id` (`SYNC-YYYYMMDD-HEX`), `last_pushed_qty` và `last_pushed_at` trên `channel_sku_mappings`. Khi nhận webhook báo tồn mới từ sàn, nếu `incoming_stock == last_pushed_qty` trong cửa sổ thời gian ngắn (ví dụ 60 giây) và không kèm mã đơn hàng mới, worker bỏ qua sự kiện echo này.
 2. **Reconciliation Worker 3 tầng (`FT-036`, `FT-052`, `FT-075`):**
@@ -351,7 +351,7 @@ Khi bật chế độ đồng bộ hai chiều hoặc theo dõi biến động t
 
 ## 6. Tự động hóa Quản trị Danh mục & Phân tích Vận tốc SKU
 
-Các bước kiểm toán thủ công (2–4 giờ mỗi quý) và phân tích Pareto mà OmniOrders khuyến nghị được chuyển hóa thành các tác vụ tự động trong Omnify:
+Các bước kiểm toán thủ công (2–4 giờ mỗi quý) và phân tích Pareto mà OmniOrders khuyến nghị được chuyển hóa thành các tác vụ tự động trong Omnichannel:
 
 1. **Bộ sinh và khóa mã SKU (`FT-078`, `FT-022`):** Tự động sinh tổ hợp từ ma trận biến thể (`FT-020`) theo mẫu `[PREFIX]-[ATTR1]-[ATTR2]`, ép chuẩn chữ hoa không dấu, chặn ký tự đặc biệt và số `0` đứng đầu; khóa cứng `sku_code` sau khi đã phát sinh giao dịch hoặc đã map lên sàn.
 2. **5 truy vấn kiểm toán tự động hàng tuần (`FT-036`, `FT-043`, `FT-075`):**
@@ -366,7 +366,7 @@ Các bước kiểm toán thủ công (2–4 giờ mỗi quý) và phân tích P
 
 ## 7. Ảnh hưởng liên module, Lộ trình áp dụng Giai đoạn 2 & Điểm cần chốt
 
-### 7.1. Điểm ảnh hưởng tới các module trong Omnify
+### 7.1. Điểm ảnh hưởng tới các module trong Omnichannel
 
 - **Ảnh hưởng tới `DATA` (Database, Master Data & Analytics):** Triển khai migration cho `categories` (`ltree`), `attributes`, `category_attributes`, `products`, `skus`, `bundle_components`, `inventory_balances`, `inventory_ledger` (partition theo tháng), `outbox_events` và các truy vấn báo cáo ABC Velocity / lệch tồn kho (`FT-075`).
 - **Ảnh hưởng tới `SYNC` (Sync Engine):** Mở rộng Polling Outbox + RabbitMQ Quorum Queues hỗ trợ định tuyến tác vụ ưu tiên (`STOCK_ZERO` > `STOCK_UPDATE` > `LISTING_CONTENT`), tích hợp lớp Debounce 1–3 giây, Redis Lua Atomic Reserve + PostgreSQL Fallback, Anti-Echo Loop và Reconciliation Worker 3 tầng.
@@ -397,4 +397,4 @@ Nhóm cần thống nhất 4 quyết định thiết kế trước khi viết DB
 4. Lazada Open Platform Documentation — `UpdateSellableQuantity` (`/product/stock/sellable/update`), `UpdatePriceQuantity`, phân biệt `ItemId`, `SkuId` và `SellerSku`.
 5. DAMA International (2017), *DAMA-DMBOK: Data Management Body of Knowledge (2nd Edition)* — Master Data Management Architecture Styles.
 6. GS1 General Specifications & APICS/ASCM — Định danh GTIN/EAN13, công thức Available-To-Promise (ATP) và chi phí lưu kho (Inventory Carrying Cost).
-7. Tài liệu nội bộ dự án Omnify: [Kiến trúc hệ thống Omnify](../ARCHITECTURE.md), [Kiến thức nền tảng & Quy chuẩn](../KNOWLEDGE.md), [Product_Backlog.md](../context/Product_Backlog.md).
+7. Tài liệu nội bộ dự án Omnichannel: [Kiến trúc hệ thống Omnichannel](../ARCHITECTURE.md), [Kiến thức nền tảng & Quy chuẩn](../KNOWLEDGE.md), [Product_Backlog.md](../context/Product_Backlog.md).

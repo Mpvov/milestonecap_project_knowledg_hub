@@ -13,7 +13,7 @@ const nearestAnchor = ref('')
 const userNote = ref('')
 const copied = ref(false)
 
-const ownerName = computed(() => String(frontmatter.value.owner || 'Nhóm Omnify'))
+const ownerName = computed(() => String(frontmatter.value.owner || 'Nhóm Omnichannel'))
 
 const ownerTag = computed(() => {
   const n = ownerName.value.toLowerCase()
@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
     <button
       v-if="showButton"
       type="button"
-      class="omnify-float-note-btn"
+      class="omnichannel-float-note-btn"
       :style="{ top: `${btnTop}px`, left: `${btnLeft}px` }"
       @mousedown.prevent
       @click="openModal"
@@ -134,14 +134,14 @@ onBeforeUnmount(() => {
       📝 Note đoạn này
     </button>
 
-    <div v-if="showModal" class="omnify-modal-backdrop" @click.self="closeModal">
-      <div class="omnify-modal" role="dialog" aria-modal="true" aria-label="Note đoạn tài liệu">
+    <div v-if="showModal" class="omnichannel-modal-backdrop" @click.self="closeModal">
+      <div class="omnichannel-modal" role="dialog" aria-modal="true" aria-label="Note đoạn tài liệu">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <strong>📝 Note đoạn bất ổn · Gửi cho {{ ownerName }}</strong>
-          <button type="button" class="omnify-btn-sm" @click="closeModal">✕ Đóng</button>
+          <button type="button" class="omnichannel-btn-sm" @click="closeModal">✕ Đóng</button>
         </div>
 
-        <blockquote class="omnify-quote">
+        <blockquote class="omnichannel-quote">
           {{ selectedText }}
         </blockquote>
 
@@ -151,18 +151,18 @@ onBeforeUnmount(() => {
 
         <textarea
           v-model="userNote"
-          class="omnify-textarea"
+          class="omnichannel-textarea"
           placeholder="Nhập ghi chú, câu hỏi hoặc nội dung đề xuất sửa..."
         />
 
-        <div class="omnify-modal-actions">
-          <a class="omnify-btn-sm" :href="withBase('/admin/index.html')" target="_self">
+        <div class="omnichannel-modal-actions">
+          <a class="omnichannel-btn-sm" :href="withBase('/admin/index.html')" target="_self">
             ✏️ Mở Web CMS
           </a>
-          <button type="button" class="omnify-btn-sm" @click="copyCalloutBlock">
+          <button type="button" class="omnichannel-btn-sm" @click="copyCalloutBlock">
             {{ copied ? '✅ Đã copy khối CẦN CHỐT!' : '📋 Copy khối CẦN CHỐT' }}
           </button>
-          <button type="button" class="omnify-btn-primary" @click="openGitHubIssue">
+          <button type="button" class="omnichannel-btn-primary" @click="openGitHubIssue">
             🚀 Mở GitHub Issue
           </button>
         </div>

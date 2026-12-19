@@ -189,11 +189,11 @@ def build_html(md_content: str, title: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Export Omnify Markdown docs to A4 PDF.")
+    parser = argparse.ArgumentParser(description="Export Omnichannel Markdown docs to A4 PDF.")
     parser.add_argument("input", nargs="?", help="Single Markdown file path.")
     parser.add_argument("--bundle", nargs="+", help="Ordered list of Markdown files to merge into one PDF.")
     parser.add_argument("-o", "--output", help="Output PDF path (default: dist/reports/<name>.pdf).")
-    parser.add_argument("--title", default="Omnify Technical Report", help="Document HTML title.")
+    parser.add_argument("--title", default="Omnichannel Technical Report", help="Document HTML title.")
     args = parser.parse_args()
 
     inputs: list[Path] = []
@@ -217,7 +217,7 @@ def main() -> int:
         if not pdf_path.is_absolute():
             pdf_path = ROOT_DIR / pdf_path
     else:
-        stem = "omnify-bundle" if args.bundle else resolved_inputs[0].stem
+        stem = "omnichannel-bundle" if args.bundle else resolved_inputs[0].stem
         pdf_path = DEFAULT_OUT_DIR / f"{stem}.pdf"
 
     pdf_path.parent.mkdir(parents=True, exist_ok=True)

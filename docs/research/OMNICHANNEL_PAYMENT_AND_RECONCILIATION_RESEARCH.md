@@ -48,7 +48,7 @@ Sự khác biệt giữa hai luồng dòng tiền này tạo ra 3 rủi ro kỹ 
 ### 2.1. Cơ chế Escrow (Ký quỹ giữ tiền) của Shopee và TikTok Shop
 Khi người mua thanh toán tiền cho đơn hàng TMĐT, số tiền đó được đưa vào tài khoản tạm giữ (**Escrow Account**) của sàn.
 * **Thời gian giải ngân:** Chỉ khi đơn hàng chuyển sang trạng thái `COMPLETED` và hết hạn khiếu nại (thường là 3 ngày đối với Shop thường, 7 ngày đối với Mall) thì sàn mới kích hoạt lệnh chuyển tiền từ Escrow sang Số dư tài khoản người bán (**Seller Balance / Escrow Wallet**).
-* **Rủi ro kỹ thuật:** Việc nhận đơn từ webhook không đồng nghĩa với việc tiền đã an toàn về tay người bán. Hệ thống Omnify phải theo dõi chặt chẽ vòng đời của đợt thanh toán từ `ESCROW_HOLDING` $\rightarrow$ `SETTLED` $\rightarrow$ `WITHDRAWN`.
+* **Rủi ro kỹ thuật:** Việc nhận đơn từ webhook không đồng nghĩa với việc tiền đã an toàn về tay người bán. Hệ thống Omnichannel phải theo dõi chặt chẽ vòng đời của đợt thanh toán từ `ESCROW_HOLDING` $\rightarrow$ `SETTLED` $\rightarrow$ `WITHDRAWN`.
 
 ### 2.2. Phân rã cấu trúc biểu phí sàn (Marketplace Fee Breakdown)
 
@@ -86,7 +86,7 @@ classDiagram
 ### 2.3. Quy trình gom đợt thanh toán (Payout/Settlement Reconciliation)
 Sàn không chuyển tiền lẻ tẻ từng đơn về ngân hàng, mà gom nhiều đơn đã hoàn tất trong một chu kỳ (ví dụ hàng ngày hoặc hàng tuần) thành một **Mã quyết toán (Settlement Batch / Payout ID)**.
 * **Đối soát 3 chiều (3-Way Matching):**
-  1. **Nguồn 1 (Internal Order Data):** Giá trị đơn hàng ghi nhận trên hệ thống Omnify lúc chốt đơn.
+  1. **Nguồn 1 (Internal Order Data):** Giá trị đơn hàng ghi nhận trên hệ thống Omnichannel lúc chốt đơn.
   2. **Nguồn 2 (Marketplace Order Settlement API/Report):** Chi tiết khấu trừ phí từng đơn do Shopee/TikTok xuất qua API/Báo cáo Excel tài chính.
   3. **Nguồn 3 (Bank Statement):** Dòng tiền thực nhận biến động số dư ngân hàng qua API VietQR/Open Banking.
 
@@ -94,21 +94,21 @@ Sàn không chuyển tiền lẻ tẻ từng đơn về ngân hàng, mà gom nhi
 sequenceDiagram
     autonumber
     participant Marketplace as Sàn (Shopee / TikTok)
-    participant OmnifyRecon as Omnify Reconciliation Engine
-    participant InternalDB as Omnify Database
+    participant OmnichannelRecon as Omnichannel Reconciliation Engine
+    participant InternalDB as Omnichannel Database
     participant Bank as Ngân hàng Doanh nghiệp
 
-    Marketplace->>OmnifyRecon: Trả dữ liệu Payout Batch (API / Settlement File)
-    OmnifyRecon->>InternalDB: Truy vấn danh sách Order liên quan trong kỳ
-    OmnifyRecon->>OmnifyRecon: So sánh từng dòng chi phí (Lệch phí, Lệch voucher)
+    Marketplace->>OmnichannelRecon: Trả dữ liệu Payout Batch (API / Settlement File)
+    OmnichannelRecon->>InternalDB: Truy vấn danh sách Order liên quan trong kỳ
+    OmnichannelRecon->>OmnichannelRecon: So sánh từng dòng chi phí (Lệch phí, Lệch voucher)
     alt Không có chênh lệch
-        OmnifyRecon->>InternalDB: Đánh dấu đơn hàng 'RECONCILED'
+        OmnichannelRecon->>InternalDB: Đánh dấu đơn hàng 'RECONCILED'
     else Phát hiện chênh lệch (Discrepancy > 0)
-        OmnifyRecon->>InternalDB: Tạo bản ghi cảnh báo 'SETTLEMENT_DISCREPANCY'
+        OmnichannelRecon->>InternalDB: Tạo bản ghi cảnh báo 'SETTLEMENT_DISCREPANCY'
     end
     Marketplace->>Bank: Chuyển tiền gộp cả đợt (Payout Transfer)
-    Bank-->>OmnifyRecon: Webhook biến động số dư ngân hàng khớp Payout ID
-    OmnifyRecon->>InternalDB: Đóng kỳ quyết toán, ghi sổ cái kế toán kép
+    Bank-->>OmnichannelRecon: Webhook biến động số dư ngân hàng khớp Payout ID
+    OmnichannelRecon->>InternalDB: Đóng kỳ quyết toán, ghi sổ cái kế toán kép
 ```
 
 ### 2.4. Thiết kế mô hình Kế toán Sổ kép (Double-Entry Bookkeeping Engine)
@@ -149,9 +149,9 @@ sequenceDiagram
     autonumber
     participant Buyer as Khách hàng (App Ngân hàng)
     participant NAPAS as Cổng Thanh toán / Ngân hàng / Casso
-    participant GatewayAPI as Omnify Webhook Endpoint
+    participant GatewayAPI as Omnichannel Webhook Endpoint
     participant LockService as Redis Distributed Lock
-    participant DB as Omnify Master Database
+    participant DB as Omnichannel Master Database
 
     Buyer->>NAPAS: Quét mã VietQR và xác nhận chuyển tiền
     NAPAS->>GatewayAPI: HTTP POST /api/v1/webhooks/payment (Payload kèm Signature)
@@ -177,8 +177,8 @@ sequenceDiagram
 ```
 
 ### 3.3. Xác thực an toàn với Chữ ký số HMAC-SHA256
-* Mọi webhook gửi tới Omnify đều phải mang header `X-Signature`.
-* Công thức tính chữ ký kiểm tra phía Omnify:
+* Mọi webhook gửi tới Omnichannel đều phải mang header `X-Signature`.
+* Công thức tính chữ ký kiểm tra phía Omnichannel:
 
 $$\text{Calculated\_Signature} = \text{HMAC-SHA256}(\text{Raw\_Payload\_Body}, \text{Shared\_Secret\_Key})$$
 
@@ -211,7 +211,7 @@ $$\text{Calculated\_Signature} = \text{HMAC-SHA256}(\text{Raw\_Payload\_Body}, \
 ### 4.3. Khiếu nại, Chargeback và hiện tượng Sàn trừ âm ví (Negative Balance)
 * Nếu người mua khiếu nại thành công sau khi sàn đã tất toán tiền cho shop vào kỳ trước, sàn sẽ tạo một bản ghi **Điều chỉnh hồi tố (Retroactive Adjustment)**.
 * Số dư ví của người bán trên sàn có thể bị **âm**. Khoản âm này sẽ được cấn trừ tự động vào đợt payout kế tiếp của các đơn hàng mới.
-* Omnify giải quyết bằng cách ghi nhận một khoản **Nợ phải trả sàn (Accounts Payable)** thay vì ghi giảm tiền mặt ngay lập tức.
+* Omnichannel giải quyết bằng cách ghi nhận một khoản **Nợ phải trả sàn (Accounts Payable)** thay vì ghi giảm tiền mặt ngay lập tức.
 
 ### 4.4. Máy trạng thái thanh toán (Payment Finite State Machine - FSM)
 
@@ -244,7 +244,7 @@ stateDiagram-v2
 
 ---
 
-## 5. Đề xuất kiến trúc hệ thống ứng dụng cho Omnify
+## 5. Đề xuất kiến trúc hệ thống ứng dụng cho Omnichannel
 
 ### 5.1. Sơ đồ kiến trúc Module Payment & Reconciliation (Container Level)
 ```mermaid
@@ -257,7 +257,7 @@ flowchart TB
         BankWebhook["Ngân hàng / OpenBanking Webhook"]
     end
 
-    subgraph OmnifyBackend["Hệ thống Backend Omnify"]
+    subgraph OmnichannelBackend["Hệ thống Backend Omnichannel"]
         APIGateway["API Gateway & Auth Verification"]
         
         subgraph PaymentModule["Module Thanh Toán & Đối Soát"]

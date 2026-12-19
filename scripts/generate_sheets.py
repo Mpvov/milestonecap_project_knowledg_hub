@@ -58,7 +58,7 @@ def auto_fit_columns(ws, max_len_dict=None):
 # 1. TAB 0: TỔNG QUAN & THÀNH VIÊN (00_Overview)
 # ==========================================
 ws0 = wb.create_sheet(title="00_Project_Overview")
-ws0.append(["DỰ ÁN: OMNIFY - NỀN TẢNG QUẢN LÝ OMNICHANNEL & ĐỒNG BỘ DỮ LIỆU SÀN TMĐT"])
+ws0.append(["DỰ ÁN: OMNICHANNEL - NỀN TẢNG QUẢN LÝ OMNICHANNEL & ĐỒNG BỘ DỮ LIỆU SÀN TMĐT"])
 ws0.append(["Đồ án Cử nhân / Kỹ sư - Mô hình Agile Scrum (Nhóm 3 thành viên)"])
 ws0.append([])
 
@@ -186,12 +186,12 @@ api_data = [
     ["Shopee", "Product", "Init Tier Variation (Biến thể)", "/api/v2/product/init_tier_variation", "POST", "Access Token + Shop ID", "50 req/min", "To Do", "Fullstack A", "open.shopee.com/documents", "Dùng cho sản phẩm có 2 cấp phân loại (Màu, Size)"],
     ["Shopee", "Inventory", "Update Stock", "/api/v2/product/update_stock", "POST", "Access Token + Shop ID", "200 req/min", "To Do", "Fullstack A / Data", "open.shopee.com/documents", "Ưu tiên cao nhất trong Message Queue"],
     ["Shopee", "Price", "Update Price", "/api/v2/product/update_price", "POST", "Access Token + Shop ID", "100 req/min", "To Do", "Fullstack A", "open.shopee.com/documents", "Cần kiểm tra cảnh báo trượt giá bất thường"],
-    ["Shopee", "Webhook", "Receive Push Events", "Endpoint của Omnify (/webhook/shopee)", "POST", "Authorization Header / Signature", "Realtime", "To Do", "Fullstack A", "open.shopee.com/documents", "Event đơn hàng mới, thay đổi duyệt sản phẩm"],
+    ["Shopee", "Webhook", "Receive Push Events", "Endpoint của Omnichannel (/webhook/shopee)", "POST", "Authorization Header / Signature", "Realtime", "To Do", "Fullstack A", "open.shopee.com/documents", "Event đơn hàng mới, thay đổi duyệt sản phẩm"],
     ["TikTok Shop", "Auth", "Get Access Token", "/api/v2/token/get", "GET", "App Key + App Secret", "Chung theo app", "Pass", "Fullstack A", "partner.tiktokshop.com/doc", "Thời hạn token thường ngắn, chú ý refresh"],
     ["TikTok Shop", "Category", "Get Categories", "/api/products/categories", "GET", "Access Token + Cipher", "10 req/s", "Pass", "Fullstack A", "partner.tiktokshop.com/doc", "Cấu trúc danh mục dạng cây"],
     ["TikTok Shop", "Product", "Create Product Listing", "/api/products", "POST", "Access Token + Cipher", "5 req/s", "To Do", "Fullstack A", "partner.tiktokshop.com/doc", "Yêu cầu size chart, warranty, package dimensions"],
     ["TikTok Shop", "Inventory", "Update Inventory", "/api/products/stocks", "PUT", "Access Token + Cipher", "20 req/s", "To Do", "Fullstack A / Data", "partner.tiktokshop.com/doc", "Cập nhật theo SKU ID của TikTok"],
-    ["TikTok Shop", "Webhook", "Order / Product Notification", "Endpoint của Omnify (/webhook/tiktok)", "POST", "X-TTS-Signature", "Realtime", "To Do", "Fullstack A", "partner.tiktokshop.com/doc", "Xử lý event trừ tồn khi có đơn TikTok"]
+    ["TikTok Shop", "Webhook", "Order / Product Notification", "Endpoint của Omnichannel (/webhook/tiktok)", "POST", "X-TTS-Signature", "Realtime", "To Do", "Fullstack A", "partner.tiktokshop.com/doc", "Xử lý event trừ tồn khi có đơn TikTok"]
 ]
 
 for row in api_data:
@@ -313,6 +313,6 @@ for row in sample_rituals:
 auto_fit_columns(ws5, {"A": 14, "B": 12, "C": 20, "D": 18, "E": 40, "F": 35, "G": 35, "H": 14})
 
 # Save file
-output_path = r"d:\omnichannel\docs\Omnify_Agile_Management_Template.xlsx"
+output_path = r"d:\omnichannel\docs\Omnichannel_Agile_Management_Template.xlsx"
 wb.save(output_path)
 print(f"Successfully generated: {output_path}")

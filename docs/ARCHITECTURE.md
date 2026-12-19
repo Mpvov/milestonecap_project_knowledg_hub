@@ -1,21 +1,21 @@
 ---
-title: Kiến trúc hệ thống Omnify
+title: Kiến trúc hệ thống Omnichannel
 summary: "Kiến trúc thực tế 9 Domain Services (C4 Context & Container), cơ chế Sync Engine production-ready đã chốt ngày 05/12/2026, lưu ý tech stack dự kiến và quy chuẩn Observability."
 owner: Nguyễn Miên Phú
 status: draft
 updated: 2026-12-16
 ---
 
-# Kiến trúc hệ thống Omnify
+# Kiến trúc hệ thống Omnichannel
 
-Tài liệu tổng hợp kiến trúc kỹ thuật của hệ thống Omnify dựa trên 2 sơ đồ C4 (`System Context` và `Container`) cùng phương án Sync Engine đã trao đổi với GVHD ngày `05/12/2026`. Các quyết định công nghệ chính thức lưu tại `docs/decisions/` (xem [Quyết định kiến trúc 0001](./decisions/0001-docs-as-code-and-vitepress-pipeline.md)).
+Tài liệu tổng hợp kiến trúc kỹ thuật của hệ thống Omnichannel dựa trên 2 sơ đồ C4 (`System Context` và `Container`) cùng phương án Sync Engine đã trao đổi với GVHD ngày `05/12/2026`. Các quyết định công nghệ chính thức lưu tại `docs/decisions/` (xem [Quyết định kiến trúc 0001](./decisions/0001-docs-as-code-and-vitepress-pipeline.md)).
 
 ## 1. Bức tranh tổng thể (System Context)
 
 ![System Context Diagram](/images/architecture-system-context.png)
 
 - **3 nhóm người dùng nội bộ:** *Chủ cửa hàng (Shop Owner)*, *Nhân viên cửa hàng (Shop Staff)* và *Quản trị viên hệ thống (System Administrator)*.
-- **Các hệ thống bên ngoài kết nối với Omnify:**
+- **Các hệ thống bên ngoài kết nối với Omnichannel:**
   - **Kênh bán hàng:** Sàn TMĐT (**Shopee, TikTok Shop, Lazada**), **Website riêng (Own Website)** và **Hệ thống POS**.
   - **Thanh toán & đối soát:** **VietQR** (tạo QR thanh toán động) và **Casso Open Banking Hub** (cung cấp dữ liệu giao dịch ngân hàng để đối soát).
   - **Thông báo:** Dịch vụ **Email**, **SMS** và **Firebase Cloud Messaging** (Push Notification).

@@ -1,16 +1,16 @@
 ---
-title: Kiến thức nền tảng & Quy chuẩn Omnify
+title: Kiến thức nền tảng & Quy chuẩn Omnichannel
 summary: "Bối cảnh ĐACN HK261, GVHD, phạm vi đa sàn, 5 nguồn tham chiếu chuẩn, thành viên nhóm, DoD, 6 nguyên tắc và thuật ngữ."
 owner: Nguyễn Miên Phú
 status: final
 updated: 2026-12-16
 ---
 
-# Kiến thức nền tảng dự án Omnify
+# Kiến thức nền tảng dự án Omnichannel
 
 ## 1. Bối cảnh, GVHD & Nguồn tham chiếu chuẩn
 
-- **Tên dự án:** Omnify — Nền tảng quản lý Omnichannel & Đồng bộ dữ liệu đa sàn TMĐT (**Shopee, TikTok Shop, Lazada**), **Website riêng** và **POS tại quầy**.
+- **Tên dự án:** Omnichannel — Nền tảng quản lý Omnichannel & Đồng bộ dữ liệu đa sàn TMĐT (**Shopee, TikTok Shop, Lazada**), **Website riêng** và **POS tại quầy**.
 - **Môn học:** Đồ án Chuyên ngành (ĐACN) — Học kỳ 261, ĐH Bách Khoa TP.HCM (HCMUT), vận hành theo Agile Scrum.
 - **GVHD1 (Bảo trợ khoa học):** PGS. TS. Trần Minh Quang (`quangtran@hcmut.edu.vn`).
 - **GVHD2:** Thầy Thanh Thái (`dothanhthai161@gmail.com`).
@@ -23,7 +23,7 @@ updated: 2026-12-16
 | Nguồn | Vị trí | Nội dung chính |
 | :--- | :--- | :--- |
 | Chuỗi 10 email tiến độ GVHD | `docs/sources/progress.pdf` | Toàn bộ góp ý chuyên môn từ 26/08 đến 05/12/2026 và yêu cầu nghiệm thu |
-| Đề tài & SOW gốc | `docs/sources/DeTai_Omnichannel.pdf`, `docs/sources/Omnify_SOW.pdf` | Phạm vi bài toán và mô tả yêu cầu ban đầu |
+| Đề tài & SOW gốc | `docs/sources/DeTai_Omnichannel.pdf`, `docs/sources/Omnichannel_SOW.pdf` | Phạm vi bài toán và mô tả yêu cầu ban đầu |
 | Google Sheet User Stories | [188 User Stories & AC](https://docs.google.com/spreadsheets/d/1nKoBemTmpl0z1pZKT1keKEcK1Z5lJy3I2nOmVfYebII/edit?gid=0#gid=0) | Danh sách `US-001`..`US-188` kèm Acceptance Criteria chi tiết |
 | Google Doc Use Cases | [66 Use Cases đặc tả](https://docs.google.com/document/d/1fL86aXZsThYeztzrneoj1Af0DyUnToRrPhPI6-OSDx4/edit?tab=t.0) | Đặc tả `UC-NN` (khuyết UC đầu tiên cho Home Page, có 8 điểm cần chốt) |
 | Google Sheet Backlog & Sprint | [Bảng quản lý nhóm](https://docs.google.com/spreadsheets/d/1b_tbi4Tiv2dbkE9zEHgPuYmYZtNTb4bwbLdOXRJCgjQ/edit) | Dữ liệu `FT-xxx`, `TK-xxx` đồng bộ vào [CONTEXT_INDEX.md](./context/CONTEXT_INDEX.md) |
@@ -61,7 +61,7 @@ Một Task / Feature chỉ được chuyển sang trạng thái **Done** khi th�
 
 ## 5. Thuật ngữ chuẩn (Glossary)
 
-| Thuật ngữ | Định nghĩa trong Omnify |
+| Thuật ngữ | Định nghĩa trong Omnichannel |
 | :--- | :--- |
 | **SPU / SKU** | SPU là sản phẩm gốc; SKU là từng biến thể cụ thể (màu, size) dùng để quản lý tồn kho và đồng bộ lên sàn. |
 | **Master Data** | Dữ liệu sản phẩm chuẩn nội bộ làm nguồn chân lý duy nhất trước khi map sang kênh bán. |

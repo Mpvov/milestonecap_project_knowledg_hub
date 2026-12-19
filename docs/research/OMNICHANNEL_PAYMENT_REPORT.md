@@ -12,7 +12,7 @@ updated: 2026-10-10
 
 ## 1. Bối cảnh & Bài toán thanh toán tại quầy (POS & Web)
 
-Các sàn TMĐT (Shopee, TikTok Shop) đã có hạ tầng thanh toán khép kín do sàn tự vận hành. Phần thanh toán mà Omnify cần trực tiếp xử lý nằm ở **Kênh bán hàng trực tiếp (POS tại quầy thu ngân và Website bán lẻ riêng)**:
+Các sàn TMĐT (Shopee, TikTok Shop) đã có hạ tầng thanh toán khép kín do sàn tự vận hành. Phần thanh toán mà Omnichannel cần trực tiếp xử lý nằm ở **Kênh bán hàng trực tiếp (POS tại quầy thu ngân và Website bán lẻ riêng)**:
 
 ### 3 thách thức cốt lõi tại quầy thu ngân:
 1. **Độ trễ xác nhận thanh toán (Checkout Latency):** Khách quét mã QR chuyển khoản nhưng nhân viên thu ngân phải chờ 1–2 phút, liên tục hỏi chủ shop xem "tiền đã về tài khoản chưa" rồi mới dám in hóa đơn, gây tắc nghẽn hàng chờ tại quầy.
@@ -23,7 +23,7 @@ Các sàn TMĐT (Shopee, TikTok Shop) đã có hạ tầng thanh toán khép kí
 
 ## 2. Phân tích & So sánh 3 hướng tiếp cận lớn (Macro Level)
 
-Đối với bài toán: *"Hệ thống Omnify nên tích hợp thanh toán như thế nào?"*, nhóm nghiên cứu khảo sát 3 hướng giải pháp kiến trúc ở mức vĩ mô:
+Đối với bài toán: *"Hệ thống Omnichannel nên tích hợp thanh toán như thế nào?"*, nhóm nghiên cứu khảo sát 3 hướng giải pháp kiến trúc ở mức vĩ mô:
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ flowchart TD
 
     subgraph H3["HƯỚNG 3: VÍ ĐIỆN TỬ / TÀI KHOẢN NỘI BỘ"]
         direction TB
-        Evt3["Khách chọn ví Omnify"] --> VirtualPay["Trừ số dư ví khách / Cộng ví shop\n(Database Transaction)"]
+        Evt3["Khách chọn ví Omnichannel"] --> VirtualPay["Trừ số dư ví khách / Cộng ví shop\n(Database Transaction)"]
         VirtualPay --> POS3["Xác nhận thanh toán tức thời (0s)"]
     end
 ```
@@ -59,7 +59,7 @@ flowchart TD
   * *Ưu điểm:* Triển khai nhanh chóng, chỉ cần xây dựng 1 Webhook receiver duy nhất; giải quyết triệt để bài toán tự động in hóa đơn tại quầy.
   * *Hạn chế:* Phụ thuộc vào hạ tầng trung gian; có phát sinh chi phí giao dịch hoặc phí duy trì dịch vụ.
 * **Hướng 3: Ví điện tử / Tài khoản thanh toán nội bộ (In-house Virtual Wallet):**
-  * *Cơ chế:* Omnify tự phát triển ví số dư nội bộ khép kín. Người mua nạp tiền vào ví trước, khi mua hàng hệ thống trừ số dư ví người mua và cộng vào ví shop ngay trên Database của Omnify.
+  * *Cơ chế:* Omnichannel tự phát triển ví số dư nội bộ khép kín. Người mua nạp tiền vào ví trước, khi mua hàng hệ thống trừ số dư ví người mua và cộng vào ví shop ngay trên Database của Omnichannel.
   * *Ưu điểm:* Tốc độ tức thời (0 giây), hoàn toàn độc lập với hệ thống ngân hàng bên ngoài.
   * *Hạn chế:* Đòi hỏi khách hàng phải nạp tiền trước (rào cản tâm lý người mua); phức tạp về quản lý an toàn số dư tài chính và quy trình nạp/rút tiền.
 
@@ -67,7 +67,7 @@ flowchart TD
 
 | Tiêu chí so sánh | Hướng 1: Trực tiếp Ngân hàng | Hướng 2: Cổng trung gian / Hub | Hướng 3: Ví điện tử nội bộ |
 | :--- | :--- | :--- | :--- |
-| **Bên xử lý kỹ thuật** | Từng ngân hàng riêng lẻ. | Các đơn vị trung gian chuyên trách. | Hệ thống Omnify tự xử lý. |
+| **Bên xử lý kỹ thuật** | Từng ngân hàng riêng lẻ. | Các đơn vị trung gian chuyên trách. | Hệ thống Omnichannel tự xử lý. |
 | **Dòng tiền thực tế** | Đi thẳng về tài khoản của shop. | Đi thẳng về shop hoặc qua cổng thu hộ. | Lưu chuyển trong ví nội bộ. |
 | **Tốc độ xác nhận tại POS** | Phụ thuộc ngân hàng (vài giây - vài phút). | **Rất nhanh (1 – 3 giây qua Webhook).** | Tức thời (0 giây) trên DB. |
 | **Độ phức tạp tích hợp** | Cao (Phân mảnh theo từng ngân hàng). | **Thấp nhất (Chỉ cần 1 Webhook chuẩn).** | Rất cao (Cần quản lý số dư, nạp/rút). |
@@ -96,7 +96,7 @@ Trong Hướng 2, nhóm tiếp tục khảo sát 3 đơn vị đại diện cho 
 
 ### 3.2. Quyết định lựa chọn giải pháp: Chọn Casso & VietQR
 
-Nhóm quyết định chọn **Casso (Open Banking Hub)** kết hợp **VietQR** làm giải pháp hạt nhân cho Omnify dựa trên 3 lý do chiến lược:
+Nhóm quyết định chọn **Casso (Open Banking Hub)** kết hợp **VietQR** làm giải pháp hạt nhân cho Omnichannel dựa trên 3 lý do chiến lược:
 1. **Phù hợp thói quen người dùng Việt Nam:** Hơn 80% giao dịch thanh toán không tiền mặt tại quầy bán lẻ hiện nay là **quét mã VietQR** thông qua ứng dụng Mobile Banking của các ngân hàng.
 2. **Tối ưu dòng tiền và chi phí cho chủ shop:** Tiền chuyển thẳng 100% vào tài khoản ngân hàng của chủ shop ngay lập tức (không bị giam vốn T+1), đồng thời không mất phí chiết khấu 1.1% - 2.5% trên từng đơn hàng như cổng VNPay/MoMo.
 3. **Tính khả thi triển khai và kiểm thử thực tế:** Casso hỗ trợ tài khoản ngân hàng cá nhân, cho phép nhóm kiểm thử và demo luồng thanh toán thực tế trực quan ngay trong buổi báo cáo đồ án mà không bị vướng mắc thủ tục pháp lý doanh nghiệp.
@@ -117,8 +117,8 @@ Nhóm quyết định chọn **Casso (Open Banking Hub)** kết hợp **VietQR**
 
 ### 4.2. Xác thực an toàn Webhook bằng chữ ký số HMAC-SHA256
 Để ngăn chặn kẻ gian giả mạo Webhook gửi báo "Đã thanh toán":
-* Mọi request webhook từ Casso gửi sang Omnify đều kèm header chữ ký số bí mật `X-Signature`.
-* Hệ thống Omnify tính toán chữ ký kiểm tra độc lập:
+* Mọi request webhook từ Casso gửi sang Omnichannel đều kèm header chữ ký số bí mật `X-Signature`.
+* Hệ thống Omnichannel tính toán chữ ký kiểm tra độc lập:
 
 $$\text{Calculated\_Signature} = \text{HMAC-SHA256}(\text{Raw\_Payload\_Body}, \text{Casso\_Secret\_Key})$$
 
@@ -172,7 +172,7 @@ flowchart TB
         Web_UI["Website Bán hàng riêng"]
     end
 
-    subgraph OmnifyPaymentModule["MODULE THANH TOÁN OMNIFY"]
+    subgraph OmnichannelPaymentModule["MODULE THANH TOÁN OMNICHANNEL"]
         QRService["Dịch vụ Sinh mã VietQR động\n(Tạo mã QR kèm Order ID & Số tiền)"]
         WebhookHandler["Bộ Tiếp nhận & Xác thực Webhook\n(Kiểm tra HMAC & Idempotency Key)"]
         PaymentFSM["Bộ Điều khiển Trạng thái\n(PENDING / PAID / TIMEOUT)"]

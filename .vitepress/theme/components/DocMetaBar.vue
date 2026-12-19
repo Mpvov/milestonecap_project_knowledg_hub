@@ -10,14 +10,14 @@ const hasMeta = computed(() => {
 
 const statusClass = computed(() => {
   const s = String(frontmatter.value.status || '').toLowerCase()
-  if (s === 'final') return 'omnify-pill--final'
-  if (s === 'draft' || s === 'review') return 'omnify-pill--draft'
+  if (s === 'final') return 'omnichannel-pill--final'
+  if (s === 'draft' || s === 'review') return 'omnichannel-pill--draft'
   return ''
 })
 
 const issueUrl = computed(() => {
   const title = frontmatter.value.title || page.value.title || page.value.relativePath
-  const owner = frontmatter.value.owner || 'Nhóm Omnify'
+  const owner = frontmatter.value.owner || 'Nhóm Omnichannel'
   const filePath = page.value.relativePath
   const issueTitle = encodeURIComponent(`[Note] ${title}: cần kiểm tra lại`)
   const issueBody = encodeURIComponent(
@@ -28,23 +28,23 @@ const issueUrl = computed(() => {
 </script>
 
 <template>
-  <div v-if="hasMeta" class="omnify-meta-bar">
-    <div class="omnify-meta-pills">
-      <span v-if="frontmatter.owner" class="omnify-pill">
+  <div v-if="hasMeta" class="omnichannel-meta-bar">
+    <div class="omnichannel-meta-pills">
+      <span v-if="frontmatter.owner" class="omnichannel-pill">
         👤 Phụ trách: {{ frontmatter.owner }}
       </span>
-      <span v-if="frontmatter.status" class="omnify-pill" :class="statusClass">
+      <span v-if="frontmatter.status" class="omnichannel-pill" :class="statusClass">
         ● {{ frontmatter.status }}
       </span>
-      <span v-if="frontmatter.updated" class="omnify-pill">
+      <span v-if="frontmatter.updated" class="omnichannel-pill">
         📅 {{ String(frontmatter.updated).slice(0, 10) }}
       </span>
     </div>
-    <div class="omnify-meta-actions">
-      <a class="omnify-btn-sm" :href="withBase('/admin/index.html')" target="_self">
+    <div class="omnichannel-meta-actions">
+      <a class="omnichannel-btn-sm" :href="withBase('/admin/index.html')" target="_self">
         ✏️ Sửa nhanh trên Web CMS
       </a>
-      <a class="omnify-btn-sm" :href="issueUrl" target="_blank" rel="noopener">
+      <a class="omnichannel-btn-sm" :href="issueUrl" target="_blank" rel="noopener">
         🚩 Note trang này
       </a>
     </div>

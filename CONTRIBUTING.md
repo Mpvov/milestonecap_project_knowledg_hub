@@ -1,4 +1,4 @@
-# Cách làm việc với git (Omnify)
+# Cách làm việc với git (Omnichannel)
 
 Áp dụng cho người và agent. Ý chính: **bắt đầu từ `origin/main` mới nhất, rebase thay vì merge, không push thẳng `main`.**
 

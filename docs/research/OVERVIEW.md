@@ -1,6 +1,6 @@
 ---
 title: "Tổng quan Nghiên cứu"
-summary: "Danh mục các báo cáo nghiên cứu nghiệp vụ và thiết kế chuyên sâu của nhóm Omnify."
+summary: "Danh mục các báo cáo nghiên cứu nghiệp vụ và thiết kế chuyên sâu của nhóm Omnichannel."
 owner: Nguyễn Miên Phú
 status: final
 updated: 2026-12-16

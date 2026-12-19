@@ -258,9 +258,9 @@ def sort_context(records: list[dict]) -> list[dict]:
 
 def render_llms_txt(groups: dict[str, list[dict]]) -> str:
     lines = [
-        "# Omnify — Knowledge Base Index (Agent Ready)",
+        "# Omnichannel — Knowledge Base Index (Agent Ready)",
         "",
-        "> Single source of truth for the Omnify Omnichannel project (HCMUT K261).",
+        "> Single source of truth for the Omnichannel project (HCMUT K261).",
         ">",
         "> **Agent Reading Protocol:**",
         "> 1. Read `AGENTS.md` (rules) and Tier 1 Core Docs below before starting.",
