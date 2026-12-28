@@ -3,7 +3,7 @@ title: "Tổng quan Nghiên cứu"
 summary: "Danh mục các báo cáo nghiên cứu nghiệp vụ và thiết kế chuyên sâu của nhóm Omnichannel."
 owner: Nguyễn Miên Phú
 status: final
-updated: 2026-12-16
+updated: 2026-12-20
 ---
 
 # Nghiên cứu chuyên đề (Research)
@@ -14,7 +14,10 @@ Nơi lưu trữ các báo cáo nghiên cứu kỹ thuật, phân tích API sàn 
 
 | Tài liệu | Chủ đề trọng tâm | Phụ trách | Trạng thái |
 | :--- | :--- | :--- | :--- |
+| [Khung mục 2.2 Báo cáo ĐACN & Nhật ký quyết định (Dữ liệu gốc & Sản phẩm)](./REPORT_V1_SEC2_2_OUTLINE_AND_DECISIONS.md) | Chốt quyết định, 3 nguyên tắc biên tập, khung 6 tiểu mục 2.2 (tách Mục đích & Đầu ra), 11 nguồn trích dẫn chuẩn và ràng buộc mã 3 sàn cho `2.2.3` | Nguyễn Miên Phú | `draft` |
+| [Khung mục 3.2.4 Báo cáo ĐACN & Nhật ký quyết định (Thiết kế CSDL mức logic)](./REPORT_V1_SEC3_2_4_OUTLINE_AND_DECISIONS.md) | Chốt phạm vi `3.2.4` trên 4 kho lõi (`Product`, `Pricing`, `Channel Integration`, `Inventory`) theo lược đồ dữ liệu mức logic, khung `3.2.4.1`–`3.2.4.4` và 11 nguồn trích dẫn IEEE | Nguyễn Miên Phú | `final` |
 | [Dàn ý Nghiên cứu Giai đoạn 1 (MECE): Master Data, SPU/SKU & Tồn kho](./PHASE1_MASTER_DATA_SKU_INVENTORY_RESEARCH_PLAN.md) | Lộ trình 5 chặng – 9 task nghiên cứu & tìm giải pháp Giai đoạn 1 (Vấn đề Omnichannel → Khái niệm → Khảo sát Shopee/TikTok → So sánh giải pháp → Mô hình đề xuất) | Nguyễn Miên Phú | `draft` |
+| [Chặng 1: Nhận diện vấn đề vận hành Omnichannel & Bộ tiêu chí giải pháp](./PHASE1_STAGE1_OMNICHANNEL_PROBLEMS.md) | Phân tích 6 vấn đề cốt lõi theo khung MECE khi bán đa kênh (Shopee, TikTok Shop, Web/POS) chưa có hệ thống trung tâm, kèm hệ quả thực tế và 6 tiêu chí giải pháp | Nguyễn Miên Phú | `draft` |
 | [Định hướng Thanh toán POS & Web](./OMNICHANNEL_PAYMENT_REPORT.md) | So sánh 3 hướng tích hợp thanh toán tại quầy (Core Banking, Payment Gateway, VietQR Open Banking) & Idempotency | Nguyễn Miên Phú | `draft` |
 | [Thanh toán & Đối soát Sổ kép](./OMNICHANNEL_PAYMENT_AND_RECONCILIATION_RESEARCH.md) | Cơ chế Escrow Shopee/TikTok, Double-Entry Ledger, Dynamic VietQR, HMAC Webhook, Partial Refund & COD | Nguyễn Miên Phú | `draft` |
 | [Quản lý Master Data, Mô hình hóa SPU/SKU & Đồng bộ Tồn kho](./MASTER_DATA_SKU_AND_INVENTORY_SYNC_RESEARCH.md) | Chuẩn quản trị SKU (OmniOrders), framework MDM/PIM–OMS–ATP, schema PostgreSQL Hybrid JSONB, ánh xạ Shopee/TikTok/Lazada & đồng bộ tồn kho chống overselling | Nguyễn Miên Phú | `draft` |

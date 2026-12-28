@@ -1,0 +1,80 @@
+{
+    "files":  [
+                  {
+                      "file":  "report/sec2_2_final.md",
+                      "sha256":  "C7D824C36FC24563580A8ED7F5FA7924E5C5F7FF4440D9CADC32513CAFFF754F",
+                      "bytes":  60094,
+                      "lines":  263,
+                      "updated_at":  "2026-12-20T20:54:21.1710153+07:00",
+                      "reason":  "User approved standard IEEE numbering [1]-[12] and Table 1-8 without temp note in sec2_2_final.md",
+                      "history":  [
+                                      {
+                                          "timestamp":  "2026-12-20T16:29:39.2500876+07:00",
+                                          "sha256":  "F9FDAE18DB79B50C94C965EBC61DF07D97F67CD9B3E1CDE0CBE359A4A465A092",
+                                          "bytes":  123,
+                                          "lines":  2,
+                                          "reason":  "Initial locked template for section 2.2 final report"
+                                      },
+                                      {
+                                          "timestamp":  "2026-12-20T19:16:20.4301709+07:00",
+                                          "sha256":  "2CD40EA71CC52825CB0C6D0AE3F32C17E13A2FD95AF676312C98A403BFF0777D",
+                                          "bytes":  10238,
+                                          "lines":  36,
+                                          "reason":  "User approved promoting section 2.2.1 to final"
+                                      },
+                                      {
+                                          "timestamp":  "2026-12-20T19:31:24.1850831+07:00",
+                                          "sha256":  "FCBADBF1AA3B0989C9E5D2663ACB0CBEBA1C0FF36B15129D8E8F6815D134533B",
+                                          "bytes":  20230,
+                                          "lines":  72,
+                                          "reason":  "User approved em-dash fix in 2.2.1 and final section 2.2.2"
+                                      },
+                                      {
+                                          "timestamp":  "2026-12-20T19:50:11.1074781+07:00",
+                                          "sha256":  "A69E0829A2C2D4018560289E1023015F94CB1C4E7FF40483982860DEDB2C31B2",
+                                          "bytes":  19253,
+                                          "lines":  72,
+                                          "reason":  "User approved syncing tightened B1 and non-repetitive English MDM terms in 2.2.2 to final"
+                                      },
+                                      {
+                                          "timestamp":  "2026-12-20T20:36:31.2912428+07:00",
+                                          "sha256":  "1F0F3C99ED391CBD8CB496FCC1436491239667103607CE3F200E09837E4AE897",
+                                          "bytes":  56692,
+                                          "lines":  237,
+                                          "reason":  "User approved complete section 2.2 (2.2.1-2.2.6) final"
+                                      },
+                                      {
+                                          "timestamp":  "2026-12-20T20:45:05.8612250+07:00",
+                                          "sha256":  "BC31891459154B4AB641FB11E9331BA2F5D8A344569F6825F186D726D1EEA93F",
+                                          "bytes":  60469,
+                                          "lines":  265,
+                                          "reason":  "Appended IEEE-Vietnamese reference list [M1]-[M12] to final section 2.2"
+                                      },
+                                      {
+                                          "timestamp":  "2026-12-20T20:54:21.1710153+07:00",
+                                          "sha256":  "C7D824C36FC24563580A8ED7F5FA7924E5C5F7FF4440D9CADC32513CAFFF754F",
+                                          "bytes":  60094,
+                                          "lines":  263,
+                                          "reason":  "User approved standard IEEE numbering [1]-[12] and Table 1-8 without temp note in sec2_2_final.md"
+                                      }
+                                  ]
+                  },
+                  {
+                      "file":  "report/sec3_2_4_final.md",
+                      "sha256":  "6F72A86AFEBA593FC3B18C984B0A5AF0632E78555828C5407899A9E38828904D",
+                      "bytes":  47737,
+                      "lines":  182,
+                      "updated_at":  "2026-12-20T22:27:54.2319780+07:00",
+                      "reason":  "User approved complete section 3.2.4 (3.2.4.1-3.2.4.4) with 3 mono-print Crow\u0027s Foot figures",
+                      "history":  [
+                                      {
+                                          "timestamp":  "2026-12-20T22:27:54.2319780+07:00",
+                                          "sha256":  "6F72A86AFEBA593FC3B18C984B0A5AF0632E78555828C5407899A9E38828904D",
+                                          "bytes":  47737,
+                                          "lines":  182,
+                                          "reason":  "User approved complete section 3.2.4 (3.2.4.1-3.2.4.4) with 3 mono-print Crow\u0027s Foot figures"
+                                      }
+                                  ]
+                  }
+              ]
+}
