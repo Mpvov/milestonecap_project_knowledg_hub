@@ -135,7 +135,7 @@ foreach ($k in @($idHome.Keys)) {
     else { $defs[$id] = $true }
   }
 }
-$idFiles = @(Get-ChildItem $docsDir -Recurse -Filter *.md -File -ErrorAction SilentlyContinue) +
+$idFiles = @(Get-ChildItem $docsDir -Recurse -Filter *.md -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\docs\\sources\\' }) +
            @(Get-ChildItem -Path $root -Recurse -Filter AGENTS.md -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch $skipRe })
 foreach ($d in $extraIdDirs) {
   $p = Join-Path $root $d
