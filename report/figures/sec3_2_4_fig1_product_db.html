@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lược đồ dữ liệu mức logic của Product DB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f7f7f4;
+      --color-ink:     #2b2b2b;
+      --color-muted:   #4a4a4a;
+      --color-accent:  #111111;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.2vw + 0.6rem, 1.9rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.25rem;
+    }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">HÌNH 1 · PRODUCT DB · LOGICAL SCHEMA (CROW'S FOOT)</p>
+    <h1>Lược đồ dữ liệu mức logic của Product DB</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sec3-2-4-fig1-product-db-title sec3-2-4-fig1-product-db-desc">
+        <title id="sec3-2-4-fig1-product-db-title">Lược đồ dữ liệu mức logic của Product DB</title>
+        <desc id="sec3-2-4-fig1-product-db-desc">Mô hình quan hệ mức logic của Product DB gồm cây danh mục lai, thương hiệu, sổ đăng ký thuộc tính, sản phẩm gốc SPU, biến thể MASTER_SKU và định mức gói bán phẳng một cấp.</desc>
+        <defs>
+          <marker id="cf-one" viewBox="0 0 20 14" markerWidth="20" markerHeight="14" refX="18" refY="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <line x1="0" y1="7" x2="18" y2="7" stroke="#4a4a4a" stroke-width="1.15"/>
+            <line x1="9" y1="2" x2="9" y2="12" stroke="#4a4a4a" stroke-width="1.2"/>
+            <line x1="13" y1="2" x2="13" y2="12" stroke="#4a4a4a" stroke-width="1.2"/>
+          </marker>
+          <marker id="cf-zero-one" viewBox="0 0 20 14" markerWidth="20" markerHeight="14" refX="18" refY="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <line x1="0" y1="7" x2="18" y2="7" stroke="#4a4a4a" stroke-width="1.15"/>
+            <circle cx="6.5" cy="7" r="3.2" fill="#f7f7f4" stroke="#4a4a4a" stroke-width="1.15"/>
+            <line x1="13.5" y1="2" x2="13.5" y2="12" stroke="#4a4a4a" stroke-width="1.2"/>
+          </marker>
+          <marker id="cf-one-many" viewBox="0 0 20 14" markerWidth="20" markerHeight="14" refX="18" refY="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <line x1="0" y1="7" x2="18" y2="7" stroke="#4a4a4a" stroke-width="1.15"/>
+            <line x1="7" y1="2" x2="7" y2="12" stroke="#4a4a4a" stroke-width="1.2"/>
+            <path d="M 8,7 L 18,2 M 8,7 L 18,12" fill="none" stroke="#4a4a4a" stroke-width="1.2" stroke-linejoin="round"/>
+          </marker>
+          <marker id="cf-zero-many" viewBox="0 0 20 14" markerWidth="20" markerHeight="14" refX="18" refY="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <line x1="0" y1="7" x2="8" y2="7" stroke="#4a4a4a" stroke-width="1.15"/>
+            <circle cx="5.2" cy="7" r="3.2" fill="#f7f7f4" stroke="#4a4a4a" stroke-width="1.15"/>
+            <path d="M 9,7 L 18,2 M 9,7 L 18,12 M 9,7 L 18,7" fill="none" stroke="#4a4a4a" stroke-width="1.2" stroke-linejoin="round"/>
+          </marker>
+          <marker id="cf-one-ref" viewBox="0 0 20 14" markerWidth="20" markerHeight="14" refX="18" refY="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <line x1="0" y1="7" x2="18" y2="7" stroke="#5c5c5c" stroke-width="1.15"/>
+            <line x1="9" y1="2" x2="9" y2="12" stroke="#5c5c5c" stroke-width="1.2"/>
+            <line x1="13" y1="2" x2="13" y2="12" stroke="#5c5c5c" stroke-width="1.2"/>
+          </marker>
+          <marker id="cf-zero-one-ref" viewBox="0 0 20 14" markerWidth="20" markerHeight="14" refX="18" refY="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <line x1="0" y1="7" x2="18" y2="7" stroke="#5c5c5c" stroke-width="1.15"/>
+            <circle cx="6.5" cy="7" r="3.2" fill="#f7f7f4" stroke="#5c5c5c" stroke-width="1.15"/>
+            <line x1="13.5" y1="2" x2="13.5" y2="12" stroke="#5c5c5c" stroke-width="1.2"/>
+          </marker>
+          <marker id="cf-one-many-ref" viewBox="0 0 20 14" markerWidth="20" markerHeight="14" refX="18" refY="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <line x1="0" y1="7" x2="18" y2="7" stroke="#5c5c5c" stroke-width="1.15"/>
+            <line x1="7" y1="2" x2="7" y2="12" stroke="#5c5c5c" stroke-width="1.2"/>
+            <path d="M 8,7 L 18,2 M 8,7 L 18,12" fill="none" stroke="#5c5c5c" stroke-width="1.2" stroke-linejoin="round"/>
+          </marker>
+          <marker id="cf-zero-many-ref" viewBox="0 0 20 14" markerWidth="20" markerHeight="14" refX="18" refY="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <line x1="0" y1="7" x2="8" y2="7" stroke="#5c5c5c" stroke-width="1.15"/>
+            <circle cx="5.2" cy="7" r="3.2" fill="#f7f7f4" stroke="#5c5c5c" stroke-width="1.15"/>
+            <path d="M 9,7 L 18,2 M 9,7 L 18,12 M 9,7 L 18,7" fill="none" stroke="#5c5c5c" stroke-width="1.2" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f7f7f4"/>
+
+        <path d="M 192,68 L 192,44 Q 192,36 184,36 L 48,36 Q 40,36 40,44 L 40,144 Q 40,152 48,152 L 88,152" fill="none" stroke="#4a4a4a" stroke-width="1.15" marker-start="url(#cf-zero-one)" marker-end="url(#cf-zero-many)"/>
+        <line x1="296" y1="144" x2="368" y2="144" stroke="#4a4a4a" stroke-width="1.15" marker-start="url(#cf-one)" marker-end="url(#cf-zero-many)"/>
+        <path d="M 296,200 L 324,200 Q 332,200 332,208 L 332,336 Q 332,344 340,344 L 368,344" fill="none" stroke="#4a4a4a" stroke-width="1.15" marker-start="url(#cf-one)" marker-end="url(#cf-zero-many)"/>
+        <line x1="296" y1="408" x2="368" y2="408" stroke="#4a4a4a" stroke-width="1.15" marker-start="url(#cf-zero-one)" marker-end="url(#cf-zero-many)"/>
+        <line x1="592" y1="384" x2="668" y2="384" stroke="#4a4a4a" stroke-width="1.15" marker-start="url(#cf-one)" marker-end="url(#cf-one-many)"/>
+        <line x1="900" y1="364" x2="996" y2="364" stroke="#4a4a4a" stroke-width="1.15" marker-start="url(#cf-one)" marker-end="url(#cf-zero-many)"/>
+        <line x1="900" y1="388" x2="996" y2="388" stroke="#4a4a4a" stroke-width="1.15" marker-start="url(#cf-one)" marker-end="url(#cf-zero-many)"/>
+        <rect x="40" y="12" width="64" height="12" rx="2" fill="#f7f7f4"/>
+        <text x="72" y="21" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">PARENT_ID</text>
+        <rect x="306" y="120" width="52" height="12" rx="2" fill="#f7f7f4"/>
+        <text x="332" y="129" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">DEFINES</text>
+        <rect x="336" y="262" width="68" height="12" rx="2" fill="#f7f7f4"/>
+        <text x="370" y="271" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">CLASSIFIES</text>
+        <rect x="314" y="420" width="36" height="12" rx="2" fill="#f7f7f4"/>
+        <text x="332" y="429" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">OWNS</text>
+        <rect x="602" y="360" width="56" height="12" rx="2" fill="#f7f7f4"/>
+        <text x="630" y="369" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">VARIANTS</text>
+        <rect x="906" y="342" width="84" height="12" rx="2" fill="#f7f7f4"/>
+        <text x="948" y="351" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">FK BUNDLE_SKU</text>
+        <rect x="912" y="400" width="72" height="12" rx="2" fill="#f7f7f4"/>
+        <text x="948" y="409" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">FK COMP_SKU</text>
+        <!-- CATEGORY -->
+        <rect x="88" y="68" width="208" height="176" rx="6" fill="#f7f7f4"/>
+        <rect x="88" y="68" width="208" height="176" rx="6" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+        <rect x="88" y="68" width="208" height="44" rx="6" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <rect x="88" y="104" width="208" height="8" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <line x1="88" y1="112" x2="296" y2="112" stroke="rgba(26,26,26,0.18)" stroke-width="0.9"/>
+        <text x="100" y="84" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">ENTITY</text>
+        <text x="100" y="102" fill="#2b2b2b" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">CATEGORY</text>
+        <text x="100" y="130" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600"># id</text>
+        <text x="284" y="130" fill="#2b2b2b" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">PK</text>
+        <text x="100" y="146" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  workspace_id</text>
+        <text x="100" y="162" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">→ parent_id</text>
+        <text x="284" y="162" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">FK</text>
+        <text x="100" y="178" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  ltree_path</text>
+        <text x="100" y="194" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  is_leaf</text>
+        <text x="100" y="210" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  name</text>
+        <text x="100" y="226" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  deleted_at</text>
+        <!-- BRAND -->
+        <rect x="88" y="344" width="208" height="128" rx="6" fill="#f7f7f4"/>
+        <rect x="88" y="344" width="208" height="128" rx="6" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+        <rect x="88" y="344" width="208" height="44" rx="6" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <rect x="88" y="380" width="208" height="8" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <line x1="88" y1="388" x2="296" y2="388" stroke="rgba(26,26,26,0.18)" stroke-width="0.9"/>
+        <text x="100" y="360" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">ENTITY</text>
+        <text x="100" y="378" fill="#2b2b2b" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">BRAND</text>
+        <text x="100" y="406" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600"># id</text>
+        <text x="284" y="406" fill="#2b2b2b" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">PK</text>
+        <text x="100" y="422" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  workspace_id</text>
+        <text x="100" y="438" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  name</text>
+        <text x="284" y="438" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">UK*</text>
+        <text x="100" y="454" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  deleted_at</text>
+        <!-- ATTRIBUTE_DEFINITION -->
+        <rect x="368" y="60" width="224" height="192" rx="6" fill="#f7f7f4"/>
+        <rect x="368" y="60" width="224" height="192" rx="6" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+        <rect x="368" y="60" width="224" height="44" rx="6" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <rect x="368" y="96" width="224" height="8" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <line x1="368" y1="104" x2="592" y2="104" stroke="rgba(26,26,26,0.18)" stroke-width="0.9"/>
+        <text x="380" y="76" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">ENTITY</text>
+        <text x="380" y="94" fill="#2b2b2b" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">ATTRIBUTE_DEFINITION</text>
+        <text x="380" y="122" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600"># id</text>
+        <text x="580" y="122" fill="#2b2b2b" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">PK</text>
+        <text x="380" y="138" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">→ category_id</text>
+        <text x="580" y="138" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">FK</text>
+        <text x="380" y="154" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  attr_key</text>
+        <text x="380" y="170" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  attr_role</text>
+        <text x="380" y="186" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  data_type</text>
+        <text x="380" y="202" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  unit</text>
+        <text x="380" y="218" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  allowed_values</text>
+        <text x="380" y="234" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  is_required</text>
+        <!-- PRODUCT_SPU -->
+        <rect x="368" y="288" width="224" height="208" rx="6" fill="#f7f7f4"/>
+        <rect x="368" y="288" width="224" height="208" rx="6" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+        <rect x="368" y="288" width="224" height="44" rx="6" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <rect x="368" y="324" width="224" height="8" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <line x1="368" y1="332" x2="592" y2="332" stroke="rgba(26,26,26,0.18)" stroke-width="0.9"/>
+        <text x="380" y="304" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">ENTITY</text>
+        <text x="380" y="322" fill="#2b2b2b" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">PRODUCT_SPU</text>
+        <text x="380" y="350" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600"># id</text>
+        <text x="580" y="350" fill="#2b2b2b" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">PK</text>
+        <text x="380" y="366" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  workspace_id</text>
+        <text x="380" y="382" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">→ category_id</text>
+        <text x="580" y="382" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">FK</text>
+        <text x="380" y="398" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">→ brand_id</text>
+        <text x="580" y="398" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">FK</text>
+        <text x="380" y="414" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  spu_code</text>
+        <text x="580" y="414" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">UK*</text>
+        <text x="380" y="430" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  title</text>
+        <text x="380" y="446" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  status</text>
+        <text x="380" y="462" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  descriptive_attrs</text>
+        <text x="380" y="478" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  deleted_at</text>
+        <!-- MASTER_SKU -->
+        <rect x="668" y="272" width="232" height="224" rx="6" fill="#f7f7f4"/>
+        <rect x="668" y="272" width="232" height="224" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+        <rect x="668" y="272" width="232" height="44" rx="6" fill="rgba(17,17,17,0.06)" stroke="none"/>
+        <rect x="668" y="308" width="232" height="8" fill="rgba(17,17,17,0.06)" stroke="none"/>
+        <line x1="668" y1="316" x2="900" y2="316" stroke="rgba(17,17,17,0.35)" stroke-width="0.9"/>
+        <text x="680" y="288" fill="#111111" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">ENTITY · FOCAL</text>
+        <text x="680" y="306" fill="#2b2b2b" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">MASTER_SKU</text>
+        <text x="680" y="334" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600"># master_sku_id</text>
+        <text x="888" y="334" fill="#111111" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">PK</text>
+        <text x="680" y="350" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  workspace_id</text>
+        <text x="680" y="366" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">→ spu_id</text>
+        <text x="888" y="366" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">FK</text>
+        <text x="680" y="382" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  sku_code</text>
+        <text x="888" y="382" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">UK*</text>
+        <text x="680" y="398" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  gtin_barcode</text>
+        <text x="888" y="398" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">UK*</text>
+        <text x="680" y="414" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  sku_type</text>
+        <text x="680" y="430" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  variant_attrs</text>
+        <text x="680" y="446" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  weight_grams</text>
+        <text x="680" y="462" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  dimensions_cm</text>
+        <text x="680" y="478" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  deleted_at</text>
+        <!-- BUNDLE_COMPONENT -->
+        <rect x="996" y="304" width="228" height="136" rx="6" fill="#f7f7f4"/>
+        <rect x="996" y="304" width="228" height="136" rx="6" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+        <rect x="996" y="304" width="228" height="44" rx="6" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <rect x="996" y="340" width="228" height="8" fill="rgba(26,26,26,0.035)" stroke="none"/>
+        <line x1="996" y1="348" x2="1224" y2="348" stroke="rgba(26,26,26,0.18)" stroke-width="0.9"/>
+        <text x="1008" y="320" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">JOIN · 1-LEVEL BOM</text>
+        <text x="1008" y="338" fill="#2b2b2b" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">BUNDLE_COMPONENT</text>
+        <text x="1008" y="366" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">#→ bundle_sku_id</text>
+        <text x="1212" y="366" fill="#2b2b2b" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">PK,FK</text>
+        <text x="1008" y="390" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">#→ component_sku_id</text>
+        <text x="1212" y="390" fill="#2b2b2b" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="end">PK,FK</text>
+        <text x="1008" y="414" fill="#2b2b2b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" font-weight="400">  quantity</text>
+        <line x1="36" y1="528" x2="1244" y2="528" stroke="rgba(26,26,26,0.14)" stroke-width="0.9"/>
+        <text x="36" y="546" fill="#4a4a4a" font-size="7.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">LEGEND</text>
+        <rect x="36" y="558" width="16" height="10" rx="2" fill="rgba(17,17,17,0.06)" stroke="#111111" stroke-width="1.4"/>
+        <text x="58" y="566" fill="#4a4a4a" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal entity</text>
+        <rect x="136" y="558" width="16" height="10" rx="2" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+        <text x="158" y="566" fill="#4a4a4a" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Domain entity</text>
+        <rect x="248" y="558" width="16" height="10" rx="2" fill="rgba(26,26,26,0.03)" stroke="#5c5c5c" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="270" y="566" fill="#4a4a4a" font-size="8.5" font-family="'Geist', system-ui, sans-serif">External stub</text>
+        <line x1="360" y1="563" x2="392" y2="563" stroke="#4a4a4a" stroke-width="1.15" marker-start="url(#cf-one)" marker-end="url(#cf-zero-many)"/>
+        <text x="400" y="566" fill="#4a4a4a" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Internal FK (1 : 0..N)</text>
+        <line x1="528" y1="563" x2="560" y2="563" stroke="#5c5c5c" stroke-width="1.15" stroke-dasharray="5,4" marker-start="url(#cf-one-ref)" marker-end="url(#cf-zero-many-ref)"/>
+        <text x="568" y="566" fill="#4a4a4a" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Cross-DB logical ref</text>
+        <text x="692" y="566" fill="#2b2b2b" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">#</text>
+        <text x="704" y="566" fill="#4a4a4a" font-size="8.5" font-family="'Geist', system-ui, sans-serif">PK</text>
+        <text x="736" y="566" fill="#2b2b2b" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">→</text>
+        <text x="752" y="566" fill="#4a4a4a" font-size="8.5" font-family="'Geist', system-ui, sans-serif">FK</text>
+        <text x="784" y="566" fill="#5c5c5c" font-size="8.5" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500">UK*</text>
+        <text x="808" y="566" fill="#4a4a4a" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Scoped unique (workspace / shop)</text>
+        <text x="980" y="566" fill="#5c5c5c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">|| 1  |o 0..1  |&lt; 1..N  o&lt; 0..N</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

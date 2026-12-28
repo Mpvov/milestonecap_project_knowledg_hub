@@ -42,6 +42,7 @@ flowchart LR
 - **Task 1.1 — Phân tích các vấn đề khi bán hàng đa kênh (Shopee, TikTok Shop, kênh bán riêng):**
   - *Câu hỏi nghiên cứu:* Khi một shop bán cùng mặt hàng trên nhiều sàn nhưng chưa có hệ thống trung tâm thì gặp những lỗi vận hành nào (nhập liệu lặp lại, lệch mô tả, loạn mã hàng khi đóng gói, lệch số tồn gây bán vượt tồn/khóa shop, mù báo cáo tổng hợp)?
   - *Đầu ra Giai đoạn 1:* Danh sách **5–6 vấn đề cốt lõi** kèm hệ quả thực tế và bộ tiêu chí mà giải pháp phải đáp ứng.
+  - *Kết quả đã hoàn thành:* [Chặng 1: Nhận diện vấn đề vận hành Omnichannel & Bộ tiêu chí giải pháp](./PHASE1_STAGE1_OMNICHANNEL_PROBLEMS.md).
 
 ### Chặng 2 — Nghiên cứu Khái niệm nền tảng & Phạm vi giải quyết
 

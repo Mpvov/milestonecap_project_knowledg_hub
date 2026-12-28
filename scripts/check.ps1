@@ -243,6 +243,15 @@ if ($LASTEXITCODE -ne 0) {
   }
 }
 
+# === Kiem tra khoa toan ven file bao cao chuan (report/sec2_2_final.md) ===
+$finalLockScript = Join-Path $PSScriptRoot 'check_final_lock.ps1'
+if (Test-Path $finalLockScript) {
+  & $finalLockScript
+  if ($LASTEXITCODE -ne 0) {
+    $fail += "check_final_lock.ps1: FAIL -> file bao cao chuan bi thay doi khi chua phe duyet hoac mat khoa ReadOnly"
+  }
+}
+
 if ($fail.Count -gt 0) {
   $fail | Select-Object -Unique | ForEach-Object { Write-Host "FAIL $_" -ForegroundColor Red }
   exit 1

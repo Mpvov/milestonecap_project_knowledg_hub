@@ -8,12 +8,14 @@
 | :--- | :--- | :--- |
 | `contracts/` | Schema API/Webhook/Event dùng chung và mẫu trong `contracts/samples/` | Nguyễn Miên Phú, Trần Anh Hào, Trần Phạm Minh Hiếu |
 | `docs/` | Tri thức, yêu cầu, kiến trúc, ADR, research, context đồng bộ từ Sheets | Nguyễn Miên Phú, Trần Anh Hào, Trần Phạm Minh Hiếu |
+| `report/` | Bản nháp thảo luận và bản chuẩn đã khóa của báo cáo ĐACN | Nguyễn Miên Phú, Trần Anh Hào, Trần Phạm Minh Hiếu |
 | `scripts/` | `scripts/setup.ps1`, `scripts/check.ps1`, sync Sheets, build index, xuất PDF | Nguyễn Miên Phú, Trần Anh Hào, Trần Phạm Minh Hiếu |
 
 ## Lệnh
 
 - Lần đầu sau khi clone (nếu dùng Claude Code): `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1`
 - Kiểm trước khi báo xong (phải exit 0): `powershell -ExecutionPolicy Bypass -File scripts/check.ps1`
+- Kiểm tra khóa toàn vẹn file báo cáo chuẩn: `powershell -ExecutionPolicy Bypass -File scripts/check_final_lock.ps1`
 - Đồng bộ Google Sheets: `python scripts/sync_sheets.py`
 - Nhập Use Case từ Google Docs (xem thử / áp dụng): `python scripts/import_gdoc_usecases.py --dry-run`
 - Cập nhật chỉ mục AI & sidebar web: `python scripts/build_index.py`
@@ -48,6 +50,8 @@
    - Tách biệt Master Data (SPU/SKU, JSONB attributes) khỏi Channel Data (giá/mapping theo sàn).
    - Nhãn công nghệ trên sơ đồ C4 trong `docs/ARCHITECTURE.md` chỉ là dự kiến và có thể thay đổi cho tới khi có ADR chốt cứng trong `docs/decisions/`.
    Vì: thiếu cơ chế tin cậy sẽ gây nhân đôi giao dịch, bán vượt tồn (overselling), mất webhook hoặc khóa API sàn; còn khóa nhầm stack dự kiến sẽ làm lệch lựa chọn công nghệ của nhóm.
+8. Tuyệt đối không sửa, xóa hoặc ghi đè `report/sec2_2_final.md` (hoặc các file báo cáo chuẩn khai báo trong `report/.final.lock.json`) khi chưa có sự đồng ý rõ ràng của người dùng. Mọi cập nhật được duyệt phải thực hiện qua `scripts/check_final_lock.ps1`.
+   Vì: file chuẩn là bản chốt đưa trực tiếp vào báo cáo ĐACN; sửa nhầm hoặc ghi đè tự động làm hỏng nội dung đã kiểm duyệt (`scripts/check.ps1` tự động kiểm tra hash SHA-256 và thuộc tính ReadOnly).
 
 ## Khi nào hỏi, khi nào tự làm
 
